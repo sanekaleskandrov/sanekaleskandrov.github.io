@@ -7,7 +7,7 @@ images = root / 'docs/images'
 images.mkdir(parents=True, exist_ok=True)
 sources = {
     'BinDeck': {name: 'screens/' + name for name in (
-        'deckduo', 'home-ru', 'remote', 'remote-ru',
+        'deckduo', 'home-ru', 'remote', 'remote-ru', 'media', 'media-ru',
         'store', 'store-ru', 'language', 'install', 'pair', 'clock', 'manual', 'wifi',
         'remote-home', 'sa-ru', 'san-andreas', 'vice', 'roulette',
         'downloading', 'installed', 'gallery',*(lang+'home-'+game for lang in ('','ru-')

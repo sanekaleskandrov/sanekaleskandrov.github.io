@@ -11,7 +11,7 @@ github = f'https://github.com/{author}'
 ports, binrepo, vc, fork, tg = [github + '/' + name for name in
     ('Cardputer-Ports', 'BinDeck', 'Vice-City-Cardputer-ADV', 'reVC-ADV', 'PocketTG-ADV')]
 upstream = 'https://github.com/Velipetroll/GTA_VC_POTATO_EDITION_-reVC-'
-beta = 'v0.2.0-beta.1'
+beta = 'v0.2.0-beta.2'
 release = binrepo+'/releases/tag/'+beta
 assets = binrepo+'/releases/download/'+beta+'/'
 pager = 'https://github.com/pxn00/telegram-pager-cardputer'
@@ -50,17 +50,21 @@ def content(lang):
         t('deckduo','home-ru'), t('DeckDuo home screen','Главное меню DeckDuo')+' · '+render,
         [(t('Download firmware','Скачать прошивку'),release),(t('Download games','Скачать игры'),path('games',lang)+'#downloads')],
         [(t('Installing the network update','Как установить сетевую версию'),
-          t('DeckDuo 0.2.0 beta 1 includes the Wi-Fi store and Remote Play. DeckDuo.bin updates the existing deckdu app partition. Check the partition layout before installing. Desktop tests passed; the build still needs a hardware test.',
-            'В DeckDuo 0.2.0 beta 1 есть магазин по Wi-Fi и Remote Play. Файл DeckDuo.bin обновляет существующий раздел deckdu. Перед установкой проверь разметку. Сборка прошла тесты на ПК, проверка на плате ещё впереди.'),
+          t('DeckDuo 0.2.0 beta 2 includes media playback, menu sounds, the Wi-Fi store and Remote Play. DeckDuo.bin updates the existing deckdu app partition. Check the partition layout before installing. Desktop tests passed; the build still needs a hardware test.',
+            'В DeckDuo 0.2.0 beta 2 есть медиаплеер, звуки меню, магазин по Wi-Fi и Remote Play. Файл DeckDuo.bin обновляет существующий раздел deckdu. Перед установкой проверь разметку. Сборка прошла тесты на ПК, проверка на плате ещё впереди.'),
           [(t('Update guide','Инструкция по обновлению'),binrepo+'/blob/'+beta+'/'+t('DECKDUO.md','DECKDUO.ru.md')),('SHA-256',assets+'SHA256SUMS.txt')]),
          (t('Which device does it run on?','Для какого устройства сделана прошивка?'),
           t('The target is the Cardputer ADV (K132-Adv) with an ESP32-S3, a 240 × 135 display and no PSRAM. The launcher checks the RAM image before running it. Larger game files stay on a FAT32 microSD.',
             'Целевая плата — Cardputer ADV (K132-Adv) с ESP32-S3 и экраном 240 × 135, без PSRAM. Лаунчер проверяет образ перед запуском. Большие файлы игр остаются на карте microSD с FAT32.'),
           [(t('How RAM ports work','Как устроены RAM-порты'),binrepo+'/blob/main/'+t('PORTING.md','PORTING.ru.md'))]),
          (t('Home screen shortcuts','Клавиши главного меню'),
-          t('Scroll with W/S. Each game has its own background. Enter starts the selected game on the handheld. Use A/D to switch sections, 1 for games, 3 for Wi-Fi, 4 for the store, 5 for setup and 6 for Remote Play. The browser demo shows still frames and simulates device services.',
-            'Листай игры клавишами W/S. Фон меняется вместе с игрой. На устройстве Enter запускает игру. A/D переключают разделы: 1 — игры, 3 — Wi-Fi, 4 — магазин, 5 — настройки, 6 — Remote Play. В браузере вместо запуска игры открываются кадры, а сетевые функции работают в деморежиме.'),
+          t('Scroll with W/S. Enter starts a game on the handheld. Use A/D to switch sections, 1 for games, 3 for Wi-Fi, 4 for the store, 5 for setup, 6 for Remote Play and 7 for media. M toggles sound. In the demo you can watch clips, preview games and try simulated services.',
+            'Листай игры клавишами W/S. На устройстве Enter запускает игру. A/D переключают разделы: 1 — игры, 3 — Wi-Fi, 4 — магазин, 5 — настройки, 6 — Remote Play, 7 — медиа. M управляет звуком. В браузере доступны видеоролики и превью игр, а сетевые функции работают в деморежиме.'),
           [(t('Store instructions','Инструкция к магазину'),store)]),
+         (t('Music, photos and movies','Музыка, фото и видео'),
+          t('Press 7 to browse /MEDIA on your card. Open MP3, JPEG, PNG, BMP, animated GIF or a prepared MP4. Convert H.264 video to MJPEG with MP3 audio on a PC first. Space pauses, A/D switches files and −/+ changes volume.',
+            'Нажми 7, чтобы открыть /MEDIA на карте. Плеер читает MP3, JPEG, PNG, BMP, анимированные GIF и подготовленные MP4. Видео H.264 сначала преобразуй на ПК в MJPEG со звуком MP3. Пробел — пауза, A/D — смена файла, −/+ — громкость.'),
+          [(t('Video converter','Конвертер видео'),binrepo+'/blob/'+beta+'/Media/'+t('README.md','README.ru.md')),(t('Clips for microSD','Ролики для microSD'),assets+'DeckDuo-Cardputer-Media.zip')]),
          (t('Where are the forks?','Где найти форки?'),
           t('The reVC-ADV fork preserves the history of the Vice City port. PocketTG-ADV contains an English translation tool for the graphical PocketTGPlus client and a separate Telegram text pager.',
             'Форк reVC-ADV сохраняет историю порта Vice City. В PocketTG-ADV есть утилита для перевода графического клиента PocketTGPlus на английский и отдельный текстовый Telegram-пейджер.'),
@@ -172,8 +176,8 @@ def content(lang):
     add('screenshots',t('Screenshots','Скриншоты'),
         t('DeckDuo firmware screenshots | Cardputer ADV setup, games and Remote Play',
           'Скриншоты прошивки DeckDuo для Cardputer ADV — меню, магазин и игры'),
-        t('Try the launcher right here. W/S changes the game and its background, A/D switches sections. Press Enter to preview a game or 4 to explore the store. Downloads and network connections are simulated.',
-          'Попробуй лаунчер прямо здесь. W/S меняют игру и фон, A/D переключают разделы. Enter открывает превью игры, а 4 — магазин. Загрузки и подключение к сети в демо имитируются.'),
+        t('W/S changes the game and its background, A/D switches sections. Try 4 for the store or 7 for videos. Choose a clip and press Enter to play it on the Cardputer screen. M toggles sound. Network functions are simulated.',
+          'W/S меняют игру и фон, A/D переключают разделы. Нажми 4 для магазина или 7 для видео. Выбери ролик и нажми Enter, чтобы посмотреть его на экране Cardputer. M управляет звуком. Сетевые функции работают в деморежиме.'),
         t('deckduo','home-ru'),t('Launcher','Лаунчер')+' · '+render,
         [(t('View gallery','К галерее'),'#launcher'),(t('Download firmware','Скачать прошивку'),release)],[])
     return pages
@@ -205,6 +209,9 @@ gallery = [
         ('pair','Pairing with DeckData','Привязка DeckData'),
         ('downloading','Receiving and verifying files','Загрузка и проверка файлов'),
         ('installed','Installation complete','Установка завершена')]),
+    ('media','Media','Медиа',[
+        ('media','Media browser','Медиаплеер на английском'),
+        ('media-ru','Russian file browser','Медиаплеер на русском')]),
     ('remote','Remote Play','Remote Play',[
         ('remote-home','PC tab on the home screen','Вкладка «ПК» в меню'),
         ('remote','PC pairing code','Код подключения к ПК'),
@@ -259,6 +266,8 @@ def films(lang):
 </div><div class="chapters">{''.join(playlist)}</div></div>
 <details class="launcher-film"><summary>{'Только лаунчер · 0:24 · Без звука' if ru else 'Launcher only · 0:24 · Silent'}</summary>
 <video controls playsinline preload="none" poster="/video/launcher.webp" src="/video/launcher.mp4" aria-label="DeckDuo"></video></details>
+<div class="actions"><a href="{assets}DeckDuo-Cardputer-Media.zip">{'Скачать 9 роликов для microSD · 6 МБ' if ru else 'Get 9 clips for microSD · 6 MB'}</a>
+<a href="{binrepo}/blob/{beta}/Media/{'README.ru.md' if ru else 'README.md'}">{'Подготовить своё видео' if ru else 'Convert your video'}</a></div>
 </section>'''
 
 
@@ -284,9 +293,9 @@ def downloads(lang):
 
 
 def preview_keys(lang):
-    rows=[['Esc',*'1234567890',None,None,'Del'],
+    rows=[['Esc',*'1234567890','-','+','Del'],
           [None,None,'W',None,'R'],[None,None,'A','S','D']+[None]*6+['W',None,'Enter'],
-          [None]*10+['A','S','D','Space']]
+          [None]*9+['M','A','S','D','Space']]
     name = 'Клавиатура Cardputer' if lang=='ru' else 'Cardputer keyboard'
     keys=''.join(f'<button type="button" data-key="{key}" aria-label="{key}" title="{key}" style="grid-area:{i+1}/{j+1}"></button>'
                  for i,row in enumerate(rows) for j,key in enumerate(row) if key)
@@ -333,7 +342,7 @@ def render(slug, lang, page, pages):
         if slug in ('','screenshots'):
             zoom = t('Enlarge screen','Увеличить экран')
             pad = ''.join(f'<button type="button" data-key="{key}" aria-label="{key}">{text}</button>'
-                          for key,text in [('Esc','Esc'),('A','←'),('W','↑'),('S','↓'),('D','→'),('Enter','Enter'),('Space',t('Space','Пробел'))])
+                          for key,text in [('Esc','Esc'),('A','←'),('W','↑'),('S','↓'),('D','→'),('Enter','Enter'),('Space',t('Space','Пробел')),('7',t('7 Media','7 Медиа')),('M',t('M Mute','M Звук'))])
             canvas = '<canvas width="240" height="135" aria-hidden="true" hidden></canvas>'
             display = f'''<figure class="preview" id="demo">
 <div class="handheld">
@@ -382,8 +391,8 @@ def render(slug, lang, page, pages):
         heading = (t('Game ports','Порты игр') if slug=='games' else
                    t('Screenshots','Скриншоты') if slug else t('Explore DeckDuo','Возможности DeckDuo'))
         tiles = f'<section class="collection"><h2>{heading}</h2><div class="tiles">{tiles}</div></section>'
-    kicker = (f'<div class="meta">{t("Interactive demo","Интерактивное демо")} · 0.2.0 beta 1</div>' if slug=='screenshots'
-              else '' if slug else '<div class="meta">Cardputer ADV · 0.2.0 beta 1</div>')
+    kicker = (f'<div class="meta">{t("Interactive demo","Интерактивное демо")} · 0.2.0 beta 2</div>' if slug=='screenshots'
+              else '' if slug else '<div class="meta">Cardputer ADV · 0.2.0 beta 2</div>')
     credit = '' if slug not in ('','screenshots') else link(t('Device photo: M5Stack · interactive demo','Фото: M5Stack · интерактивное демо'),'https://docs.m5stack.com/en/core/Cardputer-Adv')
     return f'''<!doctype html>
 <html lang="{lang}">
@@ -398,7 +407,7 @@ def render(slug, lang, page, pages):
 {alternates}
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css?v=5">
-<script src="/deck.js?v=5" defer></script>
+<script src="/deck.js?v=6" defer></script>
 {('<script src="/films.js" defer></script>' if slug=='screenshots' else '')}
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{lead}">

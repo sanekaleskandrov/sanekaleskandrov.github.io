@@ -22,7 +22,7 @@ async function demo(preview) {
   const keys = preview.querySelector('.keys');
   const label = preview.querySelector('strong');
   const zoom = preview.querySelector('.zoom');
-  const response = await fetch('/deck.wasm?v=1');
+  const response = await fetch('/deck.wasm?v=2');
   if (!response.ok) throw new Error(response.statusText);
   const {instance} = await WebAssembly.instantiate(await response.arrayBuffer());
   const deck = instance.exports;
@@ -46,6 +46,39 @@ async function demo(preview) {
   }
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let animation, release;
+  const clip = document.createElement('video');
+  clip.playsInline = true;
+  clip.preload = 'none';
+  let clipName = '', audio;
+  function tickSound(key) {
+    if (!deck.volume() || !window.AudioContext) return;
+    audio ??= new AudioContext();
+    if (audio.state === 'suspended') audio.resume().catch(() => {});
+    const t = audio.currentTime;
+    const open = key==='Enter' || key==='Space' || /^\d$/.test(key);
+    const back = key==='Del' || key==='Esc';
+    const length = open || back ? .035 : .017;
+    const oscillator = audio.createOscillator(), gain = audio.createGain();
+    oscillator.type = 'triangle';
+    oscillator.frequency.setValueAtTime(open ? 438 : back ? 940 : 790,t);
+    oscillator.frequency.linearRampToValueAtTime(open ? 950 : back ? 430 : 660,t+length);
+    gain.gain.setValueAtTime(0,t);
+    gain.gain.linearRampToValueAtTime(.009*deck.volume(),t+.0015);
+    gain.gain.linearRampToValueAtTime(0,t+length);
+    oscillator.connect(gain).connect(audio.destination);
+    oscillator.start(t);
+    oscillator.stop(t+length);
+  }
+  function videoFrame() {
+    if (!deck.clip()) return;
+    if (clip.readyState>=2) for (const ctx of contexts) ctx.drawImage(clip,0,0,240,135);
+    if (!clip.paused) animation = requestAnimationFrame(videoFrame);
+  }
+  clip.onplaying = () => { cancelAnimationFrame(animation); videoFrame(); };
+  clip.onended = () => press('Esc');
+  clip.onerror = () => { if (deck.clip()) press('Esc'); };
+  document.addEventListener('play', event => { if (event.target!==clip) clip.pause(); },true);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) clip.pause(); });
   function render(previous) {
     cancelAnimationFrame(animation);
     const start = deck.title();
@@ -53,6 +86,18 @@ async function demo(preview) {
     label.textContent = title;
     viewer.querySelector('p').textContent = title + (ru ? ' · Демо интерфейса' : ' · Interface demo');
     lcd.setAttribute('aria-label', (ru ? 'Увеличить экран: ' : 'Enlarge screen: ') + title);
+    if (deck.clip()) {
+      clip.volume=deck.volume()/10;
+      clip.muted=!deck.volume();
+      if (clipName!==title) {
+        clipName=title;
+        clip.src='/video/'+title.toLowerCase();
+        document.querySelectorAll('video').forEach(el => el.pause());
+        clip.play().catch(() => {});
+      } else videoFrame();
+      return;
+    }
+    if (clipName) { clip.pause(); clipName=''; clip.removeAttribute('src'); clip.load(); }
     if (previous === deck.selected() || deck.selected() < 0 || motion.matches) return draw(32);
     const time = performance.now();
     function tick(t) {
@@ -65,7 +110,13 @@ async function demo(preview) {
   const codes = {Enter:13, Esc:27, Del:8, Space:32};
   function press(key) {
     const previous = deck.selected();
+    if (deck.clip() && (key==='Space'||key==='Enter')) {
+      if (clip.paused) clip.play().catch(() => {});
+      else clip.pause();
+      return;
+    }
     deck.press(codes[key] ?? key.charCodeAt(0));
+    if (!deck.clip()) tickSound(key);
     clearTimeout(release);
     const buttons = keys.querySelectorAll('[data-key]');
     buttons.forEach(b => b.classList.toggle('pressed',b.dataset.key===key));
@@ -92,7 +143,7 @@ async function demo(preview) {
     viewer.onclick = event => { if (event.target === viewer) viewer.close(); };
   } else zoom.hidden = true;
   const aliases = {ArrowUp:'W',ArrowDown:'S',ArrowLeft:'A',ArrowRight:'D',
-    Escape:'Esc',Backspace:'Del',Space:'Space',Enter:'Enter',NumpadEnter:'Enter'};
+    Escape:'Esc',Backspace:'Del',Space:'Space',Enter:'Enter',NumpadEnter:'Enter',Minus:'-',Equal:'+',KeyM:'M'};
   document.addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
         header.classList.contains('open') || event.target.closest('video,#video') ||
@@ -104,7 +155,7 @@ async function demo(preview) {
     const key = aliases[event.code] ?? event.code.match(/^(?:Key([WASDR])|Digit([0-9]))$/)?.[0].slice(-1);
     if (!key || (event.repeat && !'WASD'.includes(key))) return;
     if (['ArrowDown','ArrowUp','Space','Backspace'].includes(event.code) &&
-        !viewer.open && !preview.contains(event.target)) return;
+        !viewer.open && !deck.clip() && !preview.contains(event.target)) return;
     event.preventDefault();
     press(key);
   });

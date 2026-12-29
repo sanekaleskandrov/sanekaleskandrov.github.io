@@ -8,7 +8,7 @@
 | **GTA Vice City** | **Remote Play** |
 | ![VC3D installer](docs/images/vice.png) | ![Windows connection](docs/images/remote.png) |
 
-Desktop renders from the new firmware. [Interactive gallery](https://sanekaleskandrov.github.io/screenshots/) · [Скриншоты на русском](https://sanekaleskandrov.github.io/ru/screenshots/) · [Network beta](https://github.com/sanekaleskandrov/BinDeck/releases/tag/v0.2.0-beta.1)
+Desktop renders from the new firmware. [Interactive gallery](https://sanekaleskandrov.github.io/screenshots/) · [Геймплей по главам](https://sanekaleskandrov.github.io/ru/screenshots/#video) · [Media beta](https://github.com/sanekaleskandrov/BinDeck/releases/tag/v0.2.0-beta.2)
 
 Project site for the DeckDuo firmware preview, [BinDeck](https://github.com/sanekaleskandrov/BinDeck),
 [Cardputer-Ports](https://github.com/sanekaleskandrov/Cardputer-Ports),
@@ -32,4 +32,5 @@ The [M5Stack Cardputer ADV product photo](https://m5stack-doc.oss-cn-shenzhen.al
 is cropped and composited with the DeckDuo menu. `docs/deck.wasm` is a browser
 build of the firmware renderer, shelf, store, setup and remote controls. The
 demo uses a sample card and simulated services. Enter previews stills rather
-than running ESP32 binaries. The static page still works without WebAssembly.
+than running ESP32 binaries. Press 7 for playable clips and M for sound.
+The static page still works without WebAssembly.
