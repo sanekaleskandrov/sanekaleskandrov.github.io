@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BinDeck — запуск игр с microSD на M5Stack Cardputer ADV</title>
+<meta name="description" content="BinDeck — отдельный лаунчер для M5Stack Cardputer ADV. Он читает совместимые приложения ESP32-S3 с карты FAT32 и запускает их из оперативной памяти без перезаписи раздела flash.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://sanekaleskandrov.github.io/ru/bindeck/">
+<link rel="alternate" hreflang="en" href="https://sanekaleskandrov.github.io/bindeck/">
+<link rel="alternate" hreflang="ru" href="https://sanekaleskandrov.github.io/ru/bindeck/">
+<link rel="alternate" hreflang="x-default" href="https://sanekaleskandrov.github.io/bindeck/">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:title" content="BinDeck — запуск игр с microSD на M5Stack Cardputer ADV">
+<meta property="og:description" content="BinDeck — отдельный лаунчер для M5Stack Cardputer ADV. Он читает совместимые приложения ESP32-S3 с карты FAT32 и запускает их из оперативной памяти без перезаписи раздела flash.">
+<meta property="og:url" content="https://sanekaleskandrov.github.io/ru/bindeck/">
+<meta property="og:site_name" content="DeckDuo">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:image" content="https://sanekaleskandrov.github.io/images/library.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://sanekaleskandrov.github.io/ru/bindeck/", "name": "BinDeck — запуск игр с microSD на M5Stack Cardputer ADV", "description": "BinDeck — отдельный лаунчер для M5Stack Cardputer ADV. Он читает совместимые приложения ESP32-S3 с карты FAT32 и запускает их из оперативной памяти без перезаписи раздела flash.", "inLanguage": "ru", "author": {"@type": "Person", "name": "sanekaleskandrov", "url": "https://github.com/sanekaleskandrov"}, "isPartOf": {"@type": "WebSite", "url": "https://sanekaleskandrov.github.io/", "name": "DeckDuo"}, "mainEntity": {"@type": "SoftwareSourceCode", "name": "BinDeck", "codeRepository": "https://github.com/sanekaleskandrov/BinDeck"}, "image": "https://sanekaleskandrov.github.io/images/library.png"}</script>
+</head>
+<body>
+<header>
+<a href="/ru/" class="brand"><img src="/mark.svg" alt="" width="34" height="34">DeckDuo</a>
+<nav><a href="/ru/games/">Магазин игр</a><a href="/ru/bindeck/" aria-current="page">BinDeck</a><a href="/ru/vice-city/">GTA Vice City</a><a href="/ru/remote-play/">Remote Play</a><a href="/ru/pockettg/">PocketTG-ADV</a><a href="/ru/screenshots/">Скриншоты</a></nav><a href="/bindeck/" class="lang" lang="en" hreflang="en">English</a>
+</header>
+<main>
+<section class="hero">
+<div><div class="meta">M5Stack Cardputer ADV</div><h1>BinDeck</h1><p>BinDeck — отдельный лаунчер для M5Stack Cardputer ADV. Он читает совместимые приложения ESP32-S3 с карты FAT32 и запускает их из оперативной памяти без перезаписи раздела flash.</p>
+<div class="actions"><a href="https://github.com/sanekaleskandrov/BinDeck/releases/tag/v0.1.0">Скачать v0.1.0</a><a href="https://github.com/sanekaleskandrov/BinDeck">Исходный код</a></div></div>
+<figure><div class="screen"><img src="/images/library.png" width="720" height="405" alt="BinDeck — BinDeck · Рендер на ПК"></div><figcaption>BinDeck · Рендер на ПК</figcaption></figure>
+</section>
+<section class="collection"><h2>Скриншоты</h2><div class="tiles"><a class="tile" href="/images/launch.png"><img src="/images/launch.png" width="720" height="405"
+        alt="Подтверждение запуска — Рендер на ПК" loading="lazy"><div><small>Рендер на ПК</small><h3>Подтверждение запуска</h3></div></a><a class="tile" href="/images/deck-library.png"><img src="/images/deck-library.png" width="720" height="405"
+        alt="Иконки игр — Рендер на ПК" loading="lazy"><div><small>Рендер на ПК</small><h3>Иконки игр</h3></div></a><a class="tile" href="/ru/screenshots/"><img src="/images/home-ru.png" width="720" height="405"
+        alt="Главное меню — Рендер на ПК" loading="lazy"><div><small>Рендер на ПК</small><h3>Главное меню</h3></div></a></div></section>
+<section class="body"><article><h2>Как запустить HELLO</h2><p>Скопируй BD-EN.bin и HELLO.bin в /Firmware на карте. Безопасно извлеки карту, выйди из режима USB-накопителя и открой BD-EN.bin через уже установленный RAM-лаунчер. Выбери HELLO.bin клавишами W/S и дважды нажми Enter.</p><p><a href="https://github.com/sanekaleskandrov/BinDeck/blob/main/README.ru.md">Все способы запуска</a></p></article>
+<article><h2>Какие файлы подходят?</h2><p>Офлайн-лаунчер проверяет сегменты образа, точку входа и SHA-256. Обычная прошивка для flash не запустится как RAM-приложение. Магазин Wi-Fi и Remote Play находятся в главном меню DeckDuo.</p><p><a href="https://github.com/sanekaleskandrov/BinDeck/blob/main/PORTING.ru.md">Как перенести игру</a></p></article>
+</section>
+</main>
+<footer><a href="https://github.com/sanekaleskandrov">@sanekaleskandrov</a> <a href="https://github.com/sanekaleskandrov/Cardputer-Ports/blob/main/README.ru.md">Cardputer-Ports</a>
+<a href="https://github.com/sanekaleskandrov/reVC-ADV">reVC-ADV</a> <a href="https://github.com/sanekaleskandrov/PocketTG-ADV">PocketTG-ADV</a> <a href="/sitemap.xml">Карта сайта</a></footer>
+</body>
+</html>
