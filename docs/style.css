@@ -19,6 +19,9 @@ body {margin:0; background:var(--bg); color:var(--type); font:400 16px/1.6 Manro
 header,main,footer {width:min(1200px,100% - 64px); margin:auto}
 a {color:inherit; text-underline-offset:4px}
 button {font:inherit; cursor:pointer; color:inherit}
+.skip {position:fixed; top:8px; left:8px; background:var(--bg); padding:12px; z-index:5; transform:translateY(-140%)}
+.skip:focus {transform:none}
+button,a {touch-action:manipulation}
 a,button {transition:background-color .16s ease,color .16s ease,border-color .16s ease}
 :focus-visible {outline:3px solid var(--accent); outline-offset:4px}
 h1,h2,h3,p,figure,ul {margin:0}
@@ -37,9 +40,11 @@ nav [aria-current],a:hover,.body a {color:var(--accent)}
 #menu {display:none}
 .hero {display:grid; grid-template-columns: minmax(0, .88fr) minmax(0,1.12fr); gap:64px; align-items:center; padding:64px 0 56px}
 .hero.text-only {display:block; max-width:780px}
-.home h1 {font-size:clamp(68px,7vw,100px); letter-spacing:-.05em; line-height:1.04; margin:12px 0 24px}
+.home {padding:80px 0 44px; grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr)}
+.home h1 {font-size:clamp(68px,7.8vw,108px); letter-spacing:-.06em; line-height:1.04; margin:16px 0 24px}
 .meta,figcaption,.tile small {font-size:14px; font-weight:500; color:var(--muted)}
-.meta {font-size:16px; color:var(--dim)}
+.meta {display:flex; align-items:center; gap:10px; color:var(--dim)}
+.meta::before {content:""; width:20px; height:12px; background:repeating-linear-gradient(90deg,var(--accent) 0 4px,transparent 4px 8px); transform:skewX(-20deg)}
 .hero p,.body p,#downloads p {color:var(--dim); max-width:66ch; text-wrap:pretty}
 .hero p {font-size:clamp(17px,1.4vw,20px)}
 .actions {margin-top:32px; gap:12px}
@@ -52,10 +57,38 @@ figure {min-width:0}
 .screen img,.tile img {display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; image-rendering:pixelated}
 .screen img {border-radius:8px; outline:4px solid #0e1216}
 figcaption {text-align:center; margin-top:12px}
-.keys {display:grid; grid-template-columns:1.5fr repeat(6,1fr); gap:8px; margin-top:16px}
-.keys button {height:40px; border-radius:8px; background:#15191e; border:1px solid #404850; border-bottom:4px solid #0c0f13; font:500 15px var(--mono); color:var(--dim)}
-.keys button:hover,.keys [aria-pressed=true] {border-top-color:var(--accent); color:var(--accent); background:#1b3030}
-.keys button:active {transform:translateY(2px)}
+.preview {position:relative; isolation:isolate}
+.preview::before {content:""; position:absolute; inset:-12% 0 4% -8%; background:radial-gradient(#59716d 1px, transparent 1.3px) center/18px 18px,radial-gradient(ellipse,#19664d50,transparent 71%); mask-image:radial-gradient(ellipse,#000 30%,transparent 73%); z-index:-1}
+.handheld {position:relative; width:90%; margin:auto; transform:rotate(-5deg); touch-action:pan-y pinch-zoom}
+.handheld::before {content:""; position:absolute; inset:3% 1% .6%; border-radius:5% / 8%; background:#30353a; box-shadow:0 6px #45494c,0 11px #26292e,0 13px #383d41,0 24px 28px #06090c99; z-index:-1}
+.case {width:100%; height:auto; display:block; user-select:none; pointer-events:none}
+/* Display and physical key positions in the cropped 856 × 550 product photo. */
+.lcd {position:absolute; left:25.584%; top:7.09%; width:28.038%; aspect-ratio:16/9; cursor:zoom-in; border-radius:2px; background:#111827}
+.lcd img,canvas {width:100%; height:auto; display:block; border-radius:inherit}
+canvas {touch-action:pan-y pinch-zoom}
+.lcd:hover {outline:2px solid var(--accent)}
+.keys {position:absolute; left:2.1%; top:39.6%; width:95.6%; height:55%; display:grid; grid-template-columns:repeat(14,1fr); grid-template-rows:repeat(4,1fr)}
+.keys button {background:none; border:none; position:relative; padding:0; border-radius:4px}
+.keys button::after {content:""; position:absolute; inset:60% 16% 9%; border-radius:20% / 30%}
+.keys button:is([data-key=W],[data-key=S],[data-key=A],[data-key=D],[data-key=Enter])::after {border:1px solid var(--accent)}
+.keys button:hover::after,.keys button.pressed::after {background:var(--accent); box-shadow:0 2px 0 #296854,inset 0 2px 0 #adf9e3}
+.keys button:focus-visible {outline-color:#127562; outline-offset:0}
+.keys button:active::after {transform:translateY(2px)}
+.preview figcaption {margin:56px auto 0}
+.stepper,.stepper span,.stepper button {display:flex; align-items:center; justify-content:center}
+.stepper {gap:8px; color:var(--type)}
+.stepper span {width:172px; gap:10px}
+.stepper strong {font-weight:500; font-size:16px}
+.stepper button {background:none; padding:0; border:1px solid var(--line); border-radius:10px; font-size:22px; width:44px; height:44px; color:var(--dim)}
+.stepper button:hover {border-color:var(--accent); color:var(--accent)}
+.stepper .zoom {margin-left:8px}
+.hint {display:block; margin-top:12px; font-size:14px}
+#viewer {width:min(94vw,max(270px,calc((100dvh - 202px)*16/9)),960px); overscroll-behavior:contain}
+#viewer canvas {image-rendering:pixelated}
+#viewer p {font-size:14px; text-align:center; margin:12px auto}
+.pad {display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin:14px auto 0}
+.pad button {font:16px var(--mono); margin:0; padding:0 12px}
+.pad button:hover,.pad button:active {border-color:var(--accent)}
 .body,.collection {border-top:1px solid var(--line); padding:40px 0 48px; scroll-margin-top:16px}
 .body {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:40px 64px}
 .body article {overflow-wrap:anywhere}
@@ -67,7 +100,10 @@ article h2 {font-size:22px; margin-bottom:12px}
 .tile img {border-radius:12px; background:var(--panel)}
 .tile>div,.shot span {padding-top:12px}
 .tile:hover img {outline:2px solid var(--accent); outline-offset:2px}
-.home + .collection .tiles {grid-template-columns:1.25fr 1fr 1fr}
+.home + .collection .tile>div {display:flex; flex-direction:column-reverse; gap:4px}
+.home + .collection .tile h3 {display:flex; align-items:center; justify-content:space-between}
+.home + .collection .tile h3::after {content:""; width:12px; height:12px; border-right:2px solid; border-top:2px solid; background:linear-gradient(135deg,transparent 46%,currentColor 46% 56%,transparent 56%); color:var(--muted)}
+.home + .collection .tile:hover h3::after {color:var(--accent)}
 #downloads ul {padding:0; list-style:none; margin-top:24px}
 #downloads li {display:grid; grid-template-columns:1fr 1fr 180px; align-items:center; gap:16px; padding:16px 0; border-top:1px solid var(--line)}
 #downloads strong {font-weight:600; font-size:18px}
@@ -75,7 +111,15 @@ article h2 {font-size:22px; margin-bottom:12px}
 #downloads a {display:flex; align-items:center; justify-content:center; gap:8px; min-height:44px; font:500 14px var(--mono); text-decoration:none; color:var(--accent); background:var(--panel); border:1px solid var(--line); border-radius:8px}
 #downloads a:hover {border-color:var(--accent)}
 footer {border-top:1px solid var(--line); border-bottom:0; padding:24px 0 32px}
-.jump {padding-bottom:32px; gap:12px}
+.jump {padding-bottom:32px; gap:8px}
+.jump a {border:1px solid var(--line); padding:9px 16px; border-radius:24px; text-decoration:none}
+.jump a:hover {border-color:var(--accent)}
+#launcher .tiles {grid-template-columns:repeat(12,minmax(0,1fr)); gap:24px 18px; counter-reset:game}
+#launcher .shot {grid-column:span 3; counter-increment:game}
+#launcher .shot:nth-child(-n+3) {grid-column:span 4}
+#launcher .shot span::before {content:counter(game,decimal-leading-zero); font:13px var(--mono); color:var(--accent); margin-right:12px}
+.showcase h1 {margin-top:14px}
+.shot img {border:1px solid #333d45}
 .shot span {font-weight:500}
 dialog {background:transparent; color:var(--type); padding:0; border:0; width:min(96vw,calc((100dvh - 144px)*16/9),1440px); max-width:96vw}
 dialog::backdrop {background:#080b0ef7}
@@ -98,9 +142,11 @@ body:has(dialog[open]) {overflow:hidden}
   #primary {flex-basis:100%; order:4}
   .enhanced:not(.open) #primary {display:none}
   .tiles {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #launcher .tiles {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #launcher .tiles .shot {grid-column:auto}
+  #launcher .tiles .shot:first-child {grid-column:1/-1}
   .home + .collection .tiles {grid-template-columns:repeat(3,minmax(0,1fr))}
-  .keys {gap:4px}
-  .keys button {font-size:13px; padding:0}
+  .preview figcaption {margin-top:44px}
   .hero {padding:40px 0}
   .actions {margin-top:24px}
   .actions a {padding:8px 12px; font-size:14px}
@@ -127,10 +173,18 @@ body:has(dialog[open]) {overflow:hidden}
   .tiles,.home + .collection .tiles {grid-template-columns:1fr}
   .body,.collection,.hero {padding:32px 0}
   .screen {padding:8px; border-radius:16px}
-  .keys {margin-top:12px}
-  .keys button {font-size:12px}
+  .handheld {width:94%}
+  .stepper {gap:4px}
+  .stepper .zoom {margin-left:0}
+  .stepper span {width:min(164px,100% - 144px); gap:6px}
+  .stepper strong {font-size:14px}
+  .hint {font-size:13px}
   .actions a {min-height:44px}
-  .jump {gap:4px 8px}
+  .jump {gap:6px}
+  .jump a {font-size:13px; padding:8px 12px}
+  #launcher .tiles {gap:18px 12px; font-size:14px}
+  #launcher .shot img {border-radius:8px}
+  #launcher .shot span::before {display:none}
 }
 @media(max-width:360px) {
   header,main,footer {width:calc(100% - 32px)}
@@ -142,5 +196,5 @@ body:has(dialog[open]) {overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce) {
   a,button {transition:none}
-  .keys button:active {transform:none}
+  .keys button:active::after {transform:none}
 }

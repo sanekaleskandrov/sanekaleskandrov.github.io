@@ -1,4 +1,4 @@
-const modal = document.querySelector('dialog');
+const modal = document.querySelector('dialog[aria-labelledby="caption"]');
 const shots = [...document.querySelectorAll('.shot')];
 const image = modal.querySelector('img');
 const [exit, previous, next] = modal.querySelectorAll('button');

@@ -11,6 +11,9 @@ github = f'https://github.com/{author}'
 ports, binrepo, vc, fork, tg = [github + '/' + name for name in
     ('Cardputer-Ports', 'BinDeck', 'Vice-City-Cardputer-ADV', 'reVC-ADV', 'PocketTG-ADV')]
 upstream = 'https://github.com/Velipetroll/GTA_VC_POTATO_EDITION_-reVC-'
+beta = 'v0.2.0-beta.1'
+release = binrepo+'/releases/tag/'+beta
+assets = binrepo+'/releases/download/'+beta+'/'
 pager = 'https://github.com/pxn00/telegram-pager-cardputer'
 languages = ('en', 'ru')
 
@@ -42,27 +45,27 @@ def content(lang):
     add('', 'DeckDuo',
         t('DeckDuo firmware for M5Stack Cardputer ADV | Games & launcher',
           'DeckDuo — игровая прошивка для M5Stack Cardputer ADV'),
-        t('An experimental gaming firmware for M5Stack Cardputer ADV. Launch games from microSD, download them over Wi-Fi or play a Windows game with the handheld keyboard.',
-          'Тестовая игровая прошивка для M5Stack Cardputer ADV. Запускай игры с microSD, скачивай их по Wi-Fi или управляй игрой на ПК с клавиатуры Cardputer.'),
+        t('Gaming firmware for M5Stack Cardputer ADV. Launch games from microSD, download them over Wi-Fi or stream a Windows game to the handheld.',
+          'Игровая прошивка для M5Stack Cardputer ADV. Запускай игры с microSD, скачивай их по Wi-Fi или играй на карманном экране через Remote Play.'),
         t('deckduo','home-ru'), t('DeckDuo home screen','Главное меню DeckDuo')+' · '+render,
-        [(t('Download games','Скачать игры'),path('games',lang)+'#downloads'),(t('View screenshots','Скриншоты'),path('screenshots',lang))],
-        [(t('What can I download today?','Что уже можно скачать?'),
-          t('The standalone BinDeck v0.1.0 launcher and the HELLO demo are available on GitHub. The full DeckDuo firmware with network features is a development build. The BinDeck download runs in RAM and does not install DeckDuo.',
-            'На GitHub опубликованы отдельный лаунчер BinDeck v0.1.0 и демо HELLO. Полная прошивка DeckDuo с сетевыми функциями пока в разработке. Файл BinDeck работает в оперативной памяти и не устанавливает DeckDuo.'),
-          [(t('BinDeck downloads','Файлы BinDeck'),binrepo+'/releases/latest'),(t('Setup screenshots','Снимки настройки'),path('screenshots',lang)+'#setup')]),
+        [(t('Download firmware','Скачать прошивку'),release),(t('Download games','Скачать игры'),path('games',lang)+'#downloads')],
+        [(t('Installing the network update','Как установить сетевую версию'),
+          t('DeckDuo 0.2.0 beta 1 includes the Wi-Fi store and Remote Play. DeckDuo.bin updates the existing deckdu app partition. Check the partition layout before installing. Desktop tests passed; the build still needs a hardware test.',
+            'В DeckDuo 0.2.0 beta 1 есть магазин по Wi-Fi и Remote Play. Файл DeckDuo.bin обновляет существующий раздел deckdu. Перед установкой проверь разметку. Сборка прошла тесты на ПК, проверка на плате ещё впереди.'),
+          [(t('Update guide','Инструкция по обновлению'),binrepo+'/blob/'+beta+'/'+t('DECKDUO.md','DECKDUO.ru.md')),('SHA-256',assets+'SHA256SUMS.txt')]),
          (t('Which device does it run on?','Для какого устройства сделана прошивка?'),
           t('The target is the Cardputer ADV (K132-Adv) with an ESP32-S3, a 240 × 135 display and no PSRAM. The launcher checks the RAM image before running it. Larger game files stay on a FAT32 microSD.',
             'Целевая плата — Cardputer ADV (K132-Adv) с ESP32-S3 и экраном 240 × 135, без PSRAM. Лаунчер проверяет образ перед запуском. Большие файлы игр остаются на карте microSD с FAT32.'),
           [(t('How RAM ports work','Как устроены RAM-порты'),binrepo+'/blob/main/'+t('PORTING.md','PORTING.ru.md'))]),
          (t('Home screen shortcuts','Клавиши главного меню'),
-          t('Press 1 for the game library, 2 for Geometry Dash, 3 for Wi-Fi, 4 for the store and 5 for language and time. Press 6 for Remote Play. Use A/D to switch tabs and Enter to open one.',
-            '1 — библиотека игр, 2 — Geometry Dash, 3 — Wi-Fi, 4 — магазин, 5 — язык и время, 6 — Remote Play. Переключай вкладки клавишами A/D и открывай их через Enter.'),
+          t('Scroll with W/S. Each game has its own background. Enter starts the selected game on the handheld. Use A/D to switch sections, 1 for games, 3 for Wi-Fi, 4 for the store, 5 for setup and 6 for Remote Play. The browser demo shows still frames and simulates device services.',
+            'Листай игры клавишами W/S. Фон меняется вместе с игрой. На устройстве Enter запускает игру. A/D переключают разделы: 1 — игры, 3 — Wi-Fi, 4 — магазин, 5 — настройки, 6 — Remote Play. В браузере вместо запуска игры открываются кадры, а сетевые функции работают в деморежиме.'),
           [(t('Store instructions','Инструкция к магазину'),store)]),
          (t('Where are the forks?','Где найти форки?'),
           t('The reVC-ADV fork preserves the history of the Vice City port. PocketTG-ADV contains an English translation tool for the graphical PocketTGPlus client and a separate Telegram text pager.',
             'Форк reVC-ADV сохраняет историю порта Vice City. В PocketTG-ADV есть утилита для перевода графического клиента PocketTGPlus на английский и отдельный текстовый Telegram-пейджер.'),
           [('reVC-ADV',fork),('PocketTG-ADV',tg)])],
-        [('GTA Vice City','vice-city',device,path('vice-city',lang)),
+        [(t('Game backgrounds','Фоны игр'),t('home-vc','ru-home-vc'),render,path('screenshots',lang)+'#launcher'),
          (t('Game Store','Магазин игр'),t('store','store-ru'),render,path('games',lang)),
          ('Remote Play',t('remote','remote-ru'),render,path('remote-play',lang))])
 
@@ -78,22 +81,22 @@ def content(lang):
             'В каталоге DECK2 есть Signal Grid, GTA San Andreas (SA-STATE), GTA Vice City (VC3D) и Buckshot Roulette 3D (BRM). Для остальных портов ниже даны отдельные инструкции по сборке или запуску.'),
           [(t('Live catalogue','Текущий каталог'),ports+'/blob/main/store/v2/index.txt'),('Signal Grid',ports+'/blob/main/store/grid.c')]),
          (t('Where do the textures come from?','Откуда берутся текстуры?'),
-          t('Press A in the list for GitHub only: no PC is contacted. The store checks files on microSD, then the shared sources.txt on GitHub. There are no public data packs for both GTA ports or Buckshot Roulette 3D yet: keep your own data on the card or upload it to your GitHub repository with store/mirror.py. Press D to allow DeckData over the LAN instead.',
-            'Нажми A в списке для загрузки только с GitHub: ПК не нужен. Магазин проверит файлы на microSD, затем общий список sources.txt на GitHub. Публичных комплектов для обеих GTA и Buckshot Roulette 3D пока нет: храни свои данные на карте или загрузи их в свой репозиторий GitHub через store/mirror.py. Клавиша D вместо этого разрешает DeckData по локальной сети.'),
+          t('DeckDuo checks the card first. Missing files for San Andreas, Vice City and Buckshot Roulette come from Cardputer-Ports-Data on GitHub unless you select a personal repository. Press R to resume, D to use DeckData on your LAN or A to return to GitHub.',
+            'Сначала DeckDuo проверяет карту. Недостающие файлы для San Andreas, Vice City и Buckshot Roulette магазин берёт из Cardputer-Ports-Data на GitHub, если ты не указал свой репозиторий. R продолжает загрузку, D включает DeckData по локальной сети, A возвращает к GitHub.'),
           [(t('GitHub data source','Свой источник на GitHub'),ports+'/blob/main/store/'+t('GITHUB.md','GITHUB.ru.md')),(t('Publish your game','Опубликовать игру'),ports+'/blob/main/store/'+t('COMMUNITY.md','COMMUNITY.ru.md'))])],
-        [('GTA Vice City','vice-city',device,path('vice-city',lang)),
-         ('GTA San Andreas','san-andreas-game',render,readme(ports,'SA-State/')),
-         ('Buckshot Roulette 3D','roulette-game',render,readme(ports,'BR3D-ADV/')),
-         ('Geometry Dash','geometry-dash',render,readme(ports,'GD-ADV-project/')),
-         ('FR Legends','fr-legends',device,readme(ports,'FRL-ADV-V7/FRL-ADV/')),
-         ('Wheelie Challenge','wheelie',device,readme(ports,'Wheelie-ADV/'))],repo=ports)
+        [('GTA Vice City',t('home-vc','ru-home-vc'),render,path('vice-city',lang)),
+         ('GTA San Andreas',t('deckduo','home-ru'),render,readme(ports,'SA-State/')),
+         ('Buckshot Roulette 3D',t('home-brm','ru-home-brm'),render,readme(ports,'BR3D-ADV/')),
+         ('Geometry Dash',t('home-gd','ru-home-gd'),render,readme(ports,'GD-ADV-project/')),
+         ('FR Legends',t('home-frl','ru-home-frl'),render,readme(ports,'FRL-ADV-V7/FRL-ADV/')),
+         ('Wheelie Challenge',t('home-wc','ru-home-wc'),render,readme(ports,'Wheelie-ADV/'))],repo=ports)
 
     add('bindeck','BinDeck',
         t('BinDeck RAM launcher for M5Stack Cardputer ADV | ESP32-S3',
           'BinDeck — запуск игр с microSD на M5Stack Cardputer ADV'),
-        t('Press 1 in DeckDuo to browse games by icon and launch them from microSD. The standalone BinDeck v0.1.0 download uses a text list and works offline.',
-          'Нажми 1 в DeckDuo, чтобы открыть библиотеку с иконками и запустить игру с microSD. Отдельная версия BinDeck v0.1.0 работает без сети и показывает текстовый список.'),
-        'deck-library', t('BinDeck in DeckDuo','BinDeck в DeckDuo')+' · '+render,
+        t('DeckDuo lists microSD games on the home screen. Choose with W/S and press Enter to launch. The standalone BinDeck v0.1.0 download uses a text list and works offline.',
+          'Игры с microSD видны сразу на главном экране DeckDuo. Выбери игру через W/S и нажми Enter для запуска. Отдельная версия BinDeck v0.1.0 работает без сети и показывает текстовый список.'),
+        t('home-vc','ru-home-vc'), t('Game selection','Выбор игры')+' · '+render,
         [(t('Download offline v0.1.0','Скачать офлайн-версию v0.1.0'),binrepo+'/releases/tag/v0.1.0'),(source,binrepo)],
         [(t('Try the HELLO demo','Как запустить HELLO'),
           t('Copy BD-EN.bin and HELLO.bin to /Firmware on your card. Eject the card, leave USB storage mode and open BD-EN.bin from your existing RAM launcher. Select HELLO.bin with W/S and press Enter twice.',
@@ -103,8 +106,8 @@ def content(lang):
           t('The offline launcher checks image segments, entry point and SHA-256. A flash firmware image cannot be launched as a RAM app. DeckDuo adds the Wi-Fi store and Remote Play to its own main menu.',
             'Офлайн-лаунчер проверяет сегменты образа, точку входа и SHA-256. Обычная прошивка для flash не запустится как RAM-приложение. Магазин Wi-Fi и Remote Play находятся в главном меню DeckDuo.'),
           [(t('Porting tutorial','Как перенести игру'),binrepo+'/blob/main/'+t('PORTING.md','PORTING.ru.md'))])],
-        [(t('Launch dialog','Подтверждение запуска'),'deck-launch',render,'/images/deck-launch.png'),
-         (t('Image verification','Проверка образа'),'deck-verify',render,'/images/deck-verify.png'),
+        [(t('Game backgrounds','Фоны игр'),t('home-frl','ru-home-frl'),render,path('screenshots',lang)+'#launcher'),
+         (t('Install a game','Установка игры'),t('store','store-ru'),render,path('games',lang)),
          (t('Main menu','Главное меню'),t('deckduo','home-ru'),render,path('screenshots',lang))],repo=binrepo)
 
     add('vice-city','GTA Vice City',
@@ -112,7 +115,7 @@ def content(lang):
           'GTA Vice City на M5Stack Cardputer ADV — VC3D и форк reVC-ADV'),
         t('VC3D is a playable adaptation of GTA Vice City for the ESP32-S3 on M5Stack Cardputer ADV. A software renderer draws the streets, vehicles and pedestrians while the game reads data from microSD.',
           'VC3D — игровая адаптация GTA Vice City для M5Stack Cardputer ADV на ESP32-S3. Город, машины и пешеходы рисуются программно, а данные подгружаются с microSD.'),
-        'vice-city','Washington Beach · '+device,
+        'vice-city',t('On the road','За рулём')+' · '+device,
         [(t('VC3D project','Проект VC3D'),readme(vc)),(t('Download v0.2.0','Скачать v0.2.0'),vc+'/releases/tag/v0.2.0')],
         [(t('Has it run on real hardware?','Игра действительно работает на плате?'),
           t('Yes. The diagnostic build ran on a Cardputer ADV at 240 MHz. Driving reached about 8–10 FPS, dropping to 2.7–5 FPS during some scene changes. The gallery shows 15 frames from the device. The newer language option was tested on a PC.',
@@ -130,8 +133,8 @@ def content(lang):
           t('Use WASD to move or steer, F to enter a vehicle, Space for the handbrake, V for the camera and H for the horn. Press P to save progress.',
             'WASD — движение и руль, F — сесть в машину, пробел — ручник, V — камера, H — гудок. Нажми P, чтобы сохранить прогресс.'),
           [(t('Controls and tests','Управление и тесты'),readme(vc))])],
-        [(t('Police and traffic','Полиция и движение'),'police',device,'/images/police.png'),
-         ('PCJ-600','motorcycle',device,'/images/motorcycle.png'),
+        [(t('Police patrol','Патрульная машина'),'police',device,'/images/police.png'),
+         (t('Riding a motorcycle','Поездка на мотоцикле'),'motorcycle',device,'/images/motorcycle.png'),
          (t('VC3D installation','Установка VC3D'),'vice',render,path('screenshots',lang)+'#store')],repo=vc,base=fork)
 
     add('remote-play','Remote Play',
@@ -140,7 +143,7 @@ def content(lang):
         t('Remote Play streams the primary Windows display to a Cardputer ADV over your home network. The PC runs the game and receives key presses from the handheld.',
           'Remote Play передаёт изображение с основного монитора Windows на Cardputer ADV по домашней сети. Игра выполняется на ПК, а нажатия приходят с клавиатуры Cardputer.'),
         t('remote','remote-ru'), 'Remote Play · '+render,
-        [(t('Windows setup','Настройка Windows'),remote),('RemotePlay.py',binrepo+'/blob/main/RemotePlay/RemotePlay.py')],
+        [(t('Download for Windows','Скачать для Windows'),assets+'RemotePlay-Windows.zip'),(t('Windows setup','Настройка Windows'),remote)],
         [(t('How do I connect?','Как подключиться?'),
           t('On Windows with Python 3.13+ and OpenSSL PSK, run Start-RemotePlay.cmd. Press 6 in DeckDuo, enter the ten digits from the PC and press Enter. Focus the game on the main monitor and press F8. Press G0 on the handheld or F12 on the PC to disconnect.',
             'На Windows с Python 3.13+ и OpenSSL PSK запусти Start-RemotePlay.cmd. Нажми 6 в DeckDuo, введи десять цифр с ПК и нажми Enter. Открой игру на основном мониторе и нажми F8. Для отключения нажми G0 на устройстве или F12 на ПК.'),
@@ -169,23 +172,28 @@ def content(lang):
     add('screenshots',t('Screenshots','Скриншоты'),
         t('DeckDuo firmware screenshots | Cardputer ADV setup, games and Remote Play',
           'Скриншоты прошивки DeckDuo для Cardputer ADV — меню, магазин и игры'),
-        t('Explore the new DeckDuo interface for M5Stack Cardputer ADV. These frames come from the desktop firmware renderer at 240 × 135, enlarged 3×. Network names, times and pairing digits are examples.',
-          'Новый интерфейс DeckDuo для M5Stack Cardputer ADV. Кадры получены на ПК из рендера прошивки в разрешении 240 × 135 и увеличены втрое. Настройки сети, время и коды подключения на снимках демонстрационные.'),
-        'remote-home',t('Remote Play tab','Вкладка Remote Play')+' · '+render,
-        [(t('View gallery','К галерее'),'#setup'),(t('Device captures ↗','Кадры с платы ↗'),vc+'/blob/main/'+t('GALLERY.md','GALLERY.ru.md'))],[])
+        t('Try the launcher right here. W/S changes the game and its background, A/D switches sections. Press Enter to preview a game or 4 to explore the store. Downloads and network connections are simulated.',
+          'Попробуй лаунчер прямо здесь. W/S меняют игру и фон, A/D переключают разделы. Enter открывает превью игры, а 4 — магазин. Загрузки и подключение к сети в демо имитируются.'),
+        t('deckduo','home-ru'),t('Launcher','Лаунчер')+' · '+render,
+        [(t('View gallery','К галерее'),'#launcher'),(t('Download firmware','Скачать прошивку'),release)],[])
     return pages
 
 
 gallery = [
+    ('launcher','Game backgrounds','Фоны игр',[
+        ('deckduo','GTA San Andreas','GTA San Andreas'),
+        ('home-vc','GTA Vice City','GTA Vice City'),
+        ('home-brm','Buckshot Roulette','Buckshot Roulette'),
+        ('home-frl','FR Legends','FR Legends'),
+        ('home-wc','Wheelie Challenge','Wheelie Challenge'),
+        ('home-gd','Geometry Dash','Geometry Dash'),
+        ('home-grid','Signal Grid','Signal Grid')]),
     ('setup','First run','Первый запуск',[
         ('language','Language selection','Выбор языка'),
         ('clock','Network clock and UTC offset','Сетевое время и часовой пояс'),
         ('manual','Manual clock','Настройка часов вручную'),
-        ('wifi','Saved Wi-Fi and offline mode','Сохранённая сеть и автономный режим'),
-        ('home-ru','Russian home screen','Главное меню на русском'),
-        ('deckduo','English home screen','Главное меню на английском')]),
-    ('store','BinDeck and Game Store','BinDeck и магазин игр',[
-        ('deck-library','RAM game library','Библиотека RAM-игр'),
+        ('wifi','Saved Wi-Fi and offline mode','Сохранённая сеть и автономный режим')]),
+    ('store','Game Store','Магазин игр',[
         ('store','Game catalogue','Каталог игр на английском'),
         ('store-ru','Russian catalogue','Каталог игр на русском'),
         ('install','Signal Grid and its boards','Signal Grid и игровые поля'),
@@ -197,14 +205,6 @@ gallery = [
         ('pair','Pairing with DeckData','Привязка DeckData'),
         ('downloading','Receiving and verifying files','Загрузка и проверка файлов'),
         ('installed','Installation complete','Установка завершена')]),
-    ('online','Geometry Dash Online','Geometry Dash Online',[
-        ('gd-gd-ru','Game settings','Настройки игры'),
-        ('gd-search-ru','Quick search','Быстрый поиск'),
-        ('gd-name','Search by name','Поиск по названию'),
-        ('gd-results','Online results','Результаты поиска'),
-        ('gd-added','Saved level','Сохранённый уровень'),
-        ('gd-newplay','Playing a downloaded level','Запуск скачанного уровня'),
-        ('gd-news','News feed','Лента новостей')]),
     ('remote','Remote Play','Remote Play',[
         ('remote-home','PC tab on the home screen','Вкладка «ПК» в меню'),
         ('remote','PC pairing code','Код подключения к ПК'),
@@ -220,28 +220,30 @@ def gallery_html(lang):
         jump.append(f'<a href="#{anchor}">{title}</a>')
         shots = []
         for key, en, label in entries:
+            if ru and anchor=='launcher':
+                key='home-ru' if key=='deckduo' else 'ru-'+key
             caption = escape(label if ru else en)
             assert (root / f'images/{key}.png').is_file()
             shots.append(f'''<a href="/images/{key}.png" class="tile shot"><img src="/images/{key}.png"
  width="720" height="405" alt="DeckDuo — {caption}" loading="lazy"><span>{caption}</span></a>''')
         sections.append(f'<section class="collection" id="{anchor}"><h2>{title}</h2><div class="tiles">{"".join(shots)}</div></section>')
     close,prev,nxt = ('Закрыть','Назад','Далее') if ru else ('Close','Previous','Next')
-    return '<nav class="jump">'+' · '.join(jump)+'</nav>'+''.join(sections)+f'''
+    return '<nav class="jump">' + ''.join(jump)+'</nav>'+''.join(sections)+f'''
 <dialog aria-labelledby="caption">
   <button class="close" aria-label="{close}" autofocus>×</button>
   <img alt="">
   <div class="controls"><button aria-label="{prev}">←</button>
   <span id="caption" aria-live="polite"></span><button aria-label="{nxt}">→</button></div>
-</dialog><script src="/gallery.js"></script>'''
+</dialog><script src="/gallery.js?v=4"></script>'''
 
 
 def downloads(lang):
     ru = lang == 'ru'
     title = 'Файлы для microSD' if ru else 'Downloads for microSD'
-    help_text = ('Распакуй ZIP в корень карты FAT32. Отдельные BIN положи в /Firmware. Для них нужны свои игровые данные в указанных папках.' if ru else
-                 'Extract the ZIP to the root of a FAT32 card. Put individual BIN files in /Firmware and your own game data in the folders shown.')
+    help_text = ('Для установки с ресурсами открой магазин на Cardputer. Вручную распакуй ZIP в корень FAT32 или положи BIN в /Firmware и добавь данные в указанную папку.' if ru else
+                 'Use the on-device store to install games with their data. For manual installation, extract the ZIP at the FAT32 root or put each BIN in /Firmware and its data in the folder shown.')
     complete = 'Игра и 32 поля' if ru else 'Game and 32 boards'
-    data = 'Свои данные' if ru else 'Own data'
+    data = 'Данные:' if ru else 'Data:'
     grab = 'Скачать' if ru else 'Download'
     rows = [('Signal Grid', 'Signal-Grid.zip', complete),
             ('GTA San Andreas', 'SA-STATE.BIN', data+' /Games/SA2'),
@@ -256,19 +258,14 @@ def downloads(lang):
     return html + '</ul></section>'
 
 
-def preview_keys(lang, home):
-    ru = lang == 'ru'
-    keys = [(home,'Меню' if ru else 'Home'),('deck-library','BinDeck'),
-            ('gd-search-ru' if ru else 'gd-name','Geometry Dash'),('wifi','Wi-Fi'),
-            ('store-ru' if ru else 'store','Магазин' if ru else 'Store'),
-            ('language','Язык' if ru else 'Language'),('remote-ru' if ru else 'remote','Remote Play')]
-    name = 'Выбрать экран прошивки' if ru else 'Choose firmware screen'
-    buttons = ''
-    for i,(src,caption) in enumerate(keys):
-        assert (root / f'images/{src}.png').is_file()
-        key = str(i) if i else ('Меню' if ru else 'Home')
-        buttons += f'<button type="button" data-shot="{src}" aria-label="{key} {caption}" title="{caption}" aria-pressed="{str(not i).lower()}">{key}</button>'
-    return f'<div class="keys" role="group" aria-label="{name}" hidden>{buttons}</div>'
+def preview_keys(lang):
+    rows=[['Esc',*'1234567890',None,None,'Del'],
+          [None,None,'W',None,'R'],[None,None,'A','S','D']+[None]*6+['W',None,'Enter'],
+          [None]*10+['A','S','D','Space']]
+    name = 'Клавиатура Cardputer' if lang=='ru' else 'Cardputer keyboard'
+    keys=''.join(f'<button type="button" data-key="{key}" aria-label="{key}" title="{key}" style="grid-area:{i+1}/{j+1}"></button>'
+                 for i,row in enumerate(rows) for j,key in enumerate(row) if key)
+    return f'<div class="keys" role="group" aria-label="{name}" hidden>{keys}</div>'
 
 
 def render(slug, lang, page, pages):
@@ -301,12 +298,41 @@ def render(slug, lang, page, pages):
         structured['mainEntity'] = {'@type':'SoftwareApplication','name':'DeckDuo',
                                     'applicationCategory':'GameApplication','operatingSystem':'ESP-IDF',
                                     'hardwareRequirements':'M5Stack Cardputer ADV (ESP32-S3)',
+                                    'softwareVersion':beta[1:], 'downloadUrl':release,
                                     'author':author_data, 'url':url, 'description':page['lead']}
     if image:
         assert (root / f'images/{image}.png').is_file()
         structured['image'] = site+'/images/'+image+'.png'
-        keys = '' if slug else preview_keys(lang, image)
-        display = f'<figure><div class="screen"><img src="/images/{image}.png" width="720" height="405" alt="{name} — {label}">{keys}</div><figcaption aria-live="polite">{label}</figcaption></figure>'
+        shot = f'<img src="/images/{image}.png" width="720" height="405" alt="{name} — {label}">'
+        display = f'<figure><div class="screen">{shot}</div><figcaption>{label}</figcaption></figure>'
+        if slug in ('','screenshots'):
+            zoom = t('Enlarge screen','Увеличить экран')
+            pad = ''.join(f'<button type="button" data-key="{key}" aria-label="{key}">{text}</button>'
+                          for key,text in [('Esc','Esc'),('A','←'),('W','↑'),('S','↓'),('D','→'),('Enter','Enter'),('Space',t('Space','Пробел'))])
+            canvas = '<canvas width="240" height="135" aria-hidden="true" hidden></canvas>'
+            display = f'''<figure class="preview" id="demo">
+<div class="handheld">
+<img src="/images/cardputer-adv.webp" class="case" alt="M5Stack Cardputer ADV" width="856" height="550" fetchpriority="high">
+<a class="lcd" href="/images/{image}.png" aria-label="{zoom}">{shot}{canvas}</a>
+{preview_keys(lang)}
+</div>
+<figcaption>
+<div class="stepper" hidden>
+<button type="button" data-key="W" aria-label="{t('Up','Вверх')}">↑</button>
+<span aria-live="polite"><strong>GTA San Andreas</strong></span>
+<button type="button" data-key="S" aria-label="{t('Down','Вниз')}">↓</button>
+<button type="button" class="zoom" aria-label="{zoom}" title="{zoom}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></button>
+</div>
+<span class="hint" hidden>{t('Try W / S on the photo or keyboard · Tap the screen to enlarge','Нажми W / S на фото или клавиатуре · Коснись экрана для увеличения')}</span>
+<span class="fallback">{label}</span>
+</figcaption>
+<dialog aria-label="{zoom}" id="viewer">
+<button class="close" aria-label="{t('Close','Закрыть')}">×</button>
+<div tabindex="-1" autofocus class="viewport">{canvas}</div>
+<div class="pad">{pad}</div>
+<p aria-live="polite"></p>
+</dialog></figure>'''
+            structured['image'] = site+'/images/deckduo-'+lang+'.jpg'
         social = f'<meta property="og:image" content="{structured["image"]}">'
     else:
         display = ''
@@ -329,20 +355,23 @@ def render(slug, lang, page, pages):
         heading = (t('Game ports','Порты игр') if slug=='games' else
                    t('Screenshots','Скриншоты') if slug else t('Explore DeckDuo','Возможности DeckDuo'))
         tiles = f'<section class="collection"><h2>{heading}</h2><div class="tiles">{tiles}</div></section>'
-    kicker = '' if slug else '<div class="meta">M5Stack Cardputer ADV</div>'
+    kicker = (f'<div class="meta">{t("Interactive demo","Интерактивное демо")} · 0.2.0 beta 1</div>' if slug=='screenshots'
+              else '' if slug else '<div class="meta">Cardputer ADV · 0.2.0 beta 1</div>')
+    credit = '' if slug not in ('','screenshots') else link(t('Device photo: M5Stack · interactive demo','Фото: M5Stack · интерактивное демо'),'https://docs.m5stack.com/en/core/Cardputer-Adv')
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111417">
 <title>{title}</title>
 <meta name="description" content="{lead}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="{url}">
 {alternates}
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=2">
-<script src="/deck.js" defer></script>
+<link rel="stylesheet" href="/style.css?v=4">
+<script src="/deck.js?v=4" defer></script>
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{lead}">
 <meta property="og:url" content="{url}">
@@ -353,13 +382,14 @@ def render(slug, lang, page, pages):
 <script type="application/ld+json">{json.dumps(structured,ensure_ascii=False)}</script>
 </head>
 <body>
+<a class="skip" href="#content">{t('Skip to content','К содержимому')}</a>
 <header>
 <a href="{path('',lang)}" class="brand"><img src="/mark.svg" alt="" width="34" height="34">DeckDuo</a>
 <nav id="primary">{nav}</nav>{switch}
 <button id="menu" hidden aria-controls="primary" aria-expanded="false">{t('Menu','Меню')}</button>
 </header>
-<main>
-<section class="hero{' home' if not slug else '' if image else ' text-only'}">
+<main id="content">
+<section class="hero{' home' if not slug else ' showcase' if slug=='screenshots' else '' if image else ' text-only'}">
 <div>{kicker}<h1>{name}</h1><p>{lead}</p>
 <div class="actions">{actions}</div></div>
 {display}
@@ -369,7 +399,7 @@ def render(slug, lang, page, pages):
 {gallery_html(lang) if slug=='screenshots' else '<section class="body">'+sections+'</section>'}
 </main>
 <footer>{link('@'+author,github)} {link('Cardputer-Ports',readme_url(lang))}
-{link('reVC-ADV',fork)} {link('PocketTG-ADV',tg)} {link(t('Sitemap','Карта сайта'),'/sitemap.xml')}</footer>
+{link('reVC-ADV',fork)} {link('PocketTG-ADV',tg)} {credit} {link(t('Sitemap','Карта сайта'),'/sitemap.xml')}</footer>
 </body>
 </html>
 '''

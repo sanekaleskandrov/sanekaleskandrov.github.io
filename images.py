@@ -7,22 +7,15 @@ images = root / 'docs/images'
 images.mkdir(parents=True, exist_ok=True)
 sources = {
     'BinDeck': {name: 'screens/' + name for name in (
-        'deckduo', 'home-ru', 'deck-launch', 'deck-verify', 'remote', 'remote-ru',
+        'deckduo', 'home-ru', 'remote', 'remote-ru',
         'store', 'store-ru', 'language', 'install', 'pair', 'clock', 'manual', 'wifi',
-        'remote-home', 'deck-library', 'sa-ru', 'san-andreas', 'vice', 'roulette',
-        'downloading', 'installed', 'gallery')},
+        'remote-home', 'sa-ru', 'san-andreas', 'vice', 'roulette',
+        'downloading', 'installed', 'gallery',*(lang+'home-'+game for lang in ('','ru-')
+        for game in ('vc','brm','frl','wc','gd','grid')))},
     'Vice-City-Cardputer-ADV': {
-        'vice-city': 'Cardputer/screens/04-drive',
-        'police': 'Cardputer/screens/10-siren',
-        'motorcycle': 'Cardputer/screens/12-bike'},
-    'Cardputer-Ports': {
-        'san-andreas-game': 'SA-State/screens/freddy',
-        'roulette-game': 'BR3D-ADV/screens/full',
-        'geometry-dash': 'GD-ADV-project/screens/ship',
-        **{'gd-'+key: 'GD-ADV-project/screens/'+key for key in
-           ('gd-ru', 'search-ru', 'name', 'results', 'added', 'newplay', 'news')},
-        'fr-legends': 'FRL-ADV-V7/FRL-ADV/device/steer',
-        'wheelie': 'Wheelie-ADV/wheelie'}
+        'vice-city': 'Cardputer/screens/14-drive',
+        'police': 'Cardputer/screens/09-police',
+        'motorcycle': 'Cardputer/screens/13-bike-ride'}
 }
 for repo, files in sources.items():
     for name, path in files.items():

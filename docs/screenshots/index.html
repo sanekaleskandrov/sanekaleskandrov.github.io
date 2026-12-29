@@ -3,47 +3,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111417">
 <title>DeckDuo firmware screenshots | Cardputer ADV setup, games and Remote Play</title>
-<meta name="description" content="Explore the new DeckDuo interface for M5Stack Cardputer ADV. These frames come from the desktop firmware renderer at 240 × 135, enlarged 3×. Network names, times and pairing digits are examples.">
+<meta name="description" content="Try the launcher right here. W/S changes the game and its background, A/D switches sections. Press Enter to preview a game or 4 to explore the store. Downloads and network connections are simulated.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://sanekaleskandrov.github.io/screenshots/">
 <link rel="alternate" hreflang="en" href="https://sanekaleskandrov.github.io/screenshots/">
 <link rel="alternate" hreflang="ru" href="https://sanekaleskandrov.github.io/ru/screenshots/">
 <link rel="alternate" hreflang="x-default" href="https://sanekaleskandrov.github.io/screenshots/">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=2">
-<script src="/deck.js" defer></script>
+<link rel="stylesheet" href="/style.css?v=4">
+<script src="/deck.js?v=4" defer></script>
 <meta property="og:title" content="DeckDuo firmware screenshots | Cardputer ADV setup, games and Remote Play">
-<meta property="og:description" content="Explore the new DeckDuo interface for M5Stack Cardputer ADV. These frames come from the desktop firmware renderer at 240 × 135, enlarged 3×. Network names, times and pairing digits are examples.">
+<meta property="og:description" content="Try the launcher right here. W/S changes the game and its background, A/D switches sections. Press Enter to preview a game or 4 to explore the store. Downloads and network connections are simulated.">
 <meta property="og:url" content="https://sanekaleskandrov.github.io/screenshots/">
 <meta property="og:site_name" content="DeckDuo">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://sanekaleskandrov.github.io/images/remote-home.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://sanekaleskandrov.github.io/screenshots/", "name": "DeckDuo firmware screenshots | Cardputer ADV setup, games and Remote Play", "description": "Explore the new DeckDuo interface for M5Stack Cardputer ADV. These frames come from the desktop firmware renderer at 240 × 135, enlarged 3×. Network names, times and pairing digits are examples.", "inLanguage": "en", "author": {"@type": "Person", "name": "sanekaleskandrov", "url": "https://github.com/sanekaleskandrov"}, "isPartOf": {"@type": "WebSite", "url": "https://sanekaleskandrov.github.io/", "name": "DeckDuo"}, "image": "https://sanekaleskandrov.github.io/images/remote-home.png"}</script>
+<meta property="og:image" content="https://sanekaleskandrov.github.io/images/deckduo-en.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://sanekaleskandrov.github.io/screenshots/", "name": "DeckDuo firmware screenshots | Cardputer ADV setup, games and Remote Play", "description": "Try the launcher right here. W/S changes the game and its background, A/D switches sections. Press Enter to preview a game or 4 to explore the store. Downloads and network connections are simulated.", "inLanguage": "en", "author": {"@type": "Person", "name": "sanekaleskandrov", "url": "https://github.com/sanekaleskandrov"}, "isPartOf": {"@type": "WebSite", "url": "https://sanekaleskandrov.github.io/", "name": "DeckDuo"}, "image": "https://sanekaleskandrov.github.io/images/deckduo-en.jpg"}</script>
 </head>
 <body>
+<a class="skip" href="#content">Skip to content</a>
 <header>
 <a href="/" class="brand"><img src="/mark.svg" alt="" width="34" height="34">DeckDuo</a>
 <nav id="primary"><a href="/games/">Games</a><a href="/bindeck/">BinDeck</a><a href="/vice-city/">GTA Vice City</a><a href="/remote-play/">Remote Play</a><a href="/pockettg/">PocketTGPlus</a><a href="/screenshots/" aria-current="page">Screenshots</a></nav><a href="/ru/screenshots/" class="lang" lang="ru" hreflang="ru">Русский</a>
 <button id="menu" hidden aria-controls="primary" aria-expanded="false">Menu</button>
 </header>
-<main>
-<section class="hero">
-<div><h1>Screenshots</h1><p>Explore the new DeckDuo interface for M5Stack Cardputer ADV. These frames come from the desktop firmware renderer at 240 × 135, enlarged 3×. Network names, times and pairing digits are examples.</p>
-<div class="actions"><a href="#setup">View gallery</a><a href="https://github.com/sanekaleskandrov/Vice-City-Cardputer-ADV/blob/main/GALLERY.md">Device captures ↗</a></div></div>
-<figure><div class="screen"><img src="/images/remote-home.png" width="720" height="405" alt="Screenshots — Remote Play tab · Desktop render"></div><figcaption aria-live="polite">Remote Play tab · Desktop render</figcaption></figure>
+<main id="content">
+<section class="hero showcase">
+<div><div class="meta">Interactive demo · 0.2.0 beta 1</div><h1>Screenshots</h1><p>Try the launcher right here. W/S changes the game and its background, A/D switches sections. Press Enter to preview a game or 4 to explore the store. Downloads and network connections are simulated.</p>
+<div class="actions"><a href="#launcher">View gallery</a><a href="https://github.com/sanekaleskandrov/BinDeck/releases/tag/v0.2.0-beta.1">Download firmware</a></div></div>
+<figure class="preview" id="demo">
+<div class="handheld">
+<img src="/images/cardputer-adv.webp" class="case" alt="M5Stack Cardputer ADV" width="856" height="550" fetchpriority="high">
+<a class="lcd" href="/images/deckduo.png" aria-label="Enlarge screen"><img src="/images/deckduo.png" width="720" height="405" alt="Screenshots — Launcher · Desktop render"><canvas width="240" height="135" aria-hidden="true" hidden></canvas></a>
+<div class="keys" role="group" aria-label="Cardputer keyboard" hidden><button type="button" data-key="Esc" aria-label="Esc" title="Esc" style="grid-area:1/1"></button><button type="button" data-key="1" aria-label="1" title="1" style="grid-area:1/2"></button><button type="button" data-key="2" aria-label="2" title="2" style="grid-area:1/3"></button><button type="button" data-key="3" aria-label="3" title="3" style="grid-area:1/4"></button><button type="button" data-key="4" aria-label="4" title="4" style="grid-area:1/5"></button><button type="button" data-key="5" aria-label="5" title="5" style="grid-area:1/6"></button><button type="button" data-key="6" aria-label="6" title="6" style="grid-area:1/7"></button><button type="button" data-key="7" aria-label="7" title="7" style="grid-area:1/8"></button><button type="button" data-key="8" aria-label="8" title="8" style="grid-area:1/9"></button><button type="button" data-key="9" aria-label="9" title="9" style="grid-area:1/10"></button><button type="button" data-key="0" aria-label="0" title="0" style="grid-area:1/11"></button><button type="button" data-key="Del" aria-label="Del" title="Del" style="grid-area:1/14"></button><button type="button" data-key="W" aria-label="W" title="W" style="grid-area:2/3"></button><button type="button" data-key="R" aria-label="R" title="R" style="grid-area:2/5"></button><button type="button" data-key="A" aria-label="A" title="A" style="grid-area:3/3"></button><button type="button" data-key="S" aria-label="S" title="S" style="grid-area:3/4"></button><button type="button" data-key="D" aria-label="D" title="D" style="grid-area:3/5"></button><button type="button" data-key="W" aria-label="W" title="W" style="grid-area:3/12"></button><button type="button" data-key="Enter" aria-label="Enter" title="Enter" style="grid-area:3/14"></button><button type="button" data-key="A" aria-label="A" title="A" style="grid-area:4/11"></button><button type="button" data-key="S" aria-label="S" title="S" style="grid-area:4/12"></button><button type="button" data-key="D" aria-label="D" title="D" style="grid-area:4/13"></button><button type="button" data-key="Space" aria-label="Space" title="Space" style="grid-area:4/14"></button></div>
+</div>
+<figcaption>
+<div class="stepper" hidden>
+<button type="button" data-key="W" aria-label="Up">↑</button>
+<span aria-live="polite"><strong>GTA San Andreas</strong></span>
+<button type="button" data-key="S" aria-label="Down">↓</button>
+<button type="button" class="zoom" aria-label="Enlarge screen" title="Enlarge screen"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></button>
+</div>
+<span class="hint" hidden>Try W / S on the photo or keyboard · Tap the screen to enlarge</span>
+<span class="fallback">Launcher · Desktop render</span>
+</figcaption>
+<dialog aria-label="Enlarge screen" id="viewer">
+<button class="close" aria-label="Close">×</button>
+<div tabindex="-1" autofocus class="viewport"><canvas width="240" height="135" aria-hidden="true" hidden></canvas></div>
+<div class="pad"><button type="button" data-key="Esc" aria-label="Esc">Esc</button><button type="button" data-key="A" aria-label="A">←</button><button type="button" data-key="W" aria-label="W">↑</button><button type="button" data-key="S" aria-label="S">↓</button><button type="button" data-key="D" aria-label="D">→</button><button type="button" data-key="Enter" aria-label="Enter">Enter</button><button type="button" data-key="Space" aria-label="Space">Space</button></div>
+<p aria-live="polite"></p>
+</dialog></figure>
 </section>
 
 
-<nav class="jump"><a href="#setup">First run</a> · <a href="#store">BinDeck and Game Store</a> · <a href="#online">Geometry Dash Online</a> · <a href="#remote">Remote Play</a></nav><section class="collection" id="setup"><h2>First run</h2><div class="tiles"><a href="/images/language.png" class="tile shot"><img src="/images/language.png"
+<nav class="jump"><a href="#launcher">Game backgrounds</a><a href="#setup">First run</a><a href="#store">Game Store</a><a href="#remote">Remote Play</a></nav><section class="collection" id="launcher"><h2>Game backgrounds</h2><div class="tiles"><a href="/images/deckduo.png" class="tile shot"><img src="/images/deckduo.png"
+ width="720" height="405" alt="DeckDuo — GTA San Andreas" loading="lazy"><span>GTA San Andreas</span></a><a href="/images/home-vc.png" class="tile shot"><img src="/images/home-vc.png"
+ width="720" height="405" alt="DeckDuo — GTA Vice City" loading="lazy"><span>GTA Vice City</span></a><a href="/images/home-brm.png" class="tile shot"><img src="/images/home-brm.png"
+ width="720" height="405" alt="DeckDuo — Buckshot Roulette" loading="lazy"><span>Buckshot Roulette</span></a><a href="/images/home-frl.png" class="tile shot"><img src="/images/home-frl.png"
+ width="720" height="405" alt="DeckDuo — FR Legends" loading="lazy"><span>FR Legends</span></a><a href="/images/home-wc.png" class="tile shot"><img src="/images/home-wc.png"
+ width="720" height="405" alt="DeckDuo — Wheelie Challenge" loading="lazy"><span>Wheelie Challenge</span></a><a href="/images/home-gd.png" class="tile shot"><img src="/images/home-gd.png"
+ width="720" height="405" alt="DeckDuo — Geometry Dash" loading="lazy"><span>Geometry Dash</span></a><a href="/images/home-grid.png" class="tile shot"><img src="/images/home-grid.png"
+ width="720" height="405" alt="DeckDuo — Signal Grid" loading="lazy"><span>Signal Grid</span></a></div></section><section class="collection" id="setup"><h2>First run</h2><div class="tiles"><a href="/images/language.png" class="tile shot"><img src="/images/language.png"
  width="720" height="405" alt="DeckDuo — Language selection" loading="lazy"><span>Language selection</span></a><a href="/images/clock.png" class="tile shot"><img src="/images/clock.png"
  width="720" height="405" alt="DeckDuo — Network clock and UTC offset" loading="lazy"><span>Network clock and UTC offset</span></a><a href="/images/manual.png" class="tile shot"><img src="/images/manual.png"
  width="720" height="405" alt="DeckDuo — Manual clock" loading="lazy"><span>Manual clock</span></a><a href="/images/wifi.png" class="tile shot"><img src="/images/wifi.png"
- width="720" height="405" alt="DeckDuo — Saved Wi-Fi and offline mode" loading="lazy"><span>Saved Wi-Fi and offline mode</span></a><a href="/images/home-ru.png" class="tile shot"><img src="/images/home-ru.png"
- width="720" height="405" alt="DeckDuo — Russian home screen" loading="lazy"><span>Russian home screen</span></a><a href="/images/deckduo.png" class="tile shot"><img src="/images/deckduo.png"
- width="720" height="405" alt="DeckDuo — English home screen" loading="lazy"><span>English home screen</span></a></div></section><section class="collection" id="store"><h2>BinDeck and Game Store</h2><div class="tiles"><a href="/images/deck-library.png" class="tile shot"><img src="/images/deck-library.png"
- width="720" height="405" alt="DeckDuo — RAM game library" loading="lazy"><span>RAM game library</span></a><a href="/images/store.png" class="tile shot"><img src="/images/store.png"
+ width="720" height="405" alt="DeckDuo — Saved Wi-Fi and offline mode" loading="lazy"><span>Saved Wi-Fi and offline mode</span></a></div></section><section class="collection" id="store"><h2>Game Store</h2><div class="tiles"><a href="/images/store.png" class="tile shot"><img src="/images/store.png"
  width="720" height="405" alt="DeckDuo — Game catalogue" loading="lazy"><span>Game catalogue</span></a><a href="/images/store-ru.png" class="tile shot"><img src="/images/store-ru.png"
  width="720" height="405" alt="DeckDuo — Russian catalogue" loading="lazy"><span>Russian catalogue</span></a><a href="/images/install.png" class="tile shot"><img src="/images/install.png"
  width="720" height="405" alt="DeckDuo — Signal Grid and its boards" loading="lazy"><span>Signal Grid and its boards</span></a><a href="/images/san-andreas.png" class="tile shot"><img src="/images/san-andreas.png"
@@ -54,14 +81,7 @@
  width="720" height="405" alt="DeckDuo — Full-screen game preview" loading="lazy"><span>Full-screen game preview</span></a><a href="/images/pair.png" class="tile shot"><img src="/images/pair.png"
  width="720" height="405" alt="DeckDuo — Pairing with DeckData" loading="lazy"><span>Pairing with DeckData</span></a><a href="/images/downloading.png" class="tile shot"><img src="/images/downloading.png"
  width="720" height="405" alt="DeckDuo — Receiving and verifying files" loading="lazy"><span>Receiving and verifying files</span></a><a href="/images/installed.png" class="tile shot"><img src="/images/installed.png"
- width="720" height="405" alt="DeckDuo — Installation complete" loading="lazy"><span>Installation complete</span></a></div></section><section class="collection" id="online"><h2>Geometry Dash Online</h2><div class="tiles"><a href="/images/gd-gd-ru.png" class="tile shot"><img src="/images/gd-gd-ru.png"
- width="720" height="405" alt="DeckDuo — Game settings" loading="lazy"><span>Game settings</span></a><a href="/images/gd-search-ru.png" class="tile shot"><img src="/images/gd-search-ru.png"
- width="720" height="405" alt="DeckDuo — Quick search" loading="lazy"><span>Quick search</span></a><a href="/images/gd-name.png" class="tile shot"><img src="/images/gd-name.png"
- width="720" height="405" alt="DeckDuo — Search by name" loading="lazy"><span>Search by name</span></a><a href="/images/gd-results.png" class="tile shot"><img src="/images/gd-results.png"
- width="720" height="405" alt="DeckDuo — Online results" loading="lazy"><span>Online results</span></a><a href="/images/gd-added.png" class="tile shot"><img src="/images/gd-added.png"
- width="720" height="405" alt="DeckDuo — Saved level" loading="lazy"><span>Saved level</span></a><a href="/images/gd-newplay.png" class="tile shot"><img src="/images/gd-newplay.png"
- width="720" height="405" alt="DeckDuo — Playing a downloaded level" loading="lazy"><span>Playing a downloaded level</span></a><a href="/images/gd-news.png" class="tile shot"><img src="/images/gd-news.png"
- width="720" height="405" alt="DeckDuo — News feed" loading="lazy"><span>News feed</span></a></div></section><section class="collection" id="remote"><h2>Remote Play</h2><div class="tiles"><a href="/images/remote-home.png" class="tile shot"><img src="/images/remote-home.png"
+ width="720" height="405" alt="DeckDuo — Installation complete" loading="lazy"><span>Installation complete</span></a></div></section><section class="collection" id="remote"><h2>Remote Play</h2><div class="tiles"><a href="/images/remote-home.png" class="tile shot"><img src="/images/remote-home.png"
  width="720" height="405" alt="DeckDuo — PC tab on the home screen" loading="lazy"><span>PC tab on the home screen</span></a><a href="/images/remote.png" class="tile shot"><img src="/images/remote.png"
  width="720" height="405" alt="DeckDuo — PC pairing code" loading="lazy"><span>PC pairing code</span></a><a href="/images/remote-ru.png" class="tile shot"><img src="/images/remote-ru.png"
  width="720" height="405" alt="DeckDuo — Connection and video settings" loading="lazy"><span>Connection and video settings</span></a></div></section>
@@ -70,9 +90,9 @@
   <img alt="">
   <div class="controls"><button aria-label="Previous">←</button>
   <span id="caption" aria-live="polite"></span><button aria-label="Next">→</button></div>
-</dialog><script src="/gallery.js"></script>
+</dialog><script src="/gallery.js?v=4"></script>
 </main>
 <footer><a href="https://github.com/sanekaleskandrov">@sanekaleskandrov</a> <a href="https://github.com/sanekaleskandrov/Cardputer-Ports">Cardputer-Ports</a>
-<a href="https://github.com/sanekaleskandrov/reVC-ADV">reVC-ADV</a> <a href="https://github.com/sanekaleskandrov/PocketTG-ADV">PocketTG-ADV</a> <a href="/sitemap.xml">Sitemap</a></footer>
+<a href="https://github.com/sanekaleskandrov/reVC-ADV">reVC-ADV</a> <a href="https://github.com/sanekaleskandrov/PocketTG-ADV">PocketTG-ADV</a> <a href="https://docs.m5stack.com/en/core/Cardputer-Adv">Device photo: M5Stack · interactive demo</a> <a href="/sitemap.xml">Sitemap</a></footer>
 </body>
 </html>

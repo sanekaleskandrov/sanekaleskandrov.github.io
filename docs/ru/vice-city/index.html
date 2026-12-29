@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111417">
 <title>GTA Vice City на M5Stack Cardputer ADV — VC3D и форк reVC-ADV</title>
 <meta name="description" content="VC3D — игровая адаптация GTA Vice City для M5Stack Cardputer ADV на ESP32-S3. Город, машины и пешеходы рисуются программно, а данные подгружаются с microSD.">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -11,8 +12,8 @@
 <link rel="alternate" hreflang="ru" href="https://sanekaleskandrov.github.io/ru/vice-city/">
 <link rel="alternate" hreflang="x-default" href="https://sanekaleskandrov.github.io/vice-city/">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=2">
-<script src="/deck.js" defer></script>
+<link rel="stylesheet" href="/style.css?v=4">
+<script src="/deck.js?v=4" defer></script>
 <meta property="og:title" content="GTA Vice City на M5Stack Cardputer ADV — VC3D и форк reVC-ADV">
 <meta property="og:description" content="VC3D — игровая адаптация GTA Vice City для M5Stack Cardputer ADV на ESP32-S3. Город, машины и пешеходы рисуются программно, а данные подгружаются с microSD.">
 <meta property="og:url" content="https://sanekaleskandrov.github.io/ru/vice-city/">
@@ -23,21 +24,22 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://sanekaleskandrov.github.io/ru/vice-city/", "name": "GTA Vice City на M5Stack Cardputer ADV — VC3D и форк reVC-ADV", "description": "VC3D — игровая адаптация GTA Vice City для M5Stack Cardputer ADV на ESP32-S3. Город, машины и пешеходы рисуются программно, а данные подгружаются с microSD.", "inLanguage": "ru", "author": {"@type": "Person", "name": "sanekaleskandrov", "url": "https://github.com/sanekaleskandrov"}, "isPartOf": {"@type": "WebSite", "url": "https://sanekaleskandrov.github.io/", "name": "DeckDuo"}, "mainEntity": {"@type": "SoftwareSourceCode", "name": "GTA Vice City", "codeRepository": "https://github.com/sanekaleskandrov/Vice-City-Cardputer-ADV", "isBasedOn": "https://github.com/sanekaleskandrov/reVC-ADV"}, "image": "https://sanekaleskandrov.github.io/images/vice-city.png"}</script>
 </head>
 <body>
+<a class="skip" href="#content">К содержимому</a>
 <header>
 <a href="/ru/" class="brand"><img src="/mark.svg" alt="" width="34" height="34">DeckDuo</a>
 <nav id="primary"><a href="/ru/games/">Игры</a><a href="/ru/bindeck/">BinDeck</a><a href="/ru/vice-city/" aria-current="page">GTA Vice City</a><a href="/ru/remote-play/">Remote Play</a><a href="/ru/pockettg/">PocketTGPlus</a><a href="/ru/screenshots/">Скриншоты</a></nav><a href="/vice-city/" class="lang" lang="en" hreflang="en">English</a>
 <button id="menu" hidden aria-controls="primary" aria-expanded="false">Меню</button>
 </header>
-<main>
+<main id="content">
 <section class="hero">
 <div><h1>GTA Vice City</h1><p>VC3D — игровая адаптация GTA Vice City для M5Stack Cardputer ADV на ESP32-S3. Город, машины и пешеходы рисуются программно, а данные подгружаются с microSD.</p>
 <div class="actions"><a href="https://github.com/sanekaleskandrov/Vice-City-Cardputer-ADV/blob/main/README.ru.md">Проект VC3D</a><a href="https://github.com/sanekaleskandrov/Vice-City-Cardputer-ADV/releases/tag/v0.2.0">Скачать v0.2.0</a></div></div>
-<figure><div class="screen"><img src="/images/vice-city.png" width="720" height="405" alt="GTA Vice City — Washington Beach · Кадр с устройства"></div><figcaption aria-live="polite">Washington Beach · Кадр с устройства</figcaption></figure>
+<figure><div class="screen"><img src="/images/vice-city.png" width="720" height="405" alt="GTA Vice City — За рулём · Кадр с устройства"></div><figcaption>За рулём · Кадр с устройства</figcaption></figure>
 </section>
 
 <section class="collection"><h2>Скриншоты</h2><div class="tiles"><a class="tile" href="/images/police.png"><img src="/images/police.png" width="720" height="405"
-        alt="Полиция и движение — Кадр с устройства" loading="lazy"><div><small>Кадр с устройства</small><h3>Полиция и движение</h3></div></a><a class="tile" href="/images/motorcycle.png"><img src="/images/motorcycle.png" width="720" height="405"
-        alt="PCJ-600 — Кадр с устройства" loading="lazy"><div><small>Кадр с устройства</small><h3>PCJ-600</h3></div></a><a class="tile" href="/ru/screenshots/#store"><img src="/images/vice.png" width="720" height="405"
+        alt="Патрульная машина — Кадр с устройства" loading="lazy"><div><small>Кадр с устройства</small><h3>Патрульная машина</h3></div></a><a class="tile" href="/images/motorcycle.png"><img src="/images/motorcycle.png" width="720" height="405"
+        alt="Поездка на мотоцикле — Кадр с устройства" loading="lazy"><div><small>Кадр с устройства</small><h3>Поездка на мотоцикле</h3></div></a><a class="tile" href="/ru/screenshots/#store"><img src="/images/vice.png" width="720" height="405"
         alt="Установка VC3D — Рендер на ПК" loading="lazy"><div><small>Рендер на ПК</small><h3>Установка VC3D</h3></div></a></div></section>
 <section class="body"><article><h2>Игра действительно работает на плате?</h2><p>Да. Диагностическая сборка работала на Cardputer ADV при 240 МГц. Во время езды получалось около 8–10 кадров/с, при смене сцен — иногда 2,7–5. В галерее 15 кадров с устройства. Новую настройку языка проверили на ПК.</p><p><a href="https://github.com/sanekaleskandrov/Vice-City-Cardputer-ADV/blob/main/GALLERY.ru.md">Галерея с платы</a></p></article>
 <article><h2>Что такое форк reVC-ADV?</h2><p>Отдельный проект VC3D содержит релиз для портативной платы. В форке reVC-ADV сохранена история Potato Edition и изменения для Cardputer в ветке cardputer-adv. Из исходного проекта взяты определения команд SCM и обработка параметров.</p><p><a href="https://github.com/sanekaleskandrov/reVC-ADV/tree/cardputer-adv">reVC-ADV</a> · <a href="https://github.com/Velipetroll/GTA_VC_POTATO_EDITION_-reVC-">Potato Edition</a></p></article>
@@ -46,6 +48,6 @@
 </section>
 </main>
 <footer><a href="https://github.com/sanekaleskandrov">@sanekaleskandrov</a> <a href="https://github.com/sanekaleskandrov/Cardputer-Ports/blob/main/README.ru.md">Cardputer-Ports</a>
-<a href="https://github.com/sanekaleskandrov/reVC-ADV">reVC-ADV</a> <a href="https://github.com/sanekaleskandrov/PocketTG-ADV">PocketTG-ADV</a> <a href="/sitemap.xml">Карта сайта</a></footer>
+<a href="https://github.com/sanekaleskandrov/reVC-ADV">reVC-ADV</a> <a href="https://github.com/sanekaleskandrov/PocketTG-ADV">PocketTG-ADV</a>  <a href="/sitemap.xml">Карта сайта</a></footer>
 </body>
 </html>
