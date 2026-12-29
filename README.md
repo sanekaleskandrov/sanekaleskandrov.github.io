@@ -2,6 +2,14 @@
 
 [English](https://sanekaleskandrov.github.io/) · [Русский](https://sanekaleskandrov.github.io/ru/)
 
+| Firmware home | Game Store |
+|---|---|
+| ![DeckDuo launcher](docs/images/deckduo.png) | ![Game catalogue](docs/images/store.png) |
+| **GTA Vice City** | **Remote Play** |
+| ![VC3D installer](docs/images/vice.png) | ![Windows connection](docs/images/remote.png) |
+
+Desktop renders from the new firmware. [All 28 screenshots](https://sanekaleskandrov.github.io/screenshots/) · [Скриншоты на русском](https://sanekaleskandrov.github.io/ru/screenshots/)
+
 Project site for the DeckDuo firmware preview, [BinDeck](https://github.com/sanekaleskandrov/BinDeck),
 [Cardputer-Ports](https://github.com/sanekaleskandrov/Cardputer-Ports),
 [Vice City](https://github.com/sanekaleskandrov/Vice-City-Cardputer-ADV) and the
