@@ -11,7 +11,7 @@ github = f'https://github.com/{author}'
 ports, binrepo, vc, fork, tg = [github + '/' + name for name in
     ('Cardputer-Ports', 'BinDeck', 'Vice-City-Cardputer-ADV', 'reVC-ADV', 'PocketTG-ADV')]
 upstream = 'https://github.com/Velipetroll/GTA_VC_POTATO_EDITION_-reVC-'
-beta = 'v0.2.0-beta.8'
+beta = 'v0.2.0-beta.9'
 release = binrepo+'/releases/tag/'+beta
 assets = binrepo+'/releases/download/'+beta+'/'
 pager = 'https://github.com/pxn00/telegram-pager-cardputer'
@@ -53,8 +53,8 @@ def content(lang):
         t('deckduo','home-ru'), t('DeckDuo home screen','Главное меню DeckDuo')+' · '+render,
         [(t('Download firmware','Скачать прошивку'),release),(t('Download games','Скачать игры'),path('games',lang)+'#downloads')],
         [(t('Installing the network update','Как установить сетевую версию'),
-          t('Beta 8 adds a Wi-Fi browser and a white media folder icon. DeckDuo.bin updates the existing deckdu app partition. Check the partition layout before installing. Hardware testing is pending.',
-            'В beta 8 появился браузер по Wi-Fi, а значок папки медиа стал белым. Файл DeckDuo.bin обновляет существующий раздел deckdu. Перед установкой проверь разметку. Проверка на плате ещё впереди.'),
+          t('Beta 9 brings image previews, quick links and direct MJPEG MP4 playback to the browser. DeckDuo.bin updates the existing deckdu app partition. Check the partition layout before installing. Hardware testing is pending.',
+            'В браузере beta 9 появились миниатюры, быстрые ссылки и просмотр MP4 с MJPEG. Файл DeckDuo.bin обновляет существующий раздел deckdu. Перед установкой проверь разметку. Проверка на плате ещё впереди.'),
           [(t('Update guide','Инструкция по обновлению'),update),('SHA-256',assets+'SHA256SUMS.txt')]),
          (t('Which device does it run on?','Для какого устройства сделана прошивка?'),
           t('The target is the Cardputer ADV (K132-Adv) with an ESP32-S3, a 240 × 135 display and no PSRAM. The launcher checks the RAM image before running it. Larger game files stay on a FAT32 microSD.',
@@ -65,9 +65,9 @@ def content(lang):
             'Листай игры клавишами W/S. На устройстве Enter запускает игру. A/D переключают разделы: 1 — игры, 3 — Wi-Fi, 4 — магазин, 5 — настройки, 6 — Remote Play, 7 — медиа, 8 — браузер. M управляет звуком.'),
           [(t('Store instructions','Инструкция к магазину'),store)]),
          (t('Reading websites','Как читать сайты'),
-          t('Connect to Wi-Fi, press 8 and enter a URL or DuckDuckGo Lite search. Shift+Tab switches English and Russian. W/S scroll, A/D select links and Enter opens them. Space starts a new search. The text browser reads HTML without JavaScript, images or video.',
-            'Подключись к Wi-Fi, нажми 8 и введи адрес или запрос для DuckDuckGo Lite. Shift+Tab меняет раскладку. W/S листают текст, A/D выбирают ссылку, Enter открывает её. Пробел начинает новый поиск. Браузер читает HTML без JavaScript, картинок и видео.'),
-          [(t('Browser screenshots','Скриншоты браузера'),path('screenshots',lang)+'#browser')]),
+          t('Connect to Wi-Fi and press 8. Type a URL or search, or press Tab then Enter for the test page. Shift+Tab switches input languages. W/S scroll, A/D select links, I selects media, Enter opens it. A microSD is required for JPEG, PNG, BMP, GIF (up to 2 MiB) and direct MJPEG MP4 (up to 12 MiB). No JavaScript or streaming.',
+            'Подключись к Wi-Fi и нажми 8. Введи адрес или запрос либо нажми Tab и Enter для тестовой страницы. Shift+Tab меняет раскладку. W/S листают, A/D выбирают ссылки, I выбирает медиа, Enter открывает. Для JPEG, PNG, BMP, GIF до 2 МиБ и прямых MP4 с MJPEG до 12 МиБ нужна microSD. JavaScript и потоковое видео не поддерживаются.'),
+          [(t('Browser screenshots','Скриншоты браузера'),path('screenshots',lang)+'#browser'),(t('Test page','Тестовая страница'),'/mini/')]),
          (t('Music, photos and movies','Музыка, фото и видео'),
           t('Press 7 to browse /MEDIA on your card. Open MP3, JPEG, PNG, BMP, animated GIF or a prepared MP4. Convert H.264 video to MJPEG with MP3 audio on a PC first. Space pauses, A/D switches files and −/+ changes volume.',
             'Нажми 7, чтобы открыть /MEDIA на карте. Плеер читает MP3, JPEG, PNG, BMP, анимированные GIF и подготовленные MP4. Видео H.264 сначала преобразуй на ПК в MJPEG со звуком MP3. Пробел — пауза, A/D — смена файла, −/+ — громкость.'),
@@ -83,8 +83,8 @@ def content(lang):
     add('devices', devices,
         t('DeckDuo compatibility and board porting | Cardputer models',
           'Совместимость DeckDuo с моделями Cardputer и перенос на другие платы'),
-        t('Check the model number on your device. DeckDuo beta 8 targets only the Cardputer ADV (K132-Adv) with an existing DeckDuo installation.',
-          'Сверь маркировку на устройстве. DeckDuo beta 8 подходит только для обновления уже установленной DeckDuo на Cardputer ADV (K132-Adv).'),
+        t('Check the model number on your device. DeckDuo beta 9 targets only the Cardputer ADV (K132-Adv) with an existing DeckDuo installation.',
+          'Сверь маркировку на устройстве. DeckDuo beta 9 подходит только для обновления уже установленной DeckDuo на Cardputer ADV (K132-Adv).'),
         None, '',
         [(t('Check the update','Проверить обновление'),update),
          (t('Porting guide','Портирование'),'#porting'),(t('Report a bug','Сообщить об ошибке'),report)],
@@ -210,8 +210,8 @@ def content(lang):
     add('screenshots',t('Screenshots','Скриншоты'),
         t('DeckDuo firmware screenshots | Cardputer ADV setup, games and Remote Play',
           'Скриншоты прошивки DeckDuo для Cardputer ADV — меню, магазин и игры'),
-        t('W/S changes the game and its background, A/D switches sections. Try 4 for the store, 7 for videos or 8 for the offline browser demo. Press D then Enter to follow a link. M toggles sound.',
-          'W/S меняют игру и фон, A/D переключают разделы. Нажми 4 для магазина, 7 для видео или 8 для демо браузера без сети. Нажми D, затем Enter, чтобы перейти по ссылке. M управляет звуком.'),
+        t('W/S changes the game and its background, A/D switches sections. Try 4 for the store, 7 for videos or 8 for the offline browser demo. Press D then Enter to open the picture, Del to return. M toggles sound.',
+          'W/S меняют игру и фон, A/D переключают разделы. Нажми 4 для магазина, 7 для видео или 8 для демо браузера без сети. Нажми D, затем Enter для просмотра картинки, Del для возврата. M управляет звуком.'),
         t('deckduo','home-ru'),t('Launcher','Лаунчер')+' · '+render,
         [(t('View gallery','К галерее'),'#launcher'),(t('Download firmware','Скачать прошивку'),release)],[])
     return pages
@@ -250,6 +250,7 @@ gallery = [
         ('installed','Installation complete','Установка завершена')]),
     ('browser','Wi-Fi browser','Браузер по Wi-Fi',[
         ('web-en','Address bar','Адресная строка'),
+        ('web-picture-en','Image preview','Миниатюра на странице'),
         ('web-s','DuckDuckGo Lite search results','Поиск в DuckDuckGo Lite'),
         ('web-d','Reading a page in Russian','Чтение сайта на русском')]),
     ('media','Media','Медиа',[
@@ -275,6 +276,8 @@ def gallery_html(lang):
                 key='home-ru' if key=='deckduo' else 'ru-'+key
             if ru and key=='web-en':
                 key='web-ru'
+            if ru and key=='web-picture-en':
+                key='web-picture'
             if ru and key=='store-postal':
                 key='store-postal-ru'
             caption = escape(label if ru else en)
@@ -372,17 +375,17 @@ def compatibility(t):
                            ('Cardputer v1.1','K132-V11','Cardputer%20v1.1'),
                            ('Cardputer','K132','Cardputer')]:
         target = sku == 'K132-Adv'
-        status = t('Beta 8 · PC tests passed','Beta 8 · проверено на ПК') if target else t('No compatible build','Нет совместимой сборки')
+        status = t('Beta 9 · PC tests passed','Beta 9 · проверено на ПК') if target else t('No compatible build','Нет совместимой сборки')
         cells = ''.join(f'<td data-label="{label}">{value}</td>' for label,value in
                         zip(labels[1:], ['ESP32-S3FN8', '240 × 135', t('No','Нет'), status]))
         rows.append(f'<tr><th scope="row"><a href="https://docs.m5stack.com/en/core/{slug}">{model}</a><code>{sku}</code></th>{cells}</tr>')
     return f'''<section class="collection" id="compatibility">
 <h2 id="models">{t('Device compatibility','Совместимость устройств')}</h2>
 <table aria-labelledby="models"><thead><tr>{columns}</tr></thead><tbody>{''.join(rows)}</tbody></table>
-<p>{t('On PC we tested the menus, store and text browser. Boot, keyboard, audio, Wi-Fi and game launch still need testing on the ADV.',
-      'На ПК проверены меню, магазин и текстовый браузер. На ADV ещё предстоит проверить загрузку, клавиатуру, звук, Wi-Fi и запуск игр.')}</p>
-<p>{t('The offline beta 8 check compares the release file and a full 8 MiB backup. Enter the model yourself. The tool does not detect or flash the device.',
-      'Для локальной проверки beta 8 нужны файл релиза и полная копия flash на 8 МиБ. Модель укажи вручную. Утилита не определяет плату и ничего не записывает.')}
+<p>{t('On PC we tested the menus, store, browser and media decoding. Boot, keyboard, audio, Wi-Fi and game launch still need testing on the ADV.',
+      'На ПК проверены меню, магазин, браузер и декодирование медиа. На ADV ещё предстоит проверить загрузку, клавиатуру, звук, Wi-Fi и запуск игр.')}</p>
+<p>{t('The offline beta 9 check compares the release file and a full 8 MiB backup. Enter the model yourself. The tool does not detect or flash the device.',
+      'Для локальной проверки beta 9 нужны файл релиза и полная копия flash на 8 МиБ. Модель укажи вручную. Утилита не определяет плату и ничего не записывает.')}
 <a href="{binrepo}/blob/main/check_update.py">check_update.py</a></p>
 </section>
 <h2 id="porting">{t('Porting DeckDuo to another board','Перенос DeckDuo на другую плату')}</h2>'''
@@ -494,7 +497,7 @@ def render(slug, lang, page, pages):
 {alternates}
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css?v=6">
-<script src="/deck.js?v=12" defer></script>
+<script src="/deck.js?v=13" defer></script>
 {('<script src="/films.js?v=2" defer></script>' if slug=='screenshots' else '')}
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{lead}">

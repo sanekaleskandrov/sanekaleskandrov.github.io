@@ -59,7 +59,7 @@ async function demo(preview) {
   const keys = preview.querySelector('.keys');
   const label = preview.querySelector('strong');
   const zoom = preview.querySelector('.zoom');
-  const response = await fetch('/deck.wasm?v=8');
+  const response = await fetch('/deck.wasm?v=9');
   if (!response.ok) throw new Error(response.statusText);
   const {instance} = await WebAssembly.instantiate(await response.arrayBuffer());
   const deck = instance.exports;
@@ -191,7 +191,7 @@ async function demo(preview) {
         lcd.getBoundingClientRect().top>innerHeight)) return;
     if (event.key === 'Escape' && viewer.open) return;
     if (['Enter','Space'].includes(event.code) && event.target.closest('button,a')) return;
-    const key = aliases[event.code] ?? event.code.match(/^(?:Key([WASDR])|Digit([0-9]))$/)?.[0].slice(-1);
+    const key = aliases[event.code] ?? event.code.match(/^(?:Key([WASDRIQE])|Digit([0-9]))$/)?.[0].slice(-1);
     if (!key || (event.repeat && !'WASD'.includes(key))) return;
     if (['ArrowDown','ArrowUp','Space','Backspace'].includes(event.code) &&
         !viewer.open && !deck.clip() && !preview.contains(event.target)) return;
