@@ -11,7 +11,7 @@ github = f'https://github.com/{author}'
 ports, binrepo, vc, fork, tg = [github + '/' + name for name in
     ('Cardputer-Ports', 'BinDeck', 'Vice-City-Cardputer-ADV', 'reVC-ADV', 'PocketTG-ADV')]
 upstream = 'https://github.com/Velipetroll/GTA_VC_POTATO_EDITION_-reVC-'
-beta = 'v0.2.0-beta.6'
+beta = 'v0.2.0-beta.8'
 release = binrepo+'/releases/tag/'+beta
 assets = binrepo+'/releases/download/'+beta+'/'
 pager = 'https://github.com/pxn00/telegram-pager-cardputer'
@@ -50,17 +50,21 @@ def content(lang):
         t('deckduo','home-ru'), t('DeckDuo home screen','Главное меню DeckDuo')+' · '+render,
         [(t('Download firmware','Скачать прошивку'),release),(t('Download games','Скачать игры'),path('games',lang)+'#downloads')],
         [(t('Installing the network update','Как установить сетевую версию'),
-          t('Beta 6 reads games, icons, backgrounds and screenshots from GitHub. Open the store with 4 or refresh with R. DeckDuo.bin updates the existing deckdu app partition. Check the partition layout before installing. Hardware testing is pending.',
-            'Beta 6 получает игры, значки, фоны и скриншоты с GitHub. Открой магазин клавишей 4 или обнови его клавишей R. Файл DeckDuo.bin обновляет существующий раздел deckdu. Перед установкой проверь разметку. Проверка на плате ещё впереди.'),
+          t('Beta 8 adds a Wi-Fi browser and a white media folder icon. DeckDuo.bin updates the existing deckdu app partition. Check the partition layout before installing. Hardware testing is pending.',
+            'В beta 8 появился браузер по Wi-Fi, а значок папки медиа стал белым. Файл DeckDuo.bin обновляет существующий раздел deckdu. Перед установкой проверь разметку. Проверка на плате ещё впереди.'),
           [(t('Update guide','Инструкция по обновлению'),binrepo+'/blob/'+beta+'/'+t('DECKDUO.md','DECKDUO.ru.md')),('SHA-256',assets+'SHA256SUMS.txt')]),
          (t('Which device does it run on?','Для какого устройства сделана прошивка?'),
           t('The target is the Cardputer ADV (K132-Adv) with an ESP32-S3, a 240 × 135 display and no PSRAM. The launcher checks the RAM image before running it. Larger game files stay on a FAT32 microSD.',
             'Целевая плата — Cardputer ADV (K132-Adv) с ESP32-S3 и экраном 240 × 135, без PSRAM. Лаунчер проверяет образ перед запуском. Большие файлы игр остаются на карте microSD с FAT32.'),
           [(t('How RAM ports work','Как устроены RAM-порты'),binrepo+'/blob/main/'+t('PORTING.md','PORTING.ru.md'))]),
          (t('Home screen shortcuts','Клавиши главного меню'),
-          t('Scroll with W/S. Enter starts a game on the handheld. Use A/D to switch sections, 1 for games, 3 for Wi-Fi, 4 for the store, 5 for setup, 6 for Remote Play and 7 for media. M toggles sound. In the demo you can watch clips, preview games and try simulated services.',
-            'Листай игры клавишами W/S. На устройстве Enter запускает игру. A/D переключают разделы: 1 — игры, 3 — Wi-Fi, 4 — магазин, 5 — настройки, 6 — Remote Play, 7 — медиа. M управляет звуком. В браузере доступны видеоролики и превью игр, а сетевые функции работают в деморежиме.'),
+          t('Scroll with W/S. Enter starts a game on the handheld. Use A/D to switch sections, 1 for games, 3 for Wi-Fi, 4 for the store, 5 for setup, 6 for Remote Play, 7 for media and 8 for the browser. M toggles sound.',
+            'Листай игры клавишами W/S. На устройстве Enter запускает игру. A/D переключают разделы: 1 — игры, 3 — Wi-Fi, 4 — магазин, 5 — настройки, 6 — Remote Play, 7 — медиа, 8 — браузер. M управляет звуком.'),
           [(t('Store instructions','Инструкция к магазину'),store)]),
+         (t('Reading websites','Как читать сайты'),
+          t('Connect to Wi-Fi, press 8 and enter a URL or DuckDuckGo Lite search. Shift+Tab switches English and Russian. W/S scroll, A/D select links and Enter opens them. Space starts a new search. The text browser reads HTML without JavaScript, images or video.',
+            'Подключись к Wi-Fi, нажми 8 и введи адрес или запрос для DuckDuckGo Lite. Shift+Tab меняет раскладку. W/S листают текст, A/D выбирают ссылку, Enter открывает её. Пробел начинает новый поиск. Браузер читает HTML без JavaScript, картинок и видео.'),
+          [(t('Browser screenshots','Скриншоты браузера'),path('screenshots',lang)+'#browser')]),
          (t('Music, photos and movies','Музыка, фото и видео'),
           t('Press 7 to browse /MEDIA on your card. Open MP3, JPEG, PNG, BMP, animated GIF or a prepared MP4. Convert H.264 video to MJPEG with MP3 audio on a PC first. Space pauses, A/D switches files and −/+ changes volume.',
             'Нажми 7, чтобы открыть /MEDIA на карте. Плеер читает MP3, JPEG, PNG, BMP, анимированные GIF и подготовленные MP4. Видео H.264 сначала преобразуй на ПК в MJPEG со звуком MP3. Пробел — пауза, A/D — смена файла, −/+ — громкость.'),
@@ -178,8 +182,8 @@ def content(lang):
     add('screenshots',t('Screenshots','Скриншоты'),
         t('DeckDuo firmware screenshots | Cardputer ADV setup, games and Remote Play',
           'Скриншоты прошивки DeckDuo для Cardputer ADV — меню, магазин и игры'),
-        t('W/S changes the game and its background, A/D switches sections. Try 4 for the store or 7 for videos. Choose a clip and press Enter to play it on the Cardputer screen. M toggles sound. Network functions are simulated.',
-          'W/S меняют игру и фон, A/D переключают разделы. Нажми 4 для магазина или 7 для видео. Выбери ролик и нажми Enter, чтобы посмотреть его на экране Cardputer. M управляет звуком. Сетевые функции работают в деморежиме.'),
+        t('W/S changes the game and its background, A/D switches sections. Try 4 for the store, 7 for videos or 8 for the offline browser demo. Press D then Enter to follow a link. M toggles sound.',
+          'W/S меняют игру и фон, A/D переключают разделы. Нажми 4 для магазина, 7 для видео или 8 для демо браузера без сети. Нажми D, затем Enter, чтобы перейти по ссылке. M управляет звуком.'),
         t('deckduo','home-ru'),t('Launcher','Лаунчер')+' · '+render,
         [(t('View gallery','К галерее'),'#launcher'),(t('Download firmware','Скачать прошивку'),release)],[])
     return pages
@@ -216,6 +220,10 @@ gallery = [
         ('pair','Pairing with DeckData','Привязка DeckData'),
         ('downloading','Receiving and verifying files','Загрузка и проверка файлов'),
         ('installed','Installation complete','Установка завершена')]),
+    ('browser','Wi-Fi browser','Браузер по Wi-Fi',[
+        ('web-en','Address bar','Адресная строка'),
+        ('web-s','DuckDuckGo Lite search results','Поиск в DuckDuckGo Lite'),
+        ('web-d','Reading a page in Russian','Чтение сайта на русском')]),
     ('media','Media','Медиа',[
         ('media','Media browser','Медиаплеер на английском'),
         ('media-ru','Russian file browser','Медиаплеер на русском')]),
@@ -237,6 +245,8 @@ def gallery_html(lang):
         for key, en, label in entries:
             if ru and anchor=='launcher':
                 key='home-ru' if key=='deckduo' else 'ru-'+key
+            if ru and key=='web-en':
+                key='web-ru'
             if ru and key=='store-postal':
                 key='store-postal-ru'
             caption = escape(label if ru else en)
@@ -415,8 +425,9 @@ def render(slug, lang, page, pages):
         heading = (t('Game ports','Порты игр') if slug=='games' else
                    t('Screenshots','Скриншоты') if slug else t('Explore DeckDuo','Возможности DeckDuo'))
         tiles = f'<section class="collection"><h2>{heading}</h2><div class="tiles">{tiles}</div></section>'
-    kicker = (f'<div class="meta">{t("Interactive demo","Интерактивное демо")} · 0.2.0 beta 6</div>' if slug=='screenshots'
-              else '' if slug else '<div class="meta">Cardputer ADV · 0.2.0 beta 6</div>')
+    version=beta[1:].replace('-beta.', ' beta ')
+    kicker = (f'<div class="meta">{t("Interactive demo","Интерактивное демо")} · {version}</div>' if slug=='screenshots'
+              else '' if slug else f'<div class="meta">Cardputer ADV · {version}</div>')
     credit = '' if slug not in ('','screenshots') else link(t('Device photo: M5Stack · interactive demo','Фото: M5Stack · интерактивное демо'),'https://docs.m5stack.com/en/core/Cardputer-Adv')
     return f'''<!doctype html>
 <html lang="{lang}">
@@ -431,7 +442,7 @@ def render(slug, lang, page, pages):
 {alternates}
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css?v=5">
-<script src="/deck.js?v=11" defer></script>
+<script src="/deck.js?v=12" defer></script>
 {('<script src="/films.js?v=2" defer></script>' if slug=='screenshots' else '')}
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{lead}">
