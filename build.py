@@ -227,6 +227,34 @@ gallery = [
         ('home-gd','Geometry Dash','Geometry Dash'),
         ('home-postal','POSTAL Plus','POSTAL Plus'),
         ('home-grid','Signal Grid','Signal Grid')]),
+    ('game-pukey','Drunken Goddess Reflux','Drunken Goddess Reflux',[
+        ('pukey-deal','First round: choosing a drink','Первый раунд: выбор напитка'),
+        ('pukey-side','Exploring the bar','Исследование бара'),
+        ('pukey-soul','The blessed soul','Благословенная душа'),
+        ('pukey-title','Title screen · ADV 0.3.1','Главное меню · ADV 0.3.1'),
+        ('pukey-home','DeckDuo home screen','На главном экране DeckDuo'),
+        ('pukey-list','Drunken Goddess Reflux and Side Effects in the store','Drunken Goddess Reflux и Side Effects в магазине')]),
+    ('game-sidefx','Side Effects','Side Effects',[
+        ('sidefx-rival','Across the table','Соперник за столом'),
+        ('sidefx-dispenser','First round: the dispenser','Первый раунд: раздача таблеток'),
+        ('sidefx-items','The replicator in the inventory','Репликатор в инвентаре'),
+        ('sidefx-terminal','Modifier terminal','Терминал модификаторов'),
+        ('sidefx-home','DeckDuo home screen','На главном экране DeckDuo'),
+        ('sidefx-store','Side Effects in the store','Side Effects в магазине')]),
+    ('game-mcpe','Minecraft PE 3.0','Minecraft PE 3.0',[
+        ('mcpe-flight','Flying over the lake','Полёт над озером'),
+        ('mcpe-zombie','Zombie in the forest','Зомби в лесу'),
+        ('mcpe-torch','Torchlight at night','Свет факела ночью'),
+        ('mcpe-craft','Crafting wooden planks','Создание досок'),
+        ('mcpe-home','DeckDuo home screen','На главном экране DeckDuo'),
+        ('mcpe-store','Minecraft PE in the store','Minecraft PE в магазине')]),
+    ('game-commute','Does Not Commute','Does Not Commute',[
+        ('commute-bridge','Crossing the bridge','Поездка по мосту'),
+        ('commute-brief','The dentist’s morning commute','Утренняя поездка стоматолога'),
+        ('commute-future','Driving through the city of the future','Поездка по городу будущего'),
+        ('commute-replay','Route replay','Повтор маршрута'),
+        ('commute-home','DeckDuo home screen','На главном экране DeckDuo'),
+        ('commute-store','Does Not Commute in the store','Does Not Commute в магазине')]),
     ('setup','First run','Первый запуск',[
         ('language','Language selection','Выбор языка'),
         ('clock','Network clock and UTC offset','Сетевое время и часовой пояс'),
@@ -282,8 +310,9 @@ def gallery_html(lang):
                 key='store-postal-ru'
             caption = escape(label if ru else en)
             assert (root / f'images/{key}.png').is_file()
+            subject = title if anchor.startswith('game-') else 'DeckDuo'
             shots.append(f'''<a href="/images/{key}.png" class="tile shot"><img src="/images/{key}.png"
- width="720" height="405" alt="DeckDuo — {caption}" loading="lazy"><span>{caption}</span></a>''')
+ width="720" height="405" alt="{subject} — {caption}" loading="lazy"><span>{caption}</span></a>''')
         sections.append(f'<section class="collection" id="{anchor}"><h2>{title}</h2><div class="tiles">{"".join(shots)}</div></section>')
     close,prev,nxt = ('Закрыть','Назад','Далее') if ru else ('Close','Previous','Next')
     return '<nav class="jump">' + ''.join(jump)+'</nav>'+films(lang)+''.join(sections)+f'''
@@ -497,7 +526,7 @@ def render(slug, lang, page, pages):
 {alternates}
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css?v=6">
-<script src="/deck.js?v=13" defer></script>
+<script src="/deck.js?v={14 if slug=='screenshots' else 13}" defer></script>
 {('<script src="/films.js?v=2" defer></script>' if slug=='screenshots' else '')}
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{lead}">

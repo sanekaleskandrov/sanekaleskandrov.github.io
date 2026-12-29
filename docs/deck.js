@@ -253,19 +253,23 @@ async function showNewGames() {
       ports.append(tile);
     }
     if (jumpMenu && frames.length) {
-      const section=element('section'), grid=element('div'), anchor=element('a',title);
-      section.className='collection'; section.id='game-'+id.toLowerCase();
-      grid.className='tiles'; anchor.href='#'+section.id;
+      const sectionID='game-'+id.toLowerCase();
+      let grid=document.querySelector('#'+sectionID+' .tiles');
+      if (!grid) {
+        const section=element('section'), anchor=element('a',title);
+        section.className='collection'; section.id=sectionID;
+        grid=element('div'); grid.className='tiles'; anchor.href='#'+sectionID;
+        section.append(element('h2',title),grid);
+        jumpMenu.append(anchor);
+        document.querySelector('#content').append(section);
+      }
       for (const n of frames) {
         const tile=element('a'), img=picture(n);
         tile.className='tile shot'; tile.href=img.src;
         tile.append(img,element('span',title+' · '+n));
         grid.append(tile);
       }
-      section.append(element('h2',title),grid);
-      jumpMenu.append(anchor);
-      document.querySelector('#content').append(section);
-      if (location.hash===anchor.hash) section.scrollIntoView();
+      if (location.hash==='#'+sectionID) document.getElementById(sectionID).scrollIntoView();
     }
   }
 }
