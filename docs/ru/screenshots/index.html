@@ -11,7 +11,8 @@
 <link rel="alternate" hreflang="ru" href="https://sanekaleskandrov.github.io/ru/screenshots/">
 <link rel="alternate" hreflang="x-default" href="https://sanekaleskandrov.github.io/screenshots/">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=2">
+<script src="/deck.js" defer></script>
 <meta property="og:title" content="Скриншоты прошивки DeckDuo для Cardputer ADV — меню, магазин и игры">
 <meta property="og:description" content="Новый интерфейс DeckDuo для M5Stack Cardputer ADV. Кадры получены на ПК из рендера прошивки в разрешении 240 × 135 и увеличены втрое. Настройки сети, время и коды подключения на снимках демонстрационные.">
 <meta property="og:url" content="https://sanekaleskandrov.github.io/ru/screenshots/">
@@ -19,19 +20,21 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:image" content="https://sanekaleskandrov.github.io/images/remote-home.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://sanekaleskandrov.github.io/ru/screenshots/", "name": "Скриншоты прошивки DeckDuo для Cardputer ADV — меню, магазин и игры", "description": "Новый интерфейс DeckDuo для M5Stack Cardputer ADV. Кадры получены на ПК из рендера прошивки в разрешении 240 × 135 и увеличены втрое. Настройки сети, время и коды подключения на снимках демонстрационные.", "inLanguage": "ru", "author": {"@type": "Person", "name": "sanekaleskandrov", "url": "https://github.com/sanekaleskandrov"}, "isPartOf": {"@type": "WebSite", "url": "https://sanekaleskandrov.github.io/", "name": "DeckDuo"}, "mainEntity": {"@type": "SoftwareApplication", "name": "DeckDuo", "applicationCategory": "GameApplication", "operatingSystem": "ESP-IDF", "hardwareRequirements": "M5Stack Cardputer ADV (ESP32-S3)", "author": {"@type": "Person", "name": "sanekaleskandrov", "url": "https://github.com/sanekaleskandrov"}, "url": "https://sanekaleskandrov.github.io/ru/screenshots/", "description": "Новый интерфейс DeckDuo для M5Stack Cardputer ADV. Кадры получены на ПК из рендера прошивки в разрешении 240 × 135 и увеличены втрое. Настройки сети, время и коды подключения на снимках демонстрационные."}, "image": "https://sanekaleskandrov.github.io/images/remote-home.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://sanekaleskandrov.github.io/ru/screenshots/", "name": "Скриншоты прошивки DeckDuo для Cardputer ADV — меню, магазин и игры", "description": "Новый интерфейс DeckDuo для M5Stack Cardputer ADV. Кадры получены на ПК из рендера прошивки в разрешении 240 × 135 и увеличены втрое. Настройки сети, время и коды подключения на снимках демонстрационные.", "inLanguage": "ru", "author": {"@type": "Person", "name": "sanekaleskandrov", "url": "https://github.com/sanekaleskandrov"}, "isPartOf": {"@type": "WebSite", "url": "https://sanekaleskandrov.github.io/", "name": "DeckDuo"}, "image": "https://sanekaleskandrov.github.io/images/remote-home.png"}</script>
 </head>
 <body>
 <header>
 <a href="/ru/" class="brand"><img src="/mark.svg" alt="" width="34" height="34">DeckDuo</a>
-<nav><a href="/ru/games/">Магазин игр</a><a href="/ru/bindeck/">BinDeck</a><a href="/ru/vice-city/">GTA Vice City</a><a href="/ru/remote-play/">Remote Play</a><a href="/ru/pockettg/">PocketTG-ADV</a><a href="/ru/screenshots/" aria-current="page">Скриншоты</a></nav><a href="/screenshots/" class="lang" lang="en" hreflang="en">English</a>
+<nav id="primary"><a href="/ru/games/">Игры</a><a href="/ru/bindeck/">BinDeck</a><a href="/ru/vice-city/">GTA Vice City</a><a href="/ru/remote-play/">Remote Play</a><a href="/ru/pockettg/">PocketTGPlus</a><a href="/ru/screenshots/" aria-current="page">Скриншоты</a></nav><a href="/screenshots/" class="lang" lang="en" hreflang="en">English</a>
+<button id="menu" hidden aria-controls="primary" aria-expanded="false">Меню</button>
 </header>
 <main>
 <section class="hero">
-<div><div class="meta">M5Stack Cardputer ADV</div><h1>Скриншоты</h1><p>Новый интерфейс DeckDuo для M5Stack Cardputer ADV. Кадры получены на ПК из рендера прошивки в разрешении 240 × 135 и увеличены втрое. Настройки сети, время и коды подключения на снимках демонстрационные.</p>
+<div><h1>Скриншоты</h1><p>Новый интерфейс DeckDuo для M5Stack Cardputer ADV. Кадры получены на ПК из рендера прошивки в разрешении 240 × 135 и увеличены втрое. Настройки сети, время и коды подключения на снимках демонстрационные.</p>
 <div class="actions"><a href="#setup">К галерее</a><a href="https://github.com/sanekaleskandrov/Vice-City-Cardputer-ADV/blob/main/GALLERY.ru.md">Кадры с платы ↗</a></div></div>
-<figure><div class="screen"><img src="/images/remote-home.png" width="720" height="405" alt="Скриншоты — Вкладка Remote Play · Рендер на ПК"></div><figcaption>Вкладка Remote Play · Рендер на ПК</figcaption></figure>
+<figure><div class="screen"><img src="/images/remote-home.png" width="720" height="405" alt="Скриншоты — Вкладка Remote Play · Рендер на ПК"></div><figcaption aria-live="polite">Вкладка Remote Play · Рендер на ПК</figcaption></figure>
 </section>
+
 
 <nav class="jump"><a href="#setup">Первый запуск</a> · <a href="#store">BinDeck и магазин игр</a> · <a href="#online">Geometry Dash Online</a> · <a href="#remote">Remote Play</a></nav><section class="collection" id="setup"><h2>Первый запуск</h2><div class="tiles"><a href="/images/language.png" class="tile shot"><img src="/images/language.png"
  width="720" height="405" alt="DeckDuo — Выбор языка" loading="lazy"><span>Выбор языка</span></a><a href="/images/clock.png" class="tile shot"><img src="/images/clock.png"

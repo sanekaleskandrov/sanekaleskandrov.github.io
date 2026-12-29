@@ -4,34 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DeckDuo firmware for M5Stack Cardputer ADV | Games &amp; launcher</title>
-<meta name="description" content="DeckDuo is an experimental gaming firmware for M5Stack Cardputer ADV. Launch games from microSD with BinDeck, install data over Wi-Fi or stream a Windows game with Remote Play.">
+<meta name="description" content="An experimental gaming firmware for M5Stack Cardputer ADV. Launch games from microSD, download them over Wi-Fi or play a Windows game with the handheld keyboard.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://sanekaleskandrov.github.io/">
 <link rel="alternate" hreflang="en" href="https://sanekaleskandrov.github.io/">
 <link rel="alternate" hreflang="ru" href="https://sanekaleskandrov.github.io/ru/">
 <link rel="alternate" hreflang="x-default" href="https://sanekaleskandrov.github.io/">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=2">
+<script src="/deck.js" defer></script>
 <meta property="og:title" content="DeckDuo firmware for M5Stack Cardputer ADV | Games &amp; launcher">
-<meta property="og:description" content="DeckDuo is an experimental gaming firmware for M5Stack Cardputer ADV. Launch games from microSD with BinDeck, install data over Wi-Fi or stream a Windows game with Remote Play.">
+<meta property="og:description" content="An experimental gaming firmware for M5Stack Cardputer ADV. Launch games from microSD, download them over Wi-Fi or play a Windows game with the handheld keyboard.">
 <meta property="og:url" content="https://sanekaleskandrov.github.io/">
 <meta property="og:site_name" content="DeckDuo">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://sanekaleskandrov.github.io/images/deckduo.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://sanekaleskandrov.github.io/", "name": "DeckDuo firmware for M5Stack Cardputer ADV | Games & launcher", "description": "DeckDuo is an experimental gaming firmware for M5Stack Cardputer ADV. Launch games from microSD with BinDeck, install data over Wi-Fi or stream a Windows game with Remote Play.", "inLanguage": "en", "author": {"@type": "Person", "name": "sanekaleskandrov", "url": "https://github.com/sanekaleskandrov"}, "isPartOf": {"@type": "WebSite", "url": "https://sanekaleskandrov.github.io/", "name": "DeckDuo"}, "mainEntity": {"@type": "SoftwareApplication", "name": "DeckDuo", "applicationCategory": "GameApplication", "operatingSystem": "ESP-IDF", "hardwareRequirements": "M5Stack Cardputer ADV (ESP32-S3)", "author": {"@type": "Person", "name": "sanekaleskandrov", "url": "https://github.com/sanekaleskandrov"}, "url": "https://sanekaleskandrov.github.io/", "description": "DeckDuo is an experimental gaming firmware for M5Stack Cardputer ADV. Launch games from microSD with BinDeck, install data over Wi-Fi or stream a Windows game with Remote Play."}, "image": "https://sanekaleskandrov.github.io/images/deckduo.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://sanekaleskandrov.github.io/", "name": "DeckDuo firmware for M5Stack Cardputer ADV | Games & launcher", "description": "An experimental gaming firmware for M5Stack Cardputer ADV. Launch games from microSD, download them over Wi-Fi or play a Windows game with the handheld keyboard.", "inLanguage": "en", "author": {"@type": "Person", "name": "sanekaleskandrov", "url": "https://github.com/sanekaleskandrov"}, "isPartOf": {"@type": "WebSite", "url": "https://sanekaleskandrov.github.io/", "name": "DeckDuo"}, "mainEntity": {"@type": "SoftwareApplication", "name": "DeckDuo", "applicationCategory": "GameApplication", "operatingSystem": "ESP-IDF", "hardwareRequirements": "M5Stack Cardputer ADV (ESP32-S3)", "author": {"@type": "Person", "name": "sanekaleskandrov", "url": "https://github.com/sanekaleskandrov"}, "url": "https://sanekaleskandrov.github.io/", "description": "An experimental gaming firmware for M5Stack Cardputer ADV. Launch games from microSD, download them over Wi-Fi or play a Windows game with the handheld keyboard."}, "image": "https://sanekaleskandrov.github.io/images/deckduo.png"}</script>
 </head>
 <body>
 <header>
 <a href="/" class="brand"><img src="/mark.svg" alt="" width="34" height="34">DeckDuo</a>
-<nav><a href="/games/">Game Store</a><a href="/bindeck/">BinDeck</a><a href="/vice-city/">GTA Vice City</a><a href="/remote-play/">Remote Play</a><a href="/pockettg/">PocketTG-ADV</a><a href="/screenshots/">Screenshots</a></nav><a href="/ru/" class="lang" lang="ru" hreflang="ru">Русский</a>
+<nav id="primary"><a href="/games/">Games</a><a href="/bindeck/">BinDeck</a><a href="/vice-city/">GTA Vice City</a><a href="/remote-play/">Remote Play</a><a href="/pockettg/">PocketTGPlus</a><a href="/screenshots/">Screenshots</a></nav><a href="/ru/" class="lang" lang="ru" hreflang="ru">Русский</a>
+<button id="menu" hidden aria-controls="primary" aria-expanded="false">Menu</button>
 </header>
 <main>
 <section class="hero home">
-<div><div class="meta">M5Stack Cardputer ADV / ESP32-S3</div><h1>DeckDuo</h1><p>DeckDuo is an experimental gaming firmware for M5Stack Cardputer ADV. Launch games from microSD with BinDeck, install data over Wi-Fi or stream a Windows game with Remote Play.</p>
-<div class="actions"><a href="/screenshots/">Firmware screenshots</a><a href="/games/">Explore games</a></div></div>
-<figure><div class="screen"><img src="/images/deckduo.png" width="720" height="405" alt="DeckDuo — DeckDuo home screen · Desktop render"></div><figcaption>DeckDuo home screen · Desktop render</figcaption></figure>
+<div><div class="meta">M5Stack Cardputer ADV</div><h1>DeckDuo</h1><p>An experimental gaming firmware for M5Stack Cardputer ADV. Launch games from microSD, download them over Wi-Fi or play a Windows game with the handheld keyboard.</p>
+<div class="actions"><a href="/games/#downloads">Download games</a><a href="/screenshots/">View screenshots</a></div></div>
+<figure><div class="screen"><img src="/images/deckduo.png" width="720" height="405" alt="DeckDuo — DeckDuo home screen · Desktop render"><div class="keys" role="group" aria-label="Choose firmware screen" hidden><button type="button" data-shot="deckduo" aria-label="Home Home" title="Home" aria-pressed="true">Home</button><button type="button" data-shot="deck-library" aria-label="1 BinDeck" title="BinDeck" aria-pressed="false">1</button><button type="button" data-shot="gd-name" aria-label="2 Geometry Dash" title="Geometry Dash" aria-pressed="false">2</button><button type="button" data-shot="wifi" aria-label="3 Wi-Fi" title="Wi-Fi" aria-pressed="false">3</button><button type="button" data-shot="store" aria-label="4 Store" title="Store" aria-pressed="false">4</button><button type="button" data-shot="language" aria-label="5 Language" title="Language" aria-pressed="false">5</button><button type="button" data-shot="remote" aria-label="6 Remote Play" title="Remote Play" aria-pressed="false">6</button></div></div><figcaption aria-live="polite">DeckDuo home screen · Desktop render</figcaption></figure>
 </section>
+
 <section class="collection"><h2>Explore DeckDuo</h2><div class="tiles"><a class="tile" href="/vice-city/"><img src="/images/vice-city.png" width="720" height="405"
         alt="GTA Vice City — Hardware capture" loading="lazy"><div><small>Hardware capture</small><h3>GTA Vice City</h3></div></a><a class="tile" href="/games/"><img src="/images/store.png" width="720" height="405"
         alt="Game Store — Desktop render" loading="lazy"><div><small>Desktop render</small><h3>Game Store</h3></div></a><a class="tile" href="/remote-play/"><img src="/images/remote.png" width="720" height="405"
@@ -39,7 +42,7 @@
 <section class="body"><article><h2>What can I download today?</h2><p>The standalone BinDeck v0.1.0 launcher and the HELLO demo are available on GitHub. The full DeckDuo firmware with network features is a development build. The BinDeck download runs in RAM and does not install DeckDuo.</p><p><a href="https://github.com/sanekaleskandrov/BinDeck/releases/latest">BinDeck downloads</a> · <a href="/screenshots/#setup">Setup screenshots</a></p></article>
 <article><h2>Which device does it run on?</h2><p>The target is the Cardputer ADV (K132-Adv) with an ESP32-S3, a 240 × 135 display and no PSRAM. The launcher checks the RAM image before running it. Larger game files stay on a FAT32 microSD.</p><p><a href="https://github.com/sanekaleskandrov/BinDeck/blob/main/PORTING.md">How RAM ports work</a></p></article>
 <article><h2>Home screen shortcuts</h2><p>Press 1 for the game library, 2 for Geometry Dash, 3 for Wi-Fi, 4 for the store and 5 for language and time. Press 6 for Remote Play. Use A/D to switch tabs and Enter to open one.</p><p><a href="https://github.com/sanekaleskandrov/Cardputer-Ports/tree/main/store/">Store instructions</a></p></article>
-<article><h2>Where are the forks?</h2><p>The reVC-ADV fork preserves the history of the Vice City port. PocketTG-ADV adapts a Telegram bot pager for the ADV keyboard. The pager is a separate application.</p><p><a href="https://github.com/sanekaleskandrov/reVC-ADV">reVC-ADV</a> · <a href="https://github.com/sanekaleskandrov/PocketTG-ADV">PocketTG-ADV</a></p></article>
+<article><h2>Where are the forks?</h2><p>The reVC-ADV fork preserves the history of the Vice City port. PocketTG-ADV contains an English translation tool for the graphical PocketTGPlus client and a separate Telegram text pager.</p><p><a href="https://github.com/sanekaleskandrov/reVC-ADV">reVC-ADV</a> · <a href="https://github.com/sanekaleskandrov/PocketTG-ADV">PocketTG-ADV</a></p></article>
 </section>
 </main>
 <footer><a href="https://github.com/sanekaleskandrov">@sanekaleskandrov</a> <a href="https://github.com/sanekaleskandrov/Cardputer-Ports">Cardputer-Ports</a>

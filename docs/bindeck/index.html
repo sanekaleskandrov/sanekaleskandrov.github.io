@@ -4,37 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BinDeck RAM launcher for M5Stack Cardputer ADV | ESP32-S3</title>
-<meta name="description" content="BinDeck is a standalone RAM launcher for M5Stack Cardputer ADV. It reads compatible ESP32-S3 apps from a FAT32 microSD and starts them without rewriting the flash partition.">
+<meta name="description" content="Press 1 in DeckDuo to browse games by icon and launch them from microSD. The standalone BinDeck v0.1.0 download uses a text list and works offline.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://sanekaleskandrov.github.io/bindeck/">
 <link rel="alternate" hreflang="en" href="https://sanekaleskandrov.github.io/bindeck/">
 <link rel="alternate" hreflang="ru" href="https://sanekaleskandrov.github.io/ru/bindeck/">
 <link rel="alternate" hreflang="x-default" href="https://sanekaleskandrov.github.io/bindeck/">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=2">
+<script src="/deck.js" defer></script>
 <meta property="og:title" content="BinDeck RAM launcher for M5Stack Cardputer ADV | ESP32-S3">
-<meta property="og:description" content="BinDeck is a standalone RAM launcher for M5Stack Cardputer ADV. It reads compatible ESP32-S3 apps from a FAT32 microSD and starts them without rewriting the flash partition.">
+<meta property="og:description" content="Press 1 in DeckDuo to browse games by icon and launch them from microSD. The standalone BinDeck v0.1.0 download uses a text list and works offline.">
 <meta property="og:url" content="https://sanekaleskandrov.github.io/bindeck/">
 <meta property="og:site_name" content="DeckDuo">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://sanekaleskandrov.github.io/images/library.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://sanekaleskandrov.github.io/bindeck/", "name": "BinDeck RAM launcher for M5Stack Cardputer ADV | ESP32-S3", "description": "BinDeck is a standalone RAM launcher for M5Stack Cardputer ADV. It reads compatible ESP32-S3 apps from a FAT32 microSD and starts them without rewriting the flash partition.", "inLanguage": "en", "author": {"@type": "Person", "name": "sanekaleskandrov", "url": "https://github.com/sanekaleskandrov"}, "isPartOf": {"@type": "WebSite", "url": "https://sanekaleskandrov.github.io/", "name": "DeckDuo"}, "mainEntity": {"@type": "SoftwareSourceCode", "name": "BinDeck", "codeRepository": "https://github.com/sanekaleskandrov/BinDeck"}, "image": "https://sanekaleskandrov.github.io/images/library.png"}</script>
+<meta property="og:image" content="https://sanekaleskandrov.github.io/images/deck-library.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://sanekaleskandrov.github.io/bindeck/", "name": "BinDeck RAM launcher for M5Stack Cardputer ADV | ESP32-S3", "description": "Press 1 in DeckDuo to browse games by icon and launch them from microSD. The standalone BinDeck v0.1.0 download uses a text list and works offline.", "inLanguage": "en", "author": {"@type": "Person", "name": "sanekaleskandrov", "url": "https://github.com/sanekaleskandrov"}, "isPartOf": {"@type": "WebSite", "url": "https://sanekaleskandrov.github.io/", "name": "DeckDuo"}, "mainEntity": {"@type": "SoftwareSourceCode", "name": "BinDeck", "codeRepository": "https://github.com/sanekaleskandrov/BinDeck"}, "image": "https://sanekaleskandrov.github.io/images/deck-library.png"}</script>
 </head>
 <body>
 <header>
 <a href="/" class="brand"><img src="/mark.svg" alt="" width="34" height="34">DeckDuo</a>
-<nav><a href="/games/">Game Store</a><a href="/bindeck/" aria-current="page">BinDeck</a><a href="/vice-city/">GTA Vice City</a><a href="/remote-play/">Remote Play</a><a href="/pockettg/">PocketTG-ADV</a><a href="/screenshots/">Screenshots</a></nav><a href="/ru/bindeck/" class="lang" lang="ru" hreflang="ru">Русский</a>
+<nav id="primary"><a href="/games/">Games</a><a href="/bindeck/" aria-current="page">BinDeck</a><a href="/vice-city/">GTA Vice City</a><a href="/remote-play/">Remote Play</a><a href="/pockettg/">PocketTGPlus</a><a href="/screenshots/">Screenshots</a></nav><a href="/ru/bindeck/" class="lang" lang="ru" hreflang="ru">Русский</a>
+<button id="menu" hidden aria-controls="primary" aria-expanded="false">Menu</button>
 </header>
 <main>
 <section class="hero">
-<div><div class="meta">M5Stack Cardputer ADV</div><h1>BinDeck</h1><p>BinDeck is a standalone RAM launcher for M5Stack Cardputer ADV. It reads compatible ESP32-S3 apps from a FAT32 microSD and starts them without rewriting the flash partition.</p>
-<div class="actions"><a href="https://github.com/sanekaleskandrov/BinDeck/releases/tag/v0.1.0">Download v0.1.0</a><a href="https://github.com/sanekaleskandrov/BinDeck">Source code</a></div></div>
-<figure><div class="screen"><img src="/images/library.png" width="720" height="405" alt="BinDeck — BinDeck · Desktop render"></div><figcaption>BinDeck · Desktop render</figcaption></figure>
+<div><h1>BinDeck</h1><p>Press 1 in DeckDuo to browse games by icon and launch them from microSD. The standalone BinDeck v0.1.0 download uses a text list and works offline.</p>
+<div class="actions"><a href="https://github.com/sanekaleskandrov/BinDeck/releases/tag/v0.1.0">Download offline v0.1.0</a><a href="https://github.com/sanekaleskandrov/BinDeck">Source code</a></div></div>
+<figure><div class="screen"><img src="/images/deck-library.png" width="720" height="405" alt="BinDeck — BinDeck in DeckDuo · Desktop render"></div><figcaption aria-live="polite">BinDeck in DeckDuo · Desktop render</figcaption></figure>
 </section>
-<section class="collection"><h2>Screenshots</h2><div class="tiles"><a class="tile" href="/images/launch.png"><img src="/images/launch.png" width="720" height="405"
-        alt="Launch dialog — Desktop render" loading="lazy"><div><small>Desktop render</small><h3>Launch dialog</h3></div></a><a class="tile" href="/images/deck-library.png"><img src="/images/deck-library.png" width="720" height="405"
-        alt="Game icons — Desktop render" loading="lazy"><div><small>Desktop render</small><h3>Game icons</h3></div></a><a class="tile" href="/screenshots/"><img src="/images/deckduo.png" width="720" height="405"
+
+<section class="collection"><h2>Screenshots</h2><div class="tiles"><a class="tile" href="/images/deck-launch.png"><img src="/images/deck-launch.png" width="720" height="405"
+        alt="Launch dialog — Desktop render" loading="lazy"><div><small>Desktop render</small><h3>Launch dialog</h3></div></a><a class="tile" href="/images/deck-verify.png"><img src="/images/deck-verify.png" width="720" height="405"
+        alt="Image verification — Desktop render" loading="lazy"><div><small>Desktop render</small><h3>Image verification</h3></div></a><a class="tile" href="/screenshots/"><img src="/images/deckduo.png" width="720" height="405"
         alt="Main menu — Desktop render" loading="lazy"><div><small>Desktop render</small><h3>Main menu</h3></div></a></div></section>
 <section class="body"><article><h2>Try the HELLO demo</h2><p>Copy BD-EN.bin and HELLO.bin to /Firmware on your card. Eject the card, leave USB storage mode and open BD-EN.bin from your existing RAM launcher. Select HELLO.bin with W/S and press Enter twice.</p><p><a href="https://github.com/sanekaleskandrov/BinDeck">All launch methods</a></p></article>
 <article><h2>What can BinDeck run?</h2><p>The offline launcher checks image segments, entry point and SHA-256. A flash firmware image cannot be launched as a RAM app. DeckDuo adds the Wi-Fi store and Remote Play to its own main menu.</p><p><a href="https://github.com/sanekaleskandrov/BinDeck/blob/main/PORTING.md">Porting tutorial</a></p></article>

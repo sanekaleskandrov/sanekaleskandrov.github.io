@@ -21,3 +21,10 @@ and sitemap. Preview with `python -m http.server 8080 --directory docs`.
 GitHub Pages serves `main:/docs` without a JavaScript runtime. Images are
 selected public captures from the linked project repositories. Refresh them
 with `python images.py` if those repositories are checked out beside this one.
+`python downloads.py` builds the complete Signal Grid ZIP from the committed
+Cardputer-Ports catalogue after verifying its hashes. Other download links
+point directly to the public RAM programs. No personal data packs are hosted.
+
+Design review: [Unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky
+([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+The locally hosted [Manrope](docs/fonts/OFL.txt) fonts use the SIL Open Font License.

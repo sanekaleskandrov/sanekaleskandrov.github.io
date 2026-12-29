@@ -11,7 +11,8 @@
 <link rel="alternate" hreflang="ru" href="https://sanekaleskandrov.github.io/ru/remote-play/">
 <link rel="alternate" hreflang="x-default" href="https://sanekaleskandrov.github.io/remote-play/">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=2">
+<script src="/deck.js" defer></script>
 <meta property="og:title" content="Stream PC games to Cardputer ADV | DeckDuo Remote Play for Windows">
 <meta property="og:description" content="Remote Play streams the primary Windows display to a Cardputer ADV over your home network. The PC runs the game and receives key presses from the handheld.">
 <meta property="og:url" content="https://sanekaleskandrov.github.io/remote-play/">
@@ -24,14 +25,16 @@
 <body>
 <header>
 <a href="/" class="brand"><img src="/mark.svg" alt="" width="34" height="34">DeckDuo</a>
-<nav><a href="/games/">Game Store</a><a href="/bindeck/">BinDeck</a><a href="/vice-city/">GTA Vice City</a><a href="/remote-play/" aria-current="page">Remote Play</a><a href="/pockettg/">PocketTG-ADV</a><a href="/screenshots/">Screenshots</a></nav><a href="/ru/remote-play/" class="lang" lang="ru" hreflang="ru">Русский</a>
+<nav id="primary"><a href="/games/">Games</a><a href="/bindeck/">BinDeck</a><a href="/vice-city/">GTA Vice City</a><a href="/remote-play/" aria-current="page">Remote Play</a><a href="/pockettg/">PocketTGPlus</a><a href="/screenshots/">Screenshots</a></nav><a href="/ru/remote-play/" class="lang" lang="ru" hreflang="ru">Русский</a>
+<button id="menu" hidden aria-controls="primary" aria-expanded="false">Menu</button>
 </header>
 <main>
 <section class="hero">
-<div><div class="meta">M5Stack Cardputer ADV</div><h1>Remote Play</h1><p>Remote Play streams the primary Windows display to a Cardputer ADV over your home network. The PC runs the game and receives key presses from the handheld.</p>
+<div><h1>Remote Play</h1><p>Remote Play streams the primary Windows display to a Cardputer ADV over your home network. The PC runs the game and receives key presses from the handheld.</p>
 <div class="actions"><a href="https://github.com/sanekaleskandrov/BinDeck/tree/main/RemotePlay/">Windows setup</a><a href="https://github.com/sanekaleskandrov/BinDeck/blob/main/RemotePlay/RemotePlay.py">RemotePlay.py</a></div></div>
-<figure><div class="screen"><img src="/images/remote.png" width="720" height="405" alt="Remote Play — Remote Play · Desktop render"></div><figcaption>Remote Play · Desktop render</figcaption></figure>
+<figure><div class="screen"><img src="/images/remote.png" width="720" height="405" alt="Remote Play — Remote Play · Desktop render"></div><figcaption aria-live="polite">Remote Play · Desktop render</figcaption></figure>
 </section>
+
 
 <section class="body"><article><h2>How do I connect?</h2><p>On Windows with Python 3.13+ and OpenSSL PSK, run Start-RemotePlay.cmd. Press 6 in DeckDuo, enter the ten digits from the PC and press Enter. Focus the game on the main monitor and press F8. Press G0 on the handheld or F12 on the PC to disconnect.</p><p><a href="https://github.com/sanekaleskandrov/BinDeck/tree/main/RemotePlay">Host files</a></p></article>
 <article><h2>Which resolutions work?</h2><p>Use A/D before connecting to choose 160 × 90 scaled up or native 240 × 135. Audio stays on the PC. Desktop tests cover both frame sizes and key release on disconnect. Device latency is unmeasured. The client needs DeckDuo development firmware.</p><p><a href="https://github.com/sanekaleskandrov/BinDeck/blob/main/RemotePlay/test_stream.py">Desktop test</a></p></article>

@@ -11,7 +11,8 @@
 <link rel="alternate" hreflang="ru" href="https://sanekaleskandrov.github.io/ru/vice-city/">
 <link rel="alternate" hreflang="x-default" href="https://sanekaleskandrov.github.io/vice-city/">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=2">
+<script src="/deck.js" defer></script>
 <meta property="og:title" content="GTA Vice City on M5Stack Cardputer ADV | VC3D and reVC-ADV">
 <meta property="og:description" content="VC3D is a playable adaptation of GTA Vice City for the ESP32-S3 on M5Stack Cardputer ADV. A software renderer draws the streets, vehicles and pedestrians while the game reads data from microSD.">
 <meta property="og:url" content="https://sanekaleskandrov.github.io/vice-city/">
@@ -24,21 +25,23 @@
 <body>
 <header>
 <a href="/" class="brand"><img src="/mark.svg" alt="" width="34" height="34">DeckDuo</a>
-<nav><a href="/games/">Game Store</a><a href="/bindeck/">BinDeck</a><a href="/vice-city/" aria-current="page">GTA Vice City</a><a href="/remote-play/">Remote Play</a><a href="/pockettg/">PocketTG-ADV</a><a href="/screenshots/">Screenshots</a></nav><a href="/ru/vice-city/" class="lang" lang="ru" hreflang="ru">Русский</a>
+<nav id="primary"><a href="/games/">Games</a><a href="/bindeck/">BinDeck</a><a href="/vice-city/" aria-current="page">GTA Vice City</a><a href="/remote-play/">Remote Play</a><a href="/pockettg/">PocketTGPlus</a><a href="/screenshots/">Screenshots</a></nav><a href="/ru/vice-city/" class="lang" lang="ru" hreflang="ru">Русский</a>
+<button id="menu" hidden aria-controls="primary" aria-expanded="false">Menu</button>
 </header>
 <main>
 <section class="hero">
-<div><div class="meta">M5Stack Cardputer ADV</div><h1>GTA Vice City</h1><p>VC3D is a playable adaptation of GTA Vice City for the ESP32-S3 on M5Stack Cardputer ADV. A software renderer draws the streets, vehicles and pedestrians while the game reads data from microSD.</p>
+<div><h1>GTA Vice City</h1><p>VC3D is a playable adaptation of GTA Vice City for the ESP32-S3 on M5Stack Cardputer ADV. A software renderer draws the streets, vehicles and pedestrians while the game reads data from microSD.</p>
 <div class="actions"><a href="https://github.com/sanekaleskandrov/Vice-City-Cardputer-ADV">VC3D project</a><a href="https://github.com/sanekaleskandrov/Vice-City-Cardputer-ADV/releases/tag/v0.2.0">Download v0.2.0</a></div></div>
-<figure><div class="screen"><img src="/images/vice-city.png" width="720" height="405" alt="GTA Vice City — Washington Beach · Hardware capture"></div><figcaption>Washington Beach · Hardware capture</figcaption></figure>
+<figure><div class="screen"><img src="/images/vice-city.png" width="720" height="405" alt="GTA Vice City — Washington Beach · Hardware capture"></div><figcaption aria-live="polite">Washington Beach · Hardware capture</figcaption></figure>
 </section>
+
 <section class="collection"><h2>Screenshots</h2><div class="tiles"><a class="tile" href="/images/police.png"><img src="/images/police.png" width="720" height="405"
         alt="Police and traffic — Hardware capture" loading="lazy"><div><small>Hardware capture</small><h3>Police and traffic</h3></div></a><a class="tile" href="/images/motorcycle.png"><img src="/images/motorcycle.png" width="720" height="405"
         alt="PCJ-600 — Hardware capture" loading="lazy"><div><small>Hardware capture</small><h3>PCJ-600</h3></div></a><a class="tile" href="/screenshots/#store"><img src="/images/vice.png" width="720" height="405"
         alt="VC3D installation — Desktop render" loading="lazy"><div><small>Desktop render</small><h3>VC3D installation</h3></div></a></div></section>
 <section class="body"><article><h2>Has it run on real hardware?</h2><p>Yes. The diagnostic build ran on a Cardputer ADV at 240 MHz. Driving reached about 8–10 FPS, dropping to 2.7–5 FPS during some scene changes. The gallery shows 15 frames from the device. The newer language option was tested on a PC.</p><p><a href="https://github.com/sanekaleskandrov/Vice-City-Cardputer-ADV/blob/main/GALLERY.md">Hardware gallery</a></p></article>
 <article><h2>What is the reVC-ADV fork?</h2><p>The standalone VC3D repository holds the handheld release. The reVC-ADV fork keeps the original Potato Edition history and the Cardputer work on the cardputer-adv branch. The port uses SCM definitions and parameter handling from the upstream project.</p><p><a href="https://github.com/sanekaleskandrov/reVC-ADV/tree/cardputer-adv">reVC-ADV</a> · <a href="https://github.com/Velipetroll/GTA_VC_POTATO_EDITION_-reVC-">Potato Edition</a></p></article>
-<article><h2>Which data files do I need?</h2><p>VC3D.bin runs in RAM and needs converted files under /Games/VC/. The store checks 41 files from reVC-ADV-BinDeck.zip and VC3D-BinDeck-Update.zip with DeckData. Existing saves are kept. The release does not include the PC game.</p><p><a href="https://github.com/sanekaleskandrov/Vice-City-Cardputer-ADV/blob/main/VC3D.TXT">File list</a> · <a href="/games/">Games</a></p></article>
+<article><h2>Which data files do I need?</h2><p>VC3D.bin needs converted files under /Games/VC/. The store checks 41 files on microSD and can fetch missing data from your GitHub repository or DeckData. Your saved game stays on the card. The release does not include the PC game.</p><p><a href="https://github.com/sanekaleskandrov/Vice-City-Cardputer-ADV/blob/main/VC3D.TXT">File list</a> · <a href="/games/">Games</a></p></article>
 <article><h2>Driving controls</h2><p>Use WASD to move or steer, F to enter a vehicle, Space for the handbrake, V for the camera and H for the horn. Press P to save progress.</p><p><a href="https://github.com/sanekaleskandrov/Vice-City-Cardputer-ADV">Controls and tests</a></p></article>
 </section>
 </main>
