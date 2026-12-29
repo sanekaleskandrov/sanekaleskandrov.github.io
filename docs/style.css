@@ -52,6 +52,26 @@ nav [aria-current],a:hover,.body a {color:var(--accent)}
 .actions a:first-child {color:#111b1b; background:var(--accent); border-color:transparent}
 .actions a:hover,.lang:hover,#menu:hover {border-color:var(--accent)}
 .actions a:first-child:hover {background:#9df2d9}
+.actions .watch {border:0; color:var(--accent); padding-inline:0; gap:9px}
+.watch::before {content:""; border:6px solid transparent; border-left:10px solid; margin-right:-5px}
+.watch:hover {text-decoration:underline}
+.cinema {display:grid; grid-template-columns:minmax(0,2.1fr) minmax(270px,1fr); gap:28px; align-items:start}
+video {width:100%; display:block; aspect-ratio:16/9; border-radius:12px; background:#080b0f}
+.timeline {display:flex; gap:3px; margin:4px 0}
+.timeline button {padding:10px 0; border:0; background:var(--line); background-clip:content-box; height:26px}
+.timeline button:hover,.timeline [aria-current] {background-color:var(--accent)}
+.cinema p {font-size:14px; color:var(--muted)}
+.chapters>div {display:flex; border-bottom:1px solid var(--line); align-items:center}
+.chapters a {display:flex; align-items:center; gap:16px; text-decoration:none; padding:0 12px; min-height:clamp(44px,4vw,55px); font-weight:500; font-size:15px}
+.chapters [data-cue] {flex:1}
+.chapters [download] {width:44px; justify-content:center; font-size:20px}
+.chapters time {font:13px var(--mono); color:var(--muted)}
+.chapters>div:has([aria-current]) {background:#18332f; border-radius:8px; border-color:transparent}
+.chapters [aria-current],.chapters [aria-current] time {color:var(--accent)}
+.launcher-film {margin-top:24px}
+.launcher-film summary {cursor:pointer; color:var(--accent); padding:10px 0}
+.launcher-film video {max-width:800px; margin-top:12px}
+@media(max-width:850px) {.cinema {grid-template-columns:1fr; gap:16px}}
 figure {min-width:0}
 .screen {padding:12px; border:1px solid #3c444b; border-radius:20px; background:#252b30}
 .screen img,.tile img {display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; image-rendering:pixelated}

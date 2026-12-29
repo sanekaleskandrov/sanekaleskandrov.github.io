@@ -213,7 +213,7 @@ gallery = [
 
 def gallery_html(lang):
     ru = lang == 'ru'
-    jump = []
+    jump = ['<a href="#video">'+('Геймплей' if ru else 'Gameplay')+'</a>']
     sections = []
     for anchor, en_title, ru_title, entries in gallery:
         title = ru_title if ru else en_title
@@ -228,13 +228,38 @@ def gallery_html(lang):
  width="720" height="405" alt="DeckDuo — {caption}" loading="lazy"><span>{caption}</span></a>''')
         sections.append(f'<section class="collection" id="{anchor}"><h2>{title}</h2><div class="tiles">{"".join(shots)}</div></section>')
     close,prev,nxt = ('Закрыть','Назад','Далее') if ru else ('Close','Previous','Next')
-    return '<nav class="jump">' + ''.join(jump)+'</nav>'+''.join(sections)+f'''
+    return '<nav class="jump">' + ''.join(jump)+'</nav>'+films(lang)+''.join(sections)+f'''
 <dialog aria-labelledby="caption">
   <button class="close" aria-label="{close}" autofocus>×</button>
   <img alt="">
   <div class="controls"><button aria-label="{prev}">←</button>
   <span id="caption" aria-live="polite"></span><button aria-label="{nxt}">→</button></div>
 </dialog><script src="/gallery.js?v=4"></script>'''
+
+
+def films(lang):
+    ru = lang == 'ru'
+    chapters = [('intro','DeckDuo',0),('sa','GTA San Andreas',309),('vc','GTA Vice City',1224),
+                ('brm','Buckshot Roulette',1671),('frl','FR Legends',2309),
+                ('wheelie','Wheelie Challenge',2709),('gd','Geometry Dash',3007),('grid','Signal Grid',3617)]
+    segments, playlist = [], []
+    save = 'Скачать фрагмент' if ru else 'Download clip'
+    for i,(slug,label,start) in enumerate(chapters):
+        end = chapters[i+1][2] if i+1<len(chapters) else 3980
+        stamp = f'{start//1800}:{start//30%60:02}'
+        segments.append(f'<button data-cue="{start/30:.6f}" style="flex:{end-start}" title="{stamp} · {label}" aria-label="{label}"></button>')
+        playlist.append(f'''<div><a href="/video/gameplay.mp4#t={start/30:.6f}" data-cue="{start/30:.6f}"><time>{stamp}</time>{label}</a>
+<a href="/video/{slug}.mp4" download="{slug}.mp4" title="{save}" aria-label="{save}: {label}">↓</a></div>''')
+    return f'''<section class="collection" id="video">
+<h2>{'Лаунчер и семь игр' if ru else 'The launcher and seven games'}</h2>
+<div class="cinema"><div>
+<video id="gameplay" controls playsinline preload="none" poster="/video/gameplay.webp" src="/video/gameplay.mp4" aria-label="DeckDuo · Gameplay"></video>
+<div class="timeline" hidden>{''.join(segments)}</div>
+<p>{'Запись на ПК · 2:13 · Нажми на игру, чтобы перейти к ней. Стрелка скачивает отдельный клип.' if ru else 'PC capture · 2:13 · Select a chapter to play it. Use the arrow to download a single clip.'}</p>
+</div><div class="chapters">{''.join(playlist)}</div></div>
+<details class="launcher-film"><summary>{'Только лаунчер · 0:24 · Без звука' if ru else 'Launcher only · 0:24 · Silent'}</summary>
+<video controls playsinline preload="none" poster="/video/launcher.webp" src="/video/launcher.mp4" aria-label="DeckDuo"></video></details>
+</section>'''
 
 
 def downloads(lang):
@@ -344,6 +369,8 @@ def render(slug, lang, page, pages):
     other = t('ru','en')
     switch = link(t('Русский','English'),path(slug,other),f' class="lang" lang="{other}" hreflang="{other}"')
     actions = ''.join(link(*item) for item in page['actions'])
+    if slug in ('','games'):
+        actions += link(t('Watch gameplay','Смотреть геймплей'),path('screenshots',lang)+'#video',' class="watch"')
     sections = ''.join(f'<article><h2>{escape(h)}</h2><p>{escape(body)}</p><p>{links(refs)}</p></article>\n'
                        for h,body,refs in page['sections'])
     tiles = ''
@@ -370,8 +397,9 @@ def render(slug, lang, page, pages):
 <link rel="canonical" href="{url}">
 {alternates}
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=4">
-<script src="/deck.js?v=4" defer></script>
+<link rel="stylesheet" href="/style.css?v=5">
+<script src="/deck.js?v=5" defer></script>
+{('<script src="/films.js" defer></script>' if slug=='screenshots' else '')}
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{lead}">
 <meta property="og:url" content="{url}">

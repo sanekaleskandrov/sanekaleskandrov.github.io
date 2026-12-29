@@ -95,7 +95,8 @@ async function demo(preview) {
     Escape:'Esc',Backspace:'Del',Space:'Space',Enter:'Enter',NumpadEnter:'Enter'};
   document.addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
-        header.classList.contains('open') || document.querySelector('dialog[open]:not(#viewer)')) return;
+        header.classList.contains('open') || event.target.closest('video,#video') ||
+        document.querySelector('dialog[open]:not(#viewer)')) return;
     if (!viewer.open && (lcd.getBoundingClientRect().bottom<0 ||
         lcd.getBoundingClientRect().top>innerHeight)) return;
     if (event.key === 'Escape' && viewer.open) return;
