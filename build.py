@@ -36,6 +36,9 @@ def content(lang):
     source = t('Source code', 'Исходный код')
     builds = t('Releases', 'Релизы')
     games = t('Games', 'Игры')
+    update = binrepo+'/blob/main/'+t('DECKDUO.md#update-an-existing-installation','DECKDUO.ru.md#установка-обновления')
+    report = binrepo+'/issues/new?template='+t('bug.yml','bug_ru.yml')
+    devices = t('Devices','Устройства')
     pages = {}
 
     def add(slug, name, title, lead, image, caption, actions, sections, cards=(), repo=None, base=None):
@@ -52,11 +55,11 @@ def content(lang):
         [(t('Installing the network update','Как установить сетевую версию'),
           t('Beta 8 adds a Wi-Fi browser and a white media folder icon. DeckDuo.bin updates the existing deckdu app partition. Check the partition layout before installing. Hardware testing is pending.',
             'В beta 8 появился браузер по Wi-Fi, а значок папки медиа стал белым. Файл DeckDuo.bin обновляет существующий раздел deckdu. Перед установкой проверь разметку. Проверка на плате ещё впереди.'),
-          [(t('Update guide','Инструкция по обновлению'),binrepo+'/blob/'+beta+'/'+t('DECKDUO.md','DECKDUO.ru.md')),('SHA-256',assets+'SHA256SUMS.txt')]),
+          [(t('Update guide','Инструкция по обновлению'),update),('SHA-256',assets+'SHA256SUMS.txt')]),
          (t('Which device does it run on?','Для какого устройства сделана прошивка?'),
           t('The target is the Cardputer ADV (K132-Adv) with an ESP32-S3, a 240 × 135 display and no PSRAM. The launcher checks the RAM image before running it. Larger game files stay on a FAT32 microSD.',
             'Целевая плата — Cardputer ADV (K132-Adv) с ESP32-S3 и экраном 240 × 135, без PSRAM. Лаунчер проверяет образ перед запуском. Большие файлы игр остаются на карте microSD с FAT32.'),
-          [(t('How RAM ports work','Как устроены RAM-порты'),binrepo+'/blob/main/'+t('PORTING.md','PORTING.ru.md'))]),
+          [(t('Device compatibility','Таблица совместимости'),path('devices',lang)),(t('Report a bug','Сообщить об ошибке'),report)]),
          (t('Home screen shortcuts','Клавиши главного меню'),
           t('Scroll with W/S. Enter starts a game on the handheld. Use A/D to switch sections, 1 for games, 3 for Wi-Fi, 4 for the store, 5 for setup, 6 for Remote Play, 7 for media and 8 for the browser. M toggles sound.',
             'Листай игры клавишами W/S. На устройстве Enter запускает игру. A/D переключают разделы: 1 — игры, 3 — Wi-Fi, 4 — магазин, 5 — настройки, 6 — Remote Play, 7 — медиа, 8 — браузер. M управляет звуком.'),
@@ -76,6 +79,31 @@ def content(lang):
         [(t('Game backgrounds','Фоны игр'),t('home-vc','ru-home-vc'),render,path('screenshots',lang)+'#launcher'),
          (t('Game Store','Магазин игр'),t('store','store-ru'),render,path('games',lang)),
          ('Remote Play',t('remote','remote-ru'),render,path('remote-play',lang))])
+
+    add('devices', devices,
+        t('DeckDuo compatibility and board porting | Cardputer models',
+          'Совместимость DeckDuo с моделями Cardputer и перенос на другие платы'),
+        t('Check the model number on your device. DeckDuo beta 8 targets only the Cardputer ADV (K132-Adv) with an existing DeckDuo installation.',
+          'Сверь маркировку на устройстве. DeckDuo beta 8 подходит только для обновления уже установленной DeckDuo на Cardputer ADV (K132-Adv).'),
+        None, '',
+        [(t('Check the update','Проверить обновление'),update),
+         (t('Porting guide','Портирование'),'#porting'),(t('Report a bug','Сообщить об ошибке'),report)],
+        [(t('Display and memory','Экран и память'),
+          t('Keep the menu at 240 × 135 and scale it in the display driver. One RGB565 frame takes 64,800 bytes. Check rotation, colour order and DMA buffers. Budget internal RAM for the stack, Wi-Fi and the RAM loader even on boards with PSRAM.',
+            'Оставь меню в разрешении 240 × 135 и масштабируй кадр в драйвере дисплея. Кадр RGB565 занимает 64 800 байт. Проверь поворот, порядок цветов и буферы DMA. Даже при наличии PSRAM оставь внутреннюю память для стека, Wi-Fi и загрузчика игр.'),
+          [(t('RAM app guide','Как перенести игру'),binrepo+'/blob/main/'+t('PORTING.md','PORTING.ru.md'))]),
+         (t('Keyboard and audio','Клавиатура и звук'),
+          t('Keep pin assignments and bus settings in a board profile. ADV uses a TCA8418 keyboard controller and an ES8311 codec. K132 and K132-V11 need matrix scanning via 74HC138 and NS4168 audio. Test held keys, releases, shortcuts and mute.',
+            'Вынеси номера выводов и настройки шин в профиль платы. У ADV клавиатурой управляет TCA8418, звуком — ES8311. Для K132 и K132-V11 нужны опрос матрицы через 74HC138 и вывод звука через NS4168. Проверь удержание и отпускание клавиш, сочетания и отключение звука.'),
+          [('M5Stack · '+t('Model comparison','Сравнение моделей'),'https://docs.m5stack.com/en/core/Cardputer-Adv')]),
+         (t('Storage and networking','Карта памяти и сеть'),
+          t('Isolate the SD and Wi-Fi drivers from the menu. Start with a FAT32 test card and an offline boot. Check a save after a restart, then test clock sync, HTTPS downloads, an interrupted install and recovery. Each game that drives hardware directly needs its own review.',
+            'Отдели драйверы microSD и Wi-Fi от меню. Начни с тестовой карты FAT32 и запуска без сети. Проверь сохранение после перезапуска, затем синхронизацию часов, загрузку по HTTPS и восстановление после обрыва. Отдельно проверь игры, которые напрямую обращаются к железу.'),
+          [(t('Store format','Формат магазина'),ports+'/blob/main/store/'+t('LIVE.md','LIVE.ru.md'))]),
+         (t('Experimental builds','Экспериментальные сборки'),
+          t('Build a separate image for each board and include its model in the file name. Check flash size, partition boundaries, the selected boot slot and the recovery procedure. Publish the layout, checksum and hardware test results with the build.',
+            'Собирай для каждой платы отдельный образ с моделью в имени файла. Проверь размер flash, границы разделов, загрузочный слот и способ восстановления. Вместе со сборкой опубликуй разметку, контрольную сумму и результаты испытаний на устройстве.'),
+          [('GitHub Issues',binrepo+'/issues'),(t('Report a bug','Сообщить об ошибке'),report)])])
 
     add('games', t('Game Store','Магазин игр'),
         t('Games for M5Stack Cardputer ADV | DeckDuo Game Store',
@@ -336,6 +364,30 @@ def preview_keys(lang):
     return f'<div class="keys" role="group" aria-label="{name}" hidden>{keys}</div>'
 
 
+def compatibility(t):
+    labels = [t('Model','Модель'), t('Chip','Чип'), t('Screen','Экран'), 'PSRAM', t('Status','Статус')]
+    columns = ''.join(f'<th scope="col">{text}</th>' for text in labels)
+    rows = []
+    for model,sku,slug in [('Cardputer ADV','K132-Adv','Cardputer-Adv'),
+                           ('Cardputer v1.1','K132-V11','Cardputer%20v1.1'),
+                           ('Cardputer','K132','Cardputer')]:
+        target = sku == 'K132-Adv'
+        status = t('Beta 8 · PC tests passed','Beta 8 · проверено на ПК') if target else t('No compatible build','Нет совместимой сборки')
+        cells = ''.join(f'<td data-label="{label}">{value}</td>' for label,value in
+                        zip(labels[1:], ['ESP32-S3FN8', '240 × 135', t('No','Нет'), status]))
+        rows.append(f'<tr><th scope="row"><a href="https://docs.m5stack.com/en/core/{slug}">{model}</a><code>{sku}</code></th>{cells}</tr>')
+    return f'''<section class="collection" id="compatibility">
+<h2 id="models">{t('Device compatibility','Совместимость устройств')}</h2>
+<table aria-labelledby="models"><thead><tr>{columns}</tr></thead><tbody>{''.join(rows)}</tbody></table>
+<p>{t('On PC we tested the menus, store and text browser. Boot, keyboard, audio, Wi-Fi and game launch still need testing on the ADV.',
+      'На ПК проверены меню, магазин и текстовый браузер. На ADV ещё предстоит проверить загрузку, клавиатуру, звук, Wi-Fi и запуск игр.')}</p>
+<p>{t('The offline beta 8 check compares the release file and a full 8 MiB backup. Enter the model yourself. The tool does not detect or flash the device.',
+      'Для локальной проверки beta 8 нужны файл релиза и полная копия flash на 8 МиБ. Модель укажи вручную. Утилита не определяет плату и ничего не записывает.')}
+<a href="{binrepo}/blob/main/check_update.py">check_update.py</a></p>
+</section>
+<h2 id="porting">{t('Porting DeckDuo to another board','Перенос DeckDuo на другую плату')}</h2>'''
+
+
 def render(slug, lang, page, pages):
     def t(en, ru):
         return ru if lang == 'ru' else en
@@ -441,7 +493,7 @@ def render(slug, lang, page, pages):
 <link rel="canonical" href="{url}">
 {alternates}
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=5">
+<link rel="stylesheet" href="/style.css?v=6">
 <script src="/deck.js?v=12" defer></script>
 {('<script src="/films.js?v=2" defer></script>' if slug=='screenshots' else '')}
 <meta property="og:title" content="{title}">
@@ -467,10 +519,11 @@ def render(slug, lang, page, pages):
 {display}
 </section>
 {downloads(lang) if slug=='games' else ''}
+{compatibility(t) if slug=='devices' else ''}
 {tiles}
 {gallery_html(lang) if slug=='screenshots' else '<section class="body">'+sections+'</section>'}
 </main>
-<footer>{link('@'+author,github)} {link('Cardputer-Ports',readme_url(lang))}
+<footer>{link('@'+author,github)} {link('Cardputer-Ports',readme_url(lang))} {link('GitHub Issues',binrepo+'/issues')}
 {link('reVC-ADV',fork)} {link('PocketTG-ADV',tg)} {credit} {link(t('Sitemap','Карта сайта'),'/sitemap.xml')}</footer>
 </body>
 </html>

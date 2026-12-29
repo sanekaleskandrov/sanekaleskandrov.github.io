@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111417">
+<title>Совместимость DeckDuo с моделями Cardputer и перенос на другие платы</title>
+<meta name="description" content="Сверь маркировку на устройстве. DeckDuo beta 8 подходит только для обновления уже установленной DeckDuo на Cardputer ADV (K132-Adv).">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://sanekaleskandrov.github.io/ru/devices/">
+<link rel="alternate" hreflang="en" href="https://sanekaleskandrov.github.io/devices/">
+<link rel="alternate" hreflang="ru" href="https://sanekaleskandrov.github.io/ru/devices/">
+<link rel="alternate" hreflang="x-default" href="https://sanekaleskandrov.github.io/devices/">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=6">
+<script src="/deck.js?v=12" defer></script>
+
+<meta property="og:title" content="Совместимость DeckDuo с моделями Cardputer и перенос на другие платы">
+<meta property="og:description" content="Сверь маркировку на устройстве. DeckDuo beta 8 подходит только для обновления уже установленной DeckDuo на Cardputer ADV (K132-Adv).">
+<meta property="og:url" content="https://sanekaleskandrov.github.io/ru/devices/">
+<meta property="og:site_name" content="DeckDuo">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://sanekaleskandrov.github.io/ru/devices/", "name": "Совместимость DeckDuo с моделями Cardputer и перенос на другие платы", "description": "Сверь маркировку на устройстве. DeckDuo beta 8 подходит только для обновления уже установленной DeckDuo на Cardputer ADV (K132-Adv).", "inLanguage": "ru", "author": {"@type": "Person", "name": "sanekaleskandrov", "url": "https://github.com/sanekaleskandrov"}, "isPartOf": {"@type": "WebSite", "url": "https://sanekaleskandrov.github.io/", "name": "DeckDuo"}}</script>
+</head>
+<body>
+<a class="skip" href="#content">К содержимому</a>
+<header>
+<a href="/ru/" class="brand"><img src="/mark.svg" alt="" width="34" height="34">DeckDuo</a>
+<nav id="primary"><a href="/ru/devices/" aria-current="page">Устройства</a><a href="/ru/games/">Игры</a><a href="/ru/bindeck/">BinDeck</a><a href="/ru/vice-city/">GTA Vice City</a><a href="/ru/remote-play/">Remote Play</a><a href="/ru/pockettg/">PocketTGPlus</a><a href="/ru/screenshots/">Скриншоты</a></nav><a href="/devices/" class="lang" lang="en" hreflang="en">English</a>
+<button id="menu" hidden aria-controls="primary" aria-expanded="false">Меню</button>
+</header>
+<main id="content">
+<section class="hero text-only">
+<div><h1>Устройства</h1><p>Сверь маркировку на устройстве. DeckDuo beta 8 подходит только для обновления уже установленной DeckDuo на Cardputer ADV (K132-Adv).</p>
+<div class="actions"><a href="https://github.com/sanekaleskandrov/BinDeck/blob/main/DECKDUO.ru.md#установка-обновления">Проверить обновление</a><a href="#porting">Портирование</a><a href="https://github.com/sanekaleskandrov/BinDeck/issues/new?template=bug_ru.yml">Сообщить об ошибке</a></div></div>
+
+</section>
+
+<section class="collection" id="compatibility">
+<h2 id="models">Совместимость устройств</h2>
+<table aria-labelledby="models"><thead><tr><th scope="col">Модель</th><th scope="col">Чип</th><th scope="col">Экран</th><th scope="col">PSRAM</th><th scope="col">Статус</th></tr></thead><tbody><tr><th scope="row"><a href="https://docs.m5stack.com/en/core/Cardputer-Adv">Cardputer ADV</a><code>K132-Adv</code></th><td data-label="Чип">ESP32-S3FN8</td><td data-label="Экран">240 × 135</td><td data-label="PSRAM">Нет</td><td data-label="Статус">Beta 8 · проверено на ПК</td></tr><tr><th scope="row"><a href="https://docs.m5stack.com/en/core/Cardputer%20v1.1">Cardputer v1.1</a><code>K132-V11</code></th><td data-label="Чип">ESP32-S3FN8</td><td data-label="Экран">240 × 135</td><td data-label="PSRAM">Нет</td><td data-label="Статус">Нет совместимой сборки</td></tr><tr><th scope="row"><a href="https://docs.m5stack.com/en/core/Cardputer">Cardputer</a><code>K132</code></th><td data-label="Чип">ESP32-S3FN8</td><td data-label="Экран">240 × 135</td><td data-label="PSRAM">Нет</td><td data-label="Статус">Нет совместимой сборки</td></tr></tbody></table>
+<p>На ПК проверены меню, магазин и текстовый браузер. На ADV ещё предстоит проверить загрузку, клавиатуру, звук, Wi-Fi и запуск игр.</p>
+<p>Для локальной проверки beta 8 нужны файл релиза и полная копия flash на 8 МиБ. Модель укажи вручную. Утилита не определяет плату и ничего не записывает.
+<a href="https://github.com/sanekaleskandrov/BinDeck/blob/main/check_update.py">check_update.py</a></p>
+</section>
+<h2 id="porting">Перенос DeckDuo на другую плату</h2>
+
+<section class="body"><article><h2>Экран и память</h2><p>Оставь меню в разрешении 240 × 135 и масштабируй кадр в драйвере дисплея. Кадр RGB565 занимает 64 800 байт. Проверь поворот, порядок цветов и буферы DMA. Даже при наличии PSRAM оставь внутреннюю память для стека, Wi-Fi и загрузчика игр.</p><p><a href="https://github.com/sanekaleskandrov/BinDeck/blob/main/PORTING.ru.md">Как перенести игру</a></p></article>
+<article><h2>Клавиатура и звук</h2><p>Вынеси номера выводов и настройки шин в профиль платы. У ADV клавиатурой управляет TCA8418, звуком — ES8311. Для K132 и K132-V11 нужны опрос матрицы через 74HC138 и вывод звука через NS4168. Проверь удержание и отпускание клавиш, сочетания и отключение звука.</p><p><a href="https://docs.m5stack.com/en/core/Cardputer-Adv">M5Stack · Сравнение моделей</a></p></article>
+<article><h2>Карта памяти и сеть</h2><p>Отдели драйверы microSD и Wi-Fi от меню. Начни с тестовой карты FAT32 и запуска без сети. Проверь сохранение после перезапуска, затем синхронизацию часов, загрузку по HTTPS и восстановление после обрыва. Отдельно проверь игры, которые напрямую обращаются к железу.</p><p><a href="https://github.com/sanekaleskandrov/Cardputer-Ports/blob/main/store/LIVE.ru.md">Формат магазина</a></p></article>
+<article><h2>Экспериментальные сборки</h2><p>Собирай для каждой платы отдельный образ с моделью в имени файла. Проверь размер flash, границы разделов, загрузочный слот и способ восстановления. Вместе со сборкой опубликуй разметку, контрольную сумму и результаты испытаний на устройстве.</p><p><a href="https://github.com/sanekaleskandrov/BinDeck/issues">GitHub Issues</a> · <a href="https://github.com/sanekaleskandrov/BinDeck/issues/new?template=bug_ru.yml">Сообщить об ошибке</a></p></article>
+</section>
+</main>
+<footer><a href="https://github.com/sanekaleskandrov">@sanekaleskandrov</a> <a href="https://github.com/sanekaleskandrov/Cardputer-Ports/blob/main/README.ru.md">Cardputer-Ports</a> <a href="https://github.com/sanekaleskandrov/BinDeck/issues">GitHub Issues</a>
+<a href="https://github.com/sanekaleskandrov/reVC-ADV">reVC-ADV</a> <a href="https://github.com/sanekaleskandrov/PocketTG-ADV">PocketTG-ADV</a>  <a href="/sitemap.xml">Карта сайта</a></footer>
+</body>
+</html>

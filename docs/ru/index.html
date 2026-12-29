@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="ru" href="https://sanekaleskandrov.github.io/ru/">
 <link rel="alternate" hreflang="x-default" href="https://sanekaleskandrov.github.io/">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=5">
+<link rel="stylesheet" href="/style.css?v=6">
 <script src="/deck.js?v=12" defer></script>
 
 <meta property="og:title" content="DeckDuo — игровая прошивка для M5Stack Cardputer ADV">
@@ -28,7 +28,7 @@
 <a class="skip" href="#content">К содержимому</a>
 <header>
 <a href="/ru/" class="brand"><img src="/mark.svg" alt="" width="34" height="34">DeckDuo</a>
-<nav id="primary"><a href="/ru/games/">Игры</a><a href="/ru/bindeck/">BinDeck</a><a href="/ru/vice-city/">GTA Vice City</a><a href="/ru/remote-play/">Remote Play</a><a href="/ru/pockettg/">PocketTGPlus</a><a href="/ru/screenshots/">Скриншоты</a></nav><a href="/" class="lang" lang="en" hreflang="en">English</a>
+<nav id="primary"><a href="/ru/devices/">Устройства</a><a href="/ru/games/">Игры</a><a href="/ru/bindeck/">BinDeck</a><a href="/ru/vice-city/">GTA Vice City</a><a href="/ru/remote-play/">Remote Play</a><a href="/ru/pockettg/">PocketTGPlus</a><a href="/ru/screenshots/">Скриншоты</a></nav><a href="/" class="lang" lang="en" hreflang="en">English</a>
 <button id="menu" hidden aria-controls="primary" aria-expanded="false">Меню</button>
 </header>
 <main id="content">
@@ -59,19 +59,20 @@
 </dialog></figure>
 </section>
 
+
 <section class="collection"><h2>Возможности DeckDuo</h2><div class="tiles"><a class="tile" href="/ru/screenshots/#launcher"><img src="/images/ru-home-vc.png" width="720" height="405"
         alt="Фоны игр — Рендер на ПК" loading="lazy"><div><small>Рендер на ПК</small><h3>Фоны игр</h3></div></a><a class="tile" href="/ru/games/"><img src="/images/store-ru.png" width="720" height="405"
         alt="Магазин игр — Рендер на ПК" loading="lazy"><div><small>Рендер на ПК</small><h3>Магазин игр</h3></div></a><a class="tile" href="/ru/remote-play/"><img src="/images/remote-ru.png" width="720" height="405"
         alt="Remote Play — Рендер на ПК" loading="lazy"><div><small>Рендер на ПК</small><h3>Remote Play</h3></div></a></div></section>
-<section class="body"><article><h2>Как установить сетевую версию</h2><p>В beta 8 появился браузер по Wi-Fi, а значок папки медиа стал белым. Файл DeckDuo.bin обновляет существующий раздел deckdu. Перед установкой проверь разметку. Проверка на плате ещё впереди.</p><p><a href="https://github.com/sanekaleskandrov/BinDeck/blob/v0.2.0-beta.8/DECKDUO.ru.md">Инструкция по обновлению</a> · <a href="https://github.com/sanekaleskandrov/BinDeck/releases/download/v0.2.0-beta.8/SHA256SUMS.txt">SHA-256</a></p></article>
-<article><h2>Для какого устройства сделана прошивка?</h2><p>Целевая плата — Cardputer ADV (K132-Adv) с ESP32-S3 и экраном 240 × 135, без PSRAM. Лаунчер проверяет образ перед запуском. Большие файлы игр остаются на карте microSD с FAT32.</p><p><a href="https://github.com/sanekaleskandrov/BinDeck/blob/main/PORTING.ru.md">Как устроены RAM-порты</a></p></article>
+<section class="body"><article><h2>Как установить сетевую версию</h2><p>В beta 8 появился браузер по Wi-Fi, а значок папки медиа стал белым. Файл DeckDuo.bin обновляет существующий раздел deckdu. Перед установкой проверь разметку. Проверка на плате ещё впереди.</p><p><a href="https://github.com/sanekaleskandrov/BinDeck/blob/main/DECKDUO.ru.md#установка-обновления">Инструкция по обновлению</a> · <a href="https://github.com/sanekaleskandrov/BinDeck/releases/download/v0.2.0-beta.8/SHA256SUMS.txt">SHA-256</a></p></article>
+<article><h2>Для какого устройства сделана прошивка?</h2><p>Целевая плата — Cardputer ADV (K132-Adv) с ESP32-S3 и экраном 240 × 135, без PSRAM. Лаунчер проверяет образ перед запуском. Большие файлы игр остаются на карте microSD с FAT32.</p><p><a href="/ru/devices/">Таблица совместимости</a> · <a href="https://github.com/sanekaleskandrov/BinDeck/issues/new?template=bug_ru.yml">Сообщить об ошибке</a></p></article>
 <article><h2>Клавиши главного меню</h2><p>Листай игры клавишами W/S. На устройстве Enter запускает игру. A/D переключают разделы: 1 — игры, 3 — Wi-Fi, 4 — магазин, 5 — настройки, 6 — Remote Play, 7 — медиа, 8 — браузер. M управляет звуком.</p><p><a href="https://github.com/sanekaleskandrov/Cardputer-Ports/blob/main/store/README.ru.md">Инструкция к магазину</a></p></article>
 <article><h2>Как читать сайты</h2><p>Подключись к Wi-Fi, нажми 8 и введи адрес или запрос для DuckDuckGo Lite. Shift+Tab меняет раскладку. W/S листают текст, A/D выбирают ссылку, Enter открывает её. Пробел начинает новый поиск. Браузер читает HTML без JavaScript, картинок и видео.</p><p><a href="/ru/screenshots/#browser">Скриншоты браузера</a></p></article>
 <article><h2>Музыка, фото и видео</h2><p>Нажми 7, чтобы открыть /MEDIA на карте. Плеер читает MP3, JPEG, PNG, BMP, анимированные GIF и подготовленные MP4. Видео H.264 сначала преобразуй на ПК в MJPEG со звуком MP3. Пробел — пауза, A/D — смена файла, −/+ — громкость.</p><p><a href="https://github.com/sanekaleskandrov/BinDeck/blob/v0.2.0-beta.8/Media/README.ru.md">Конвертер видео</a> · <a href="https://github.com/sanekaleskandrov/BinDeck/releases/download/v0.2.0-beta.8/DeckDuo-Cardputer-Media.zip">Ролики для microSD</a></p></article>
 <article><h2>Где найти форки?</h2><p>Форк reVC-ADV сохраняет историю порта Vice City. В PocketTG-ADV есть утилита для перевода графического клиента PocketTGPlus на английский и отдельный текстовый Telegram-пейджер.</p><p><a href="https://github.com/sanekaleskandrov/reVC-ADV">reVC-ADV</a> · <a href="https://github.com/sanekaleskandrov/PocketTG-ADV">PocketTG-ADV</a></p></article>
 </section>
 </main>
-<footer><a href="https://github.com/sanekaleskandrov">@sanekaleskandrov</a> <a href="https://github.com/sanekaleskandrov/Cardputer-Ports/blob/main/README.ru.md">Cardputer-Ports</a>
+<footer><a href="https://github.com/sanekaleskandrov">@sanekaleskandrov</a> <a href="https://github.com/sanekaleskandrov/Cardputer-Ports/blob/main/README.ru.md">Cardputer-Ports</a> <a href="https://github.com/sanekaleskandrov/BinDeck/issues">GitHub Issues</a>
 <a href="https://github.com/sanekaleskandrov/reVC-ADV">reVC-ADV</a> <a href="https://github.com/sanekaleskandrov/PocketTG-ADV">PocketTG-ADV</a> <a href="https://docs.m5stack.com/en/core/Cardputer-Adv">Фото: M5Stack · интерактивное демо</a> <a href="/sitemap.xml">Карта сайта</a></footer>
 </body>
 </html>

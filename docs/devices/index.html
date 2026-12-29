@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111417">
+<title>DeckDuo compatibility and board porting | Cardputer models</title>
+<meta name="description" content="Check the model number on your device. DeckDuo beta 8 targets only the Cardputer ADV (K132-Adv) with an existing DeckDuo installation.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://sanekaleskandrov.github.io/devices/">
+<link rel="alternate" hreflang="en" href="https://sanekaleskandrov.github.io/devices/">
+<link rel="alternate" hreflang="ru" href="https://sanekaleskandrov.github.io/ru/devices/">
+<link rel="alternate" hreflang="x-default" href="https://sanekaleskandrov.github.io/devices/">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=6">
+<script src="/deck.js?v=12" defer></script>
+
+<meta property="og:title" content="DeckDuo compatibility and board porting | Cardputer models">
+<meta property="og:description" content="Check the model number on your device. DeckDuo beta 8 targets only the Cardputer ADV (K132-Adv) with an existing DeckDuo installation.">
+<meta property="og:url" content="https://sanekaleskandrov.github.io/devices/">
+<meta property="og:site_name" content="DeckDuo">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://sanekaleskandrov.github.io/devices/", "name": "DeckDuo compatibility and board porting | Cardputer models", "description": "Check the model number on your device. DeckDuo beta 8 targets only the Cardputer ADV (K132-Adv) with an existing DeckDuo installation.", "inLanguage": "en", "author": {"@type": "Person", "name": "sanekaleskandrov", "url": "https://github.com/sanekaleskandrov"}, "isPartOf": {"@type": "WebSite", "url": "https://sanekaleskandrov.github.io/", "name": "DeckDuo"}}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+<a href="/" class="brand"><img src="/mark.svg" alt="" width="34" height="34">DeckDuo</a>
+<nav id="primary"><a href="/devices/" aria-current="page">Devices</a><a href="/games/">Games</a><a href="/bindeck/">BinDeck</a><a href="/vice-city/">GTA Vice City</a><a href="/remote-play/">Remote Play</a><a href="/pockettg/">PocketTGPlus</a><a href="/screenshots/">Screenshots</a></nav><a href="/ru/devices/" class="lang" lang="ru" hreflang="ru">Русский</a>
+<button id="menu" hidden aria-controls="primary" aria-expanded="false">Menu</button>
+</header>
+<main id="content">
+<section class="hero text-only">
+<div><h1>Devices</h1><p>Check the model number on your device. DeckDuo beta 8 targets only the Cardputer ADV (K132-Adv) with an existing DeckDuo installation.</p>
+<div class="actions"><a href="https://github.com/sanekaleskandrov/BinDeck/blob/main/DECKDUO.md#update-an-existing-installation">Check the update</a><a href="#porting">Porting guide</a><a href="https://github.com/sanekaleskandrov/BinDeck/issues/new?template=bug.yml">Report a bug</a></div></div>
+
+</section>
+
+<section class="collection" id="compatibility">
+<h2 id="models">Device compatibility</h2>
+<table aria-labelledby="models"><thead><tr><th scope="col">Model</th><th scope="col">Chip</th><th scope="col">Screen</th><th scope="col">PSRAM</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row"><a href="https://docs.m5stack.com/en/core/Cardputer-Adv">Cardputer ADV</a><code>K132-Adv</code></th><td data-label="Chip">ESP32-S3FN8</td><td data-label="Screen">240 × 135</td><td data-label="PSRAM">No</td><td data-label="Status">Beta 8 · PC tests passed</td></tr><tr><th scope="row"><a href="https://docs.m5stack.com/en/core/Cardputer%20v1.1">Cardputer v1.1</a><code>K132-V11</code></th><td data-label="Chip">ESP32-S3FN8</td><td data-label="Screen">240 × 135</td><td data-label="PSRAM">No</td><td data-label="Status">No compatible build</td></tr><tr><th scope="row"><a href="https://docs.m5stack.com/en/core/Cardputer">Cardputer</a><code>K132</code></th><td data-label="Chip">ESP32-S3FN8</td><td data-label="Screen">240 × 135</td><td data-label="PSRAM">No</td><td data-label="Status">No compatible build</td></tr></tbody></table>
+<p>On PC we tested the menus, store and text browser. Boot, keyboard, audio, Wi-Fi and game launch still need testing on the ADV.</p>
+<p>The offline beta 8 check compares the release file and a full 8 MiB backup. Enter the model yourself. The tool does not detect or flash the device.
+<a href="https://github.com/sanekaleskandrov/BinDeck/blob/main/check_update.py">check_update.py</a></p>
+</section>
+<h2 id="porting">Porting DeckDuo to another board</h2>
+
+<section class="body"><article><h2>Display and memory</h2><p>Keep the menu at 240 × 135 and scale it in the display driver. One RGB565 frame takes 64,800 bytes. Check rotation, colour order and DMA buffers. Budget internal RAM for the stack, Wi-Fi and the RAM loader even on boards with PSRAM.</p><p><a href="https://github.com/sanekaleskandrov/BinDeck/blob/main/PORTING.md">RAM app guide</a></p></article>
+<article><h2>Keyboard and audio</h2><p>Keep pin assignments and bus settings in a board profile. ADV uses a TCA8418 keyboard controller and an ES8311 codec. K132 and K132-V11 need matrix scanning via 74HC138 and NS4168 audio. Test held keys, releases, shortcuts and mute.</p><p><a href="https://docs.m5stack.com/en/core/Cardputer-Adv">M5Stack · Model comparison</a></p></article>
+<article><h2>Storage and networking</h2><p>Isolate the SD and Wi-Fi drivers from the menu. Start with a FAT32 test card and an offline boot. Check a save after a restart, then test clock sync, HTTPS downloads, an interrupted install and recovery. Each game that drives hardware directly needs its own review.</p><p><a href="https://github.com/sanekaleskandrov/Cardputer-Ports/blob/main/store/LIVE.md">Store format</a></p></article>
+<article><h2>Experimental builds</h2><p>Build a separate image for each board and include its model in the file name. Check flash size, partition boundaries, the selected boot slot and the recovery procedure. Publish the layout, checksum and hardware test results with the build.</p><p><a href="https://github.com/sanekaleskandrov/BinDeck/issues">GitHub Issues</a> · <a href="https://github.com/sanekaleskandrov/BinDeck/issues/new?template=bug.yml">Report a bug</a></p></article>
+</section>
+</main>
+<footer><a href="https://github.com/sanekaleskandrov">@sanekaleskandrov</a> <a href="https://github.com/sanekaleskandrov/Cardputer-Ports">Cardputer-Ports</a> <a href="https://github.com/sanekaleskandrov/BinDeck/issues">GitHub Issues</a>
+<a href="https://github.com/sanekaleskandrov/reVC-ADV">reVC-ADV</a> <a href="https://github.com/sanekaleskandrov/PocketTG-ADV">PocketTG-ADV</a>  <a href="/sitemap.xml">Sitemap</a></footer>
+</body>
+</html>

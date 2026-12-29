@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="ru" href="https://sanekaleskandrov.github.io/ru/">
 <link rel="alternate" hreflang="x-default" href="https://sanekaleskandrov.github.io/">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=5">
+<link rel="stylesheet" href="/style.css?v=6">
 <script src="/deck.js?v=12" defer></script>
 
 <meta property="og:title" content="DeckDuo firmware for M5Stack Cardputer ADV | Games &amp; launcher">
@@ -28,7 +28,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header>
 <a href="/" class="brand"><img src="/mark.svg" alt="" width="34" height="34">DeckDuo</a>
-<nav id="primary"><a href="/games/">Games</a><a href="/bindeck/">BinDeck</a><a href="/vice-city/">GTA Vice City</a><a href="/remote-play/">Remote Play</a><a href="/pockettg/">PocketTGPlus</a><a href="/screenshots/">Screenshots</a></nav><a href="/ru/" class="lang" lang="ru" hreflang="ru">Русский</a>
+<nav id="primary"><a href="/devices/">Devices</a><a href="/games/">Games</a><a href="/bindeck/">BinDeck</a><a href="/vice-city/">GTA Vice City</a><a href="/remote-play/">Remote Play</a><a href="/pockettg/">PocketTGPlus</a><a href="/screenshots/">Screenshots</a></nav><a href="/ru/" class="lang" lang="ru" hreflang="ru">Русский</a>
 <button id="menu" hidden aria-controls="primary" aria-expanded="false">Menu</button>
 </header>
 <main id="content">
@@ -59,19 +59,20 @@
 </dialog></figure>
 </section>
 
+
 <section class="collection"><h2>Explore DeckDuo</h2><div class="tiles"><a class="tile" href="/screenshots/#launcher"><img src="/images/home-vc.png" width="720" height="405"
         alt="Game backgrounds — Desktop render" loading="lazy"><div><small>Desktop render</small><h3>Game backgrounds</h3></div></a><a class="tile" href="/games/"><img src="/images/store.png" width="720" height="405"
         alt="Game Store — Desktop render" loading="lazy"><div><small>Desktop render</small><h3>Game Store</h3></div></a><a class="tile" href="/remote-play/"><img src="/images/remote.png" width="720" height="405"
         alt="Remote Play — Desktop render" loading="lazy"><div><small>Desktop render</small><h3>Remote Play</h3></div></a></div></section>
-<section class="body"><article><h2>Installing the network update</h2><p>Beta 8 adds a Wi-Fi browser and a white media folder icon. DeckDuo.bin updates the existing deckdu app partition. Check the partition layout before installing. Hardware testing is pending.</p><p><a href="https://github.com/sanekaleskandrov/BinDeck/blob/v0.2.0-beta.8/DECKDUO.md">Update guide</a> · <a href="https://github.com/sanekaleskandrov/BinDeck/releases/download/v0.2.0-beta.8/SHA256SUMS.txt">SHA-256</a></p></article>
-<article><h2>Which device does it run on?</h2><p>The target is the Cardputer ADV (K132-Adv) with an ESP32-S3, a 240 × 135 display and no PSRAM. The launcher checks the RAM image before running it. Larger game files stay on a FAT32 microSD.</p><p><a href="https://github.com/sanekaleskandrov/BinDeck/blob/main/PORTING.md">How RAM ports work</a></p></article>
+<section class="body"><article><h2>Installing the network update</h2><p>Beta 8 adds a Wi-Fi browser and a white media folder icon. DeckDuo.bin updates the existing deckdu app partition. Check the partition layout before installing. Hardware testing is pending.</p><p><a href="https://github.com/sanekaleskandrov/BinDeck/blob/main/DECKDUO.md#update-an-existing-installation">Update guide</a> · <a href="https://github.com/sanekaleskandrov/BinDeck/releases/download/v0.2.0-beta.8/SHA256SUMS.txt">SHA-256</a></p></article>
+<article><h2>Which device does it run on?</h2><p>The target is the Cardputer ADV (K132-Adv) with an ESP32-S3, a 240 × 135 display and no PSRAM. The launcher checks the RAM image before running it. Larger game files stay on a FAT32 microSD.</p><p><a href="/devices/">Device compatibility</a> · <a href="https://github.com/sanekaleskandrov/BinDeck/issues/new?template=bug.yml">Report a bug</a></p></article>
 <article><h2>Home screen shortcuts</h2><p>Scroll with W/S. Enter starts a game on the handheld. Use A/D to switch sections, 1 for games, 3 for Wi-Fi, 4 for the store, 5 for setup, 6 for Remote Play, 7 for media and 8 for the browser. M toggles sound.</p><p><a href="https://github.com/sanekaleskandrov/Cardputer-Ports/tree/main/store/">Store instructions</a></p></article>
 <article><h2>Reading websites</h2><p>Connect to Wi-Fi, press 8 and enter a URL or DuckDuckGo Lite search. Shift+Tab switches English and Russian. W/S scroll, A/D select links and Enter opens them. Space starts a new search. The text browser reads HTML without JavaScript, images or video.</p><p><a href="/screenshots/#browser">Browser screenshots</a></p></article>
 <article><h2>Music, photos and movies</h2><p>Press 7 to browse /MEDIA on your card. Open MP3, JPEG, PNG, BMP, animated GIF or a prepared MP4. Convert H.264 video to MJPEG with MP3 audio on a PC first. Space pauses, A/D switches files and −/+ changes volume.</p><p><a href="https://github.com/sanekaleskandrov/BinDeck/blob/v0.2.0-beta.8/Media/README.md">Video converter</a> · <a href="https://github.com/sanekaleskandrov/BinDeck/releases/download/v0.2.0-beta.8/DeckDuo-Cardputer-Media.zip">Clips for microSD</a></p></article>
 <article><h2>Where are the forks?</h2><p>The reVC-ADV fork preserves the history of the Vice City port. PocketTG-ADV contains an English translation tool for the graphical PocketTGPlus client and a separate Telegram text pager.</p><p><a href="https://github.com/sanekaleskandrov/reVC-ADV">reVC-ADV</a> · <a href="https://github.com/sanekaleskandrov/PocketTG-ADV">PocketTG-ADV</a></p></article>
 </section>
 </main>
-<footer><a href="https://github.com/sanekaleskandrov">@sanekaleskandrov</a> <a href="https://github.com/sanekaleskandrov/Cardputer-Ports">Cardputer-Ports</a>
+<footer><a href="https://github.com/sanekaleskandrov">@sanekaleskandrov</a> <a href="https://github.com/sanekaleskandrov/Cardputer-Ports">Cardputer-Ports</a> <a href="https://github.com/sanekaleskandrov/BinDeck/issues">GitHub Issues</a>
 <a href="https://github.com/sanekaleskandrov/reVC-ADV">reVC-ADV</a> <a href="https://github.com/sanekaleskandrov/PocketTG-ADV">PocketTG-ADV</a> <a href="https://docs.m5stack.com/en/core/Cardputer-Adv">Device photo: M5Stack · interactive demo</a> <a href="/sitemap.xml">Sitemap</a></footer>
 </body>
 </html>
