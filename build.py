@@ -11,7 +11,7 @@ github = f'https://github.com/{author}'
 ports, binrepo, vc, fork, tg = [github + '/' + name for name in
     ('Cardputer-Ports', 'BinDeck', 'Vice-City-Cardputer-ADV', 'reVC-ADV', 'PocketTG-ADV')]
 upstream = 'https://github.com/Velipetroll/GTA_VC_POTATO_EDITION_-reVC-'
-beta = 'v0.2.0-beta.3'
+beta = 'v0.2.0-beta.4'
 release = binrepo+'/releases/tag/'+beta
 assets = binrepo+'/releases/download/'+beta+'/'
 pager = 'https://github.com/pxn00/telegram-pager-cardputer'
@@ -50,8 +50,8 @@ def content(lang):
         t('deckduo','home-ru'), t('DeckDuo home screen','Главное меню DeckDuo')+' · '+render,
         [(t('Download firmware','Скачать прошивку'),release),(t('Download games','Скачать игры'),path('games',lang)+'#downloads')],
         [(t('Installing the network update','Как установить сетевую версию'),
-          t('DeckDuo 0.2.0 beta 3 adds FR Legends, Geometry Dash and Wheelie Challenge to the store. DeckDuo.bin updates the existing deckdu app partition. Check the partition layout before installing. Desktop tests passed; the build still needs a hardware test.',
-            'В магазине DeckDuo 0.2.0 beta 3 появились FR Legends, Geometry Dash и Wheelie Challenge. Файл DeckDuo.bin обновляет существующий раздел deckdu. Перед установкой проверь разметку. Сборка прошла тесты на ПК, проверка на плате ещё впереди.'),
+          t('DeckDuo 0.2.0 beta 4 installs FR Legends, Geometry Dash and Wheelie Challenge with their data. DeckDuo.bin updates the existing deckdu app partition. Check the partition layout before installing. Desktop tests passed; the build still needs a hardware test.',
+            'DeckDuo 0.2.0 beta 4 устанавливает FR Legends, Geometry Dash и Wheelie Challenge вместе с ресурсами. Файл DeckDuo.bin обновляет существующий раздел deckdu. Перед установкой проверь разметку. Сборка прошла тесты на ПК, проверка на плате ещё впереди.'),
           [(t('Update guide','Инструкция по обновлению'),binrepo+'/blob/'+beta+'/'+t('DECKDUO.md','DECKDUO.ru.md')),('SHA-256',assets+'SHA256SUMS.txt')]),
          (t('Which device does it run on?','Для какого устройства сделана прошивка?'),
           t('The target is the Cardputer ADV (K132-Adv) with an ESP32-S3, a 240 × 135 display and no PSRAM. The launcher checks the RAM image before running it. Larger game files stay on a FAT32 microSD.',
@@ -81,8 +81,8 @@ def content(lang):
         t('store','store-ru'), t('Game catalogue','Каталог игр')+' · '+render,
         [(t('Download games','Скачать игры'),'#downloads'),(t('Installation guide','Как установить'),store)],
         [(t('Which games are in the store?','Какие игры есть в магазине?'),
-          t('All seven games are available: Signal Grid, GTA San Andreas, GTA Vice City, Buckshot Roulette 3D, Wheelie Challenge, FR Legends and Geometry Dash. Press R to refresh. FR Legends and Geometry Dash need beta 3 to install data in their original folders. Geometry Dash uses optional music already on the card.',
-            'В магазине семь игр: Signal Grid, GTA San Andreas, GTA Vice City, Buckshot Roulette 3D, Wheelie Challenge, FR Legends и Geometry Dash. Нажми R для обновления. Для установки FR Legends и Geometry Dash нужна beta 3: она кладёт ресурсы в нужные папки. Музыку Geometry Dash берёт с карты.'),
+          t('All seven games are available: Signal Grid, GTA San Andreas, GTA Vice City, Buckshot Roulette 3D, Wheelie Challenge, FR Legends and Geometry Dash. Use beta 4 and press R to refresh. Geometry Dash uses optional music already on the card.',
+            'В магазине семь игр: Signal Grid, GTA San Andreas, GTA Vice City, Buckshot Roulette 3D, Wheelie Challenge, FR Legends и Geometry Dash. Установи beta 4 и нажми R для обновления списка. Музыку Geometry Dash берёт с карты.'),
           [(t('Live catalogue','Текущий каталог'),store),(t('Try the store','Попробовать магазин'),path('screenshots',lang))]),
          (t('Where do the textures come from?','Откуда берутся текстуры?'),
           t('DeckDuo checks the card first. Missing files for San Andreas, Vice City and Buckshot Roulette come from Cardputer-Ports-Data on GitHub unless you select a personal repository. Press R to resume, D to use DeckData on your LAN or A to return to GitHub.',
@@ -286,7 +286,7 @@ def downloads(lang):
             ('GTA San Andreas', 'SA-STATE.BIN', data+' /Games/SA2'),
             ('GTA Vice City', 'VC3D.BIN', data+' /Games/VC'),
             ('Buckshot Roulette 3D', 'BRM-RAM.BIN', data+' /Games/B3'),
-            ('Wheelie Challenge','WC-RAM.BIN','Всё в одном файле' if ru else 'Self-contained'),
+            ('Wheelie Challenge','Wheelie-Challenge.zip','Игра и WC169.PAK' if ru else 'Game and WC169.PAK'),
             ('FR Legends','FR-Legends.zip','Игра и FRL217.PAK' if ru else 'Game and FRL217.PAK'),
             ('Geometry Dash','Geometry-Dash.zip','Игра и данные без музыки' if ru else 'Game and data, no music')]
     html = f'<section class="collection" id="downloads"><h2>{title}</h2><p>{help_text}</p><ul>'
@@ -397,8 +397,8 @@ def render(slug, lang, page, pages):
         heading = (t('Game ports','Порты игр') if slug=='games' else
                    t('Screenshots','Скриншоты') if slug else t('Explore DeckDuo','Возможности DeckDuo'))
         tiles = f'<section class="collection"><h2>{heading}</h2><div class="tiles">{tiles}</div></section>'
-    kicker = (f'<div class="meta">{t("Interactive demo","Интерактивное демо")} · 0.2.0 beta 3</div>' if slug=='screenshots'
-              else '' if slug else '<div class="meta">Cardputer ADV · 0.2.0 beta 3</div>')
+    kicker = (f'<div class="meta">{t("Interactive demo","Интерактивное демо")} · 0.2.0 beta 4</div>' if slug=='screenshots'
+              else '' if slug else '<div class="meta">Cardputer ADV · 0.2.0 beta 4</div>')
     credit = '' if slug not in ('','screenshots') else link(t('Device photo: M5Stack · interactive demo','Фото: M5Stack · интерактивное демо'),'https://docs.m5stack.com/en/core/Cardputer-Adv')
     return f'''<!doctype html>
 <html lang="{lang}">
@@ -413,7 +413,7 @@ def render(slug, lang, page, pages):
 {alternates}
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css?v=5">
-<script src="/deck.js?v=7" defer></script>
+<script src="/deck.js?v=8" defer></script>
 {('<script src="/films.js" defer></script>' if slug=='screenshots' else '')}
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{lead}">

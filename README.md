@@ -8,7 +8,7 @@
 | **GTA Vice City** | **Remote Play** |
 | ![VC3D installer](docs/images/vice.png) | ![Windows connection](docs/images/remote.png) |
 
-Desktop renders from the new firmware. [Interactive gallery](https://sanekaleskandrov.github.io/screenshots/) · [Геймплей по главам](https://sanekaleskandrov.github.io/ru/screenshots/#video) · [Seven-game store](https://github.com/sanekaleskandrov/BinDeck/releases/tag/v0.2.0-beta.3)
+Desktop renders from the new firmware. [Interactive gallery](https://sanekaleskandrov.github.io/screenshots/) · [Геймплей по главам](https://sanekaleskandrov.github.io/ru/screenshots/#video) · [Seven-game store](https://github.com/sanekaleskandrov/BinDeck/releases/tag/v0.2.0-beta.4)
 
 Project site for the DeckDuo firmware preview, [BinDeck](https://github.com/sanekaleskandrov/BinDeck),
 [Cardputer-Ports](https://github.com/sanekaleskandrov/Cardputer-Ports),

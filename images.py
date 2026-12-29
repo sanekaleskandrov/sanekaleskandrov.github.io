@@ -26,6 +26,7 @@ for repo, files in sources.items():
 
 # Package only the approved store assets in their actual FAT32 locations.
 for archive, stem, folder, files in (
+    ('Wheelie-Challenge','WC-RAM','Firmware',['WC169.PAK']),
     ('FR-Legends','FRL-RAM','Firmware',['FRL217.PAK']),
     ('Geometry-Dash','GD-RAM','GDADV',['ICONS.DAT','RAMDATA.DAT']),
 ):
