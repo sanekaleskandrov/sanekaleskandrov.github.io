@@ -82,8 +82,8 @@ def content(lang):
             'Все 32 поля Signal Grid скачиваются с GitHub. Для трёх других игр запусти DeckData в Windows со своими подготовленными архивами. Выбери игру через W/S и дважды нажми Enter. При первом подключении введи на ПК шесть цифр с экрана устройства.'),
           [('DeckData.py',ports+'/blob/main/store/DeckData.py'),(t('Publish your game','Опубликовать игру'),ports+'/blob/main/store/'+t('COMMUNITY.md','COMMUNITY.ru.md'))])],
         [('GTA Vice City','vice-city',device,path('vice-city',lang)),
-         ('GTA San Andreas','san-andreas',render,readme(ports,'SA-State/')),
-         ('Buckshot Roulette 3D','roulette',render,readme(ports,'BR3D-ADV/')),
+         ('GTA San Andreas','san-andreas-game',render,readme(ports,'SA-State/')),
+         ('Buckshot Roulette 3D','roulette-game',render,readme(ports,'BR3D-ADV/')),
          ('Geometry Dash','geometry-dash',render,readme(ports,'GD-ADV-project/')),
          ('FR Legends','fr-legends',device,readme(ports,'FRL-ADV-V7/FRL-ADV/')),
          ('Wheelie Challenge','wheelie',device,readme(ports,'Wheelie-ADV/'))],repo=ports)

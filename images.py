@@ -16,8 +16,8 @@ sources = {
         'police': 'Cardputer/screens/10-siren',
         'motorcycle': 'Cardputer/screens/12-bike'},
     'Cardputer-Ports': {
-        'san-andreas': 'SA-State/screens/freddy',
-        'roulette': 'BR3D-ADV/screens/full',
+        'san-andreas-game': 'SA-State/screens/freddy',
+        'roulette-game': 'BR3D-ADV/screens/full',
         'geometry-dash': 'GD-ADV-project/screens/ship',
         **{'gd-'+key: 'GD-ADV-project/screens/'+key for key in
            ('gd-ru', 'search-ru', 'name', 'results', 'added', 'newplay', 'news')},
