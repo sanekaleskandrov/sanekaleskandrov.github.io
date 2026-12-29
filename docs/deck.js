@@ -219,17 +219,54 @@ async function demo(preview) {
 const device = document.querySelector('.preview');
 if (device) demo(device).catch(error => console.warn('DeckDuo demo unavailable',error));
 const ports=document.querySelector('#downloads + .collection .tiles');
-if (ports) catalogue().then(rows=>{
-  for (const {id,title,layout} of rows) {
-    if (layout!=='N') continue;
-    const tile=document.createElement('a'), label=document.createElement('h3');
-    const image=document.createElement('img'), info=document.createElement('div');
-    tile.className='tile';
-    tile.href='https://github.com/sanekaleskandrov/Cardputer-Ports/tree/main/store/v2/games/'+id;
-    image.alt=id; image.loading='lazy';
-    image.src=liveRoot+'games/'+id+'/cover.png';
-    image.onerror=()=>{ image.onerror=null;image.src='/images/store.png'; };
-    label.textContent=title;
-    info.append(label);tile.append(image,info);ports.append(tile);
+const jumpMenu=document.querySelector('.jump');
+async function showNewGames() {
+  const ru=document.documentElement.lang==='ru';
+  const res=await fetch(liveRoot+'live/games.json',{cache:'no-cache'});
+  if (!res.ok) return;
+  const element=(tag,text='')=>{
+    const node=document.createElement(tag);
+    node.textContent=text;
+    return node;
+  };
+  for (const {id,title,sd,shots,cover,sha} of await res.json()) {
+    if (!/^[A-Z0-9_-]{1,8}$/.test(id) || !/^[0-9a-f]{64}$/.test(sha)) continue;
+    const frames=shots.filter(n=>[1,2,3].includes(n));
+    const url='https://github.com/sanekaleskandrov/Cardputer-Ports/tree/main/store/v2/games/'+id;
+    const picture=name=>{
+      const img=element('img');
+      img.alt=title; img.loading='lazy'; img.width=720; img.height=405;
+      img.src=name?`${liveRoot}games/${id}/${name}.png?v=${sha}`:'/images/store.png';
+      return img;
+    };
+    if (ports) {
+      const hint=sd?(ru?'Нужны данные: ':'Data required: ')+'/Games/'+sd:
+                    (ru?'Установка через магазин':'Install via the store');
+      const row=element('li'), link=element('a',ru?'Как установить':'Install guide');
+      link.href=url;
+      row.append(element('strong',title),element('span',hint),link);
+      document.querySelector('#downloads ul').append(row);
+      const tile=element('a'), info=element('div');
+      tile.className='tile'; tile.href=url;
+      info.append(element('small',hint),element('h3',title));
+      tile.append(picture(cover?'cover':frames[0]),info);
+      ports.append(tile);
+    }
+    if (jumpMenu && frames.length) {
+      const section=element('section'), grid=element('div'), anchor=element('a',title);
+      section.className='collection'; section.id='game-'+id.toLowerCase();
+      grid.className='tiles'; anchor.href='#'+section.id;
+      for (const n of frames) {
+        const tile=element('a'), img=picture(n);
+        tile.className='tile shot'; tile.href=img.src;
+        tile.append(img,element('span',title+' · '+n));
+        grid.append(tile);
+      }
+      section.append(element('h2',title),grid);
+      jumpMenu.append(anchor);
+      document.querySelector('#content').append(section);
+      if (location.hash===anchor.hash) section.scrollIntoView();
+    }
   }
-}).catch(()=>{});
+}
+if (ports || jumpMenu) showNewGames().catch(()=>{});

@@ -1,5 +1,5 @@
 const modal = document.querySelector('dialog[aria-labelledby="caption"]');
-const shots = [...document.querySelectorAll('.shot')];
+const shots = document.getElementsByClassName('shot');
 const image = modal.querySelector('img');
 const [exit, previous, next] = modal.querySelectorAll('button');
 let current = 0;
@@ -12,12 +12,14 @@ function show(index) {
     `${current + 1} / ${shots.length}  ·  ${shot.textContent.trim()}`;
 }
 if (modal.showModal) {
-  shots.forEach((shot, i) => shot.addEventListener('click', event => {
+  document.addEventListener('click', event => {
+    const shot=event.target.closest('.shot');
+    if (!shot) return;
     if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
     event.preventDefault();
-    show(i);
+    show(Array.prototype.indexOf.call(shots,shot));
     modal.showModal();
-  }));
+  });
   previous.onclick = () => show(current - 1);
   next.onclick = () => show(current + 1);
   exit.onclick = () => modal.close();

@@ -251,7 +251,7 @@ def gallery_html(lang):
   <img alt="">
   <div class="controls"><button aria-label="{prev}">←</button>
   <span id="caption" aria-live="polite"></span><button aria-label="{nxt}">→</button></div>
-</dialog><script src="/gallery.js?v=4"></script>'''
+</dialog><script src="/gallery.js?v=5"></script>'''
 
 
 def films(lang):
@@ -431,7 +431,7 @@ def render(slug, lang, page, pages):
 {alternates}
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css?v=5">
-<script src="/deck.js?v=10" defer></script>
+<script src="/deck.js?v=11" defer></script>
 {('<script src="/films.js?v=2" defer></script>' if slug=='screenshots' else '')}
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{lead}">
