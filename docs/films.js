@@ -22,7 +22,9 @@ for (const el of [...cues, ...segments]) {
   };
 }
 movie.addEventListener('timeupdate',mark);
-movie.onplay = () => launcher.pause();
-launcher.onplay = () => movie.pause();
+const players = [movie, launcher, document.querySelector('#postal video')];
+for (const player of players) {
+  player.onplay = () => players.forEach(other => { if (other !== player) other.pause(); });
+}
 launcher.closest('details').ontoggle = event => { if (!event.target.open) launcher.pause(); };
 mark();

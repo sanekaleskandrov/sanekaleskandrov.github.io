@@ -22,7 +22,7 @@ async function demo(preview) {
   const keys = preview.querySelector('.keys');
   const label = preview.querySelector('strong');
   const zoom = preview.querySelector('.zoom');
-  const response = await fetch('/deck.wasm?v=4');
+  const response = await fetch('/deck.wasm?v=5');
   if (!response.ok) throw new Error(response.statusText);
   const {instance} = await WebAssembly.instantiate(await response.arrayBuffer());
   const deck = instance.exports;

@@ -11,7 +11,7 @@ github = f'https://github.com/{author}'
 ports, binrepo, vc, fork, tg = [github + '/' + name for name in
     ('Cardputer-Ports', 'BinDeck', 'Vice-City-Cardputer-ADV', 'reVC-ADV', 'PocketTG-ADV')]
 upstream = 'https://github.com/Velipetroll/GTA_VC_POTATO_EDITION_-reVC-'
-beta = 'v0.2.0-beta.4'
+beta = 'v0.2.0-beta.5'
 release = binrepo+'/releases/tag/'+beta
 assets = binrepo+'/releases/download/'+beta+'/'
 pager = 'https://github.com/pxn00/telegram-pager-cardputer'
@@ -50,8 +50,8 @@ def content(lang):
         t('deckduo','home-ru'), t('DeckDuo home screen','Главное меню DeckDuo')+' · '+render,
         [(t('Download firmware','Скачать прошивку'),release),(t('Download games','Скачать игры'),path('games',lang)+'#downloads')],
         [(t('Installing the network update','Как установить сетевую версию'),
-          t('DeckDuo 0.2.0 beta 4 installs FR Legends, Geometry Dash and Wheelie Challenge with their data. DeckDuo.bin updates the existing deckdu app partition. Check the partition layout before installing. Desktop tests passed; the build still needs a hardware test.',
-            'DeckDuo 0.2.0 beta 4 устанавливает FR Legends, Geometry Dash и Wheelie Challenge вместе с ресурсами. Файл DeckDuo.bin обновляет существующий раздел deckdu. Перед установкой проверь разметку. Сборка прошла тесты на ПК, проверка на плате ещё впереди.'),
+          t('DeckDuo 0.2.0 beta 5 adds POSTAL Plus to the store. DeckDuo.bin updates the existing deckdu app partition. Check the partition layout before installing. Desktop tests passed; the build still needs a hardware test.',
+            'В DeckDuo 0.2.0 beta 5 появилась POSTAL Plus. Файл DeckDuo.bin обновляет существующий раздел deckdu. Перед установкой проверь разметку. Сборка прошла тесты на ПК, проверка на плате ещё впереди.'),
           [(t('Update guide','Инструкция по обновлению'),binrepo+'/blob/'+beta+'/'+t('DECKDUO.md','DECKDUO.ru.md')),('SHA-256',assets+'SHA256SUMS.txt')]),
          (t('Which device does it run on?','Для какого устройства сделана прошивка?'),
           t('The target is the Cardputer ADV (K132-Adv) with an ESP32-S3, a 240 × 135 display and no PSRAM. The launcher checks the RAM image before running it. Larger game files stay on a FAT32 microSD.',
@@ -81,19 +81,21 @@ def content(lang):
         t('store','store-ru'), t('Game catalogue','Каталог игр')+' · '+render,
         [(t('Download games','Скачать игры'),'#downloads'),(t('Installation guide','Как установить'),store)],
         [(t('Which games are in the store?','Какие игры есть в магазине?'),
-          t('All seven games are available: Signal Grid, GTA San Andreas, GTA Vice City, Buckshot Roulette 3D, Wheelie Challenge, FR Legends and Geometry Dash. Use beta 4 and press R to refresh. Geometry Dash uses optional music already on the card.',
-            'В магазине семь игр: Signal Grid, GTA San Andreas, GTA Vice City, Buckshot Roulette 3D, Wheelie Challenge, FR Legends и Geometry Dash. Установи beta 4 и нажми R для обновления списка. Музыку Geometry Dash берёт с карты.'),
+          t('Beta 5 offers eight games: Signal Grid, GTA San Andreas, GTA Vice City, Buckshot Roulette 3D, Wheelie Challenge, FR Legends, Geometry Dash and POSTAL Plus. Press R to refresh. The store installs WC169.PAK and FRL217.PAK with their games and saves Geometry Dash icons and data in /GDADV.',
+            'В beta 5 восемь игр: Signal Grid, GTA San Andreas, GTA Vice City, Buckshot Roulette 3D, Wheelie Challenge, FR Legends, Geometry Dash и POSTAL Plus. Нажми R для обновления списка. Магазин ставит WC169.PAK и FRL217.PAK вместе с играми, а иконки и данные Geometry Dash — в /GDADV.'),
           [(t('Live catalogue','Текущий каталог'),store),(t('Try the store','Попробовать магазин'),path('screenshots',lang))]),
          (t('Where do the textures come from?','Откуда берутся текстуры?'),
           t('DeckDuo checks the card first. Missing files for San Andreas, Vice City and Buckshot Roulette come from Cardputer-Ports-Data on GitHub unless you select a personal repository. Press R to resume, D to use DeckData on your LAN or A to return to GitHub.',
             'Сначала DeckDuo проверяет карту. Недостающие файлы для San Andreas, Vice City и Buckshot Roulette магазин берёт из Cardputer-Ports-Data на GitHub, если ты не указал свой репозиторий. R продолжает загрузку, D включает DeckData по локальной сети, A возвращает к GitHub.'),
           [(t('GitHub data source','Свой источник на GitHub'),ports+'/blob/main/store/'+t('GITHUB.md','GITHUB.ru.md')),(t('Publish your game','Опубликовать игру'),ports+'/blob/main/store/'+t('COMMUNITY.md','COMMUNITY.ru.md'))])],
-        [('GTA Vice City',t('home-vc','ru-home-vc'),render,path('vice-city',lang)),
+        [('POSTAL Plus',t('home-postal','ru-home-postal'),t('Watch Home · 0:53','Первый уровень · 0:53'),path('screenshots',lang)+'#postal'),
+         ('GTA Vice City',t('home-vc','ru-home-vc'),render,path('vice-city',lang)),
          ('GTA San Andreas',t('deckduo','home-ru'),render,readme(ports,'SA-State/')),
          ('Buckshot Roulette 3D',t('home-brm','ru-home-brm'),render,readme(ports,'BR3D-ADV/')),
          ('Geometry Dash',t('home-gd','ru-home-gd'),render,readme(ports,'GD-ADV-project/')),
          ('FR Legends',t('home-frl','ru-home-frl'),render,readme(ports,'FRL-ADV-V7/FRL-ADV/')),
-         ('Wheelie Challenge',t('home-wc','ru-home-wc'),render,readme(ports,'Wheelie-ADV/'))],repo=ports)
+         ('Wheelie Challenge',t('home-wc','ru-home-wc'),render,readme(ports,'Wheelie-ADV/')),
+         ('Signal Grid',t('home-grid','ru-home-grid'),render,'#downloads')],repo=ports)
 
     add('bindeck','BinDeck',
         t('BinDeck RAM launcher for M5Stack Cardputer ADV | ESP32-S3',
@@ -191,6 +193,7 @@ gallery = [
         ('home-frl','FR Legends','FR Legends'),
         ('home-wc','Wheelie Challenge','Wheelie Challenge'),
         ('home-gd','Geometry Dash','Geometry Dash'),
+        ('home-postal','POSTAL Plus','POSTAL Plus'),
         ('home-grid','Signal Grid','Signal Grid')]),
     ('setup','First run','Первый запуск',[
         ('language','Language selection','Выбор языка'),
@@ -208,6 +211,7 @@ gallery = [
         ('store-wc','Wheelie Challenge','Карточка Wheelie Challenge'),
         ('store-frl','FR Legends','Карточка FR Legends'),
         ('store-gd','Geometry Dash','Карточка Geometry Dash'),
+        ('store-postal','POSTAL Plus','Карточка POSTAL Plus'),
         ('gallery','Full-screen game preview','Полноэкранный просмотр'),
         ('pair','Pairing with DeckData','Привязка DeckData'),
         ('downloading','Receiving and verifying files','Загрузка и проверка файлов'),
@@ -224,6 +228,7 @@ gallery = [
 def gallery_html(lang):
     ru = lang == 'ru'
     jump = ['<a href="#video">'+('Геймплей' if ru else 'Gameplay')+'</a>']
+    jump.append('<a href="#postal">POSTAL Plus</a>')
     sections = []
     for anchor, en_title, ru_title, entries in gallery:
         title = ru_title if ru else en_title
@@ -232,6 +237,8 @@ def gallery_html(lang):
         for key, en, label in entries:
             if ru and anchor=='launcher':
                 key='home-ru' if key=='deckduo' else 'ru-'+key
+            if ru and key=='store-postal':
+                key='store-postal-ru'
             caption = escape(label if ru else en)
             assert (root / f'images/{key}.png').is_file()
             shots.append(f'''<a href="/images/{key}.png" class="tile shot"><img src="/images/{key}.png"
@@ -269,8 +276,17 @@ def films(lang):
 </div><div class="chapters">{''.join(playlist)}</div></div>
 <details class="launcher-film"><summary>{'Только лаунчер · 0:24 · Без звука' if ru else 'Launcher only · 0:24 · Silent'}</summary>
 <video controls playsinline preload="none" poster="/video/launcher.webp" src="/video/launcher.mp4" aria-label="DeckDuo"></video></details>
-<div class="actions"><a href="{assets}DeckDuo-Cardputer-Media.zip">{'Скачать 9 роликов для microSD · 6 МБ' if ru else 'Get 9 clips for microSD · 6 MB'}</a>
+<div class="actions"><a href="{assets}DeckDuo-Cardputer-Media.zip">{'Скачать 10 роликов для microSD · 9 МБ' if ru else 'Get 10 clips for microSD · 9 MB'}</a>
 <a href="{binrepo}/blob/{beta}/Media/{'README.ru.md' if ru else 'README.md'}">{'Подготовить своё видео' if ru else 'Convert your video'}</a></div>
+</section>
+<section class="collection" id="postal">
+<h2>POSTAL Plus · Home</h2>
+<div class="cinema"><video controls playsinline preload="none" poster="/video/postal.webp" src="/video/postal.mp4" aria-label="POSTAL Plus · Home"></video>
+<div><div class="meta">DeckDuo beta 5 · 0:53</div>
+<p>{'Прохождение первого уровня на ПК. Чтобы начать на Cardputer, выбери New Game → POSTAL → Medium → Start. Нажми Enter, чтобы пропустить дневник.' if ru else 'First level captured on PC. On Cardputer, choose New Game → POSTAL → Medium → Start. Press Enter to skip the diary.'}</p>
+<p>{'WASD — движение, X — шаг, Пробел — огонь, M — карта, P — пауза.' if ru else 'WASD to move, X to walk, Space to fire, M for the map and P to pause.'}</p>
+<div class="actions"><a href="{path('games',lang)}#postal-download">{'Скачать игру' if ru else 'Get the game'}</a>
+<a href="/video/postal.mp4" download>{'Скачать видео' if ru else 'Download video'}</a></div></div></div>
 </section>'''
 
 
@@ -288,12 +304,14 @@ def downloads(lang):
             ('Buckshot Roulette 3D', 'BRM-RAM.BIN', data+' /Games/B3'),
             ('Wheelie Challenge','Wheelie-Challenge.zip','Игра и WC169.PAK' if ru else 'Game and WC169.PAK'),
             ('FR Legends','FR-Legends.zip','Игра и FRL217.PAK' if ru else 'Game and FRL217.PAK'),
-            ('Geometry Dash','Geometry-Dash.zip','Игра и данные без музыки' if ru else 'Game and data, no music')]
+            ('Geometry Dash','Geometry-Dash.zip','Игра и данные без музыки' if ru else 'Game and data, no music'),
+            ('POSTAL Plus','POSTAL-Plus.zip','Игра и данные без музыки. При обновлении пропусти Games/P1/GAME.SAV.' if ru else 'Game and data, no music. Skip Games/P1/GAME.SAV when updating.')]
     html = f'<section class="collection" id="downloads"><h2>{title}</h2><p>{help_text}</p><ul>'
     for name,file,hint in rows:
         href = ('/downloads/'+file if file.endswith('.zip') else
                 f'https://raw.githubusercontent.com/{author}/Cardputer-Ports/main/store/v2/{file}')
-        html += f'''<li><strong>{name}</strong><span>{hint}</span>
+        anchor = ' id="postal-download"' if file=='POSTAL-Plus.zip' else ''
+        html += f'''<li{anchor}><strong>{name}</strong><span>{hint}</span>
 <a href="{href}" download="{file}" aria-label="{grab} {file}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1v9M4 6l4 4 4-4M2 11v3h12v-3"/></svg>{file}</a></li>'''
     return html + '</ul></section>'
 
@@ -397,8 +415,8 @@ def render(slug, lang, page, pages):
         heading = (t('Game ports','Порты игр') if slug=='games' else
                    t('Screenshots','Скриншоты') if slug else t('Explore DeckDuo','Возможности DeckDuo'))
         tiles = f'<section class="collection"><h2>{heading}</h2><div class="tiles">{tiles}</div></section>'
-    kicker = (f'<div class="meta">{t("Interactive demo","Интерактивное демо")} · 0.2.0 beta 4</div>' if slug=='screenshots'
-              else '' if slug else '<div class="meta">Cardputer ADV · 0.2.0 beta 4</div>')
+    kicker = (f'<div class="meta">{t("Interactive demo","Интерактивное демо")} · 0.2.0 beta 5</div>' if slug=='screenshots'
+              else '' if slug else '<div class="meta">Cardputer ADV · 0.2.0 beta 5</div>')
     credit = '' if slug not in ('','screenshots') else link(t('Device photo: M5Stack · interactive demo','Фото: M5Stack · интерактивное демо'),'https://docs.m5stack.com/en/core/Cardputer-Adv')
     return f'''<!doctype html>
 <html lang="{lang}">
@@ -413,8 +431,8 @@ def render(slug, lang, page, pages):
 {alternates}
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css?v=5">
-<script src="/deck.js?v=8" defer></script>
-{('<script src="/films.js" defer></script>' if slug=='screenshots' else '')}
+<script src="/deck.js?v=9" defer></script>
+{('<script src="/films.js?v=2" defer></script>' if slug=='screenshots' else '')}
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{lead}">
 <meta property="og:url" content="{url}">

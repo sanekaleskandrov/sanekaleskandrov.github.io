@@ -8,7 +8,7 @@
 | **GTA Vice City** | **Remote Play** |
 | ![VC3D installer](docs/images/vice.png) | ![Windows connection](docs/images/remote.png) |
 
-Desktop renders from the new firmware. [Interactive gallery](https://sanekaleskandrov.github.io/screenshots/) · [Геймплей по главам](https://sanekaleskandrov.github.io/ru/screenshots/#video) · [Seven-game store](https://github.com/sanekaleskandrov/BinDeck/releases/tag/v0.2.0-beta.4)
+Desktop renders from the new firmware. [Interactive gallery](https://sanekaleskandrov.github.io/screenshots/) · [Геймплей по главам](https://sanekaleskandrov.github.io/ru/screenshots/#video) · [POSTAL Plus](https://sanekaleskandrov.github.io/ru/screenshots/#postal) · [Eight-game store](https://github.com/sanekaleskandrov/BinDeck/releases/tag/v0.2.0-beta.5)
 
 Project site for the DeckDuo firmware preview, [BinDeck](https://github.com/sanekaleskandrov/BinDeck),
 [Cardputer-Ports](https://github.com/sanekaleskandrov/Cardputer-Ports),
@@ -22,7 +22,8 @@ GitHub Pages serves `main:/docs` without a JavaScript runtime. Images are
 selected public captures from the linked project repositories. Refresh them
 with `python images.py` if those repositories are checked out beside this one.
 `python downloads.py` builds the complete Signal Grid ZIP from the committed
-Cardputer-Ports catalogue after verifying its hashes. Other download links
+Cardputer-Ports catalogue after verifying its hashes. `images.py` also builds
+the four native game archives, including a blank POSTAL Plus profile. Other download links
 point directly to the public RAM programs. No personal data packs are hosted.
 
 Design review: [Unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky
