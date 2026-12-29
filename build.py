@@ -11,7 +11,7 @@ github = f'https://github.com/{author}'
 ports, binrepo, vc, fork, tg = [github + '/' + name for name in
     ('Cardputer-Ports', 'BinDeck', 'Vice-City-Cardputer-ADV', 'reVC-ADV', 'PocketTG-ADV')]
 upstream = 'https://github.com/Velipetroll/GTA_VC_POTATO_EDITION_-reVC-'
-beta = 'v0.2.0-beta.5'
+beta = 'v0.2.0-beta.6'
 release = binrepo+'/releases/tag/'+beta
 assets = binrepo+'/releases/download/'+beta+'/'
 pager = 'https://github.com/pxn00/telegram-pager-cardputer'
@@ -50,8 +50,8 @@ def content(lang):
         t('deckduo','home-ru'), t('DeckDuo home screen','Главное меню DeckDuo')+' · '+render,
         [(t('Download firmware','Скачать прошивку'),release),(t('Download games','Скачать игры'),path('games',lang)+'#downloads')],
         [(t('Installing the network update','Как установить сетевую версию'),
-          t('DeckDuo 0.2.0 beta 5 adds POSTAL Plus to the store. DeckDuo.bin updates the existing deckdu app partition. Check the partition layout before installing. Desktop tests passed; the build still needs a hardware test.',
-            'В DeckDuo 0.2.0 beta 5 появилась POSTAL Plus. Файл DeckDuo.bin обновляет существующий раздел deckdu. Перед установкой проверь разметку. Сборка прошла тесты на ПК, проверка на плате ещё впереди.'),
+          t('Beta 6 reads games, icons, backgrounds and screenshots from GitHub. Open the store with 4 or refresh with R. DeckDuo.bin updates the existing deckdu app partition. Check the partition layout before installing. Hardware testing is pending.',
+            'Beta 6 получает игры, значки, фоны и скриншоты с GitHub. Открой магазин клавишей 4 или обнови его клавишей R. Файл DeckDuo.bin обновляет существующий раздел deckdu. Перед установкой проверь разметку. Проверка на плате ещё впереди.'),
           [(t('Update guide','Инструкция по обновлению'),binrepo+'/blob/'+beta+'/'+t('DECKDUO.md','DECKDUO.ru.md')),('SHA-256',assets+'SHA256SUMS.txt')]),
          (t('Which device does it run on?','Для какого устройства сделана прошивка?'),
           t('The target is the Cardputer ADV (K132-Adv) with an ESP32-S3, a 240 × 135 display and no PSRAM. The launcher checks the RAM image before running it. Larger game files stay on a FAT32 microSD.',
@@ -81,9 +81,9 @@ def content(lang):
         t('store','store-ru'), t('Game catalogue','Каталог игр')+' · '+render,
         [(t('Download games','Скачать игры'),'#downloads'),(t('Installation guide','Как установить'),store)],
         [(t('Which games are in the store?','Какие игры есть в магазине?'),
-          t('Beta 5 offers eight games: Signal Grid, GTA San Andreas, GTA Vice City, Buckshot Roulette 3D, Wheelie Challenge, FR Legends, Geometry Dash and POSTAL Plus. Press R to refresh. The store installs WC169.PAK and FRL217.PAK with their games and saves Geometry Dash icons and data in /GDADV.',
-            'В beta 5 восемь игр: Signal Grid, GTA San Andreas, GTA Vice City, Buckshot Roulette 3D, Wheelie Challenge, FR Legends, Geometry Dash и POSTAL Plus. Нажми R для обновления списка. Магазин ставит WC169.PAK и FRL217.PAK вместе с играми, а иконки и данные Geometry Dash — в /GDADV.'),
-          [(t('Live catalogue','Текущий каталог'),store),(t('Try the store','Попробовать магазин'),path('screenshots',lang))]),
+          t('With beta 6, new game cards appear over Wi-Fi without a firmware update. Press R in the store to refresh. The cards stay on microSD for offline use. The store installs WC169.PAK and FRL217.PAK with their games and saves Geometry Dash icons and data in /GDADV.',
+            'С beta 6 новые игры появляются по Wi-Fi без обновления прошивки. Нажми R в магазине. Карточки останутся на microSD даже без интернета. Магазин ставит WC169.PAK и FRL217.PAK вместе с играми, а иконки и данные Geometry Dash — в /GDADV.'),
+          [(t('Live catalogue','Текущий каталог'),store),(t('Add a game','Добавить игру'),ports+'/blob/main/store/'+t('LIVE.md','LIVE.ru.md')),(t('Try the store','Попробовать магазин'),path('screenshots',lang))]),
          (t('Where do the textures come from?','Откуда берутся текстуры?'),
           t('DeckDuo checks the card first. Missing files for San Andreas, Vice City and Buckshot Roulette come from Cardputer-Ports-Data on GitHub unless you select a personal repository. Press R to resume, D to use DeckData on your LAN or A to return to GitHub.',
             'Сначала DeckDuo проверяет карту. Недостающие файлы для San Andreas, Vice City и Buckshot Roulette магазин берёт из Cardputer-Ports-Data на GitHub, если ты не указал свой репозиторий. R продолжает загрузку, D включает DeckData по локальной сети, A возвращает к GitHub.'),
@@ -415,8 +415,8 @@ def render(slug, lang, page, pages):
         heading = (t('Game ports','Порты игр') if slug=='games' else
                    t('Screenshots','Скриншоты') if slug else t('Explore DeckDuo','Возможности DeckDuo'))
         tiles = f'<section class="collection"><h2>{heading}</h2><div class="tiles">{tiles}</div></section>'
-    kicker = (f'<div class="meta">{t("Interactive demo","Интерактивное демо")} · 0.2.0 beta 5</div>' if slug=='screenshots'
-              else '' if slug else '<div class="meta">Cardputer ADV · 0.2.0 beta 5</div>')
+    kicker = (f'<div class="meta">{t("Interactive demo","Интерактивное демо")} · 0.2.0 beta 6</div>' if slug=='screenshots'
+              else '' if slug else '<div class="meta">Cardputer ADV · 0.2.0 beta 6</div>')
     credit = '' if slug not in ('','screenshots') else link(t('Device photo: M5Stack · interactive demo','Фото: M5Stack · интерактивное демо'),'https://docs.m5stack.com/en/core/Cardputer-Adv')
     return f'''<!doctype html>
 <html lang="{lang}">
@@ -431,7 +431,7 @@ def render(slug, lang, page, pages):
 {alternates}
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css?v=5">
-<script src="/deck.js?v=9" defer></script>
+<script src="/deck.js?v=10" defer></script>
 {('<script src="/films.js?v=2" defer></script>' if slug=='screenshots' else '')}
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{lead}">

@@ -15,6 +15,43 @@ header.addEventListener('keydown', event => {
   }
 });
 
+const liveRoot = 'https://raw.githubusercontent.com/sanekaleskandrov/Cardputer-Ports/main/store/v2/';
+async function catalogue() {
+  const res = await fetch(liveRoot+'live/catalog.txt', {cache:'no-cache'});
+  if (!res.ok) throw new Error('Catalogue unavailable');
+  const [version,...rows] = (await res.text()).trim().split(/\r?\n/);
+  if (version!=='DECK3' || rows.length>100) throw new Error('Invalid catalogue');
+  return rows.map(line => {
+    const fields=line.split('|');
+    const [id,title,rev,size,,,total,,,,layout,sha]=fields;
+    if (fields.length!==12 || !/^[A-Z0-9_-]{1,8}$/.test(id) || !/^[0-9a-f]{64}$/.test(sha)) return null;
+    return {id,title,rev:+rev,size:+size,total:+total,layout,sha};
+  }).filter(Boolean);
+}
+async function syncCards(deck, memory, redraw) {
+  const rows=await catalogue();
+  const encoder=new TextEncoder();
+  for (let start=0; start<rows.length; start+=4) {
+    const batch=rows.slice(start,start+4);
+    const files=await Promise.allSettled(batch.map(async ({id,sha}) => {
+      const res=await fetch(liveRoot+'live/'+id+'.ART?v='+sha);
+      if (!res.ok) return;
+      const data=new Uint8Array(await res.arrayBuffer());
+      if (data.length!==152048) return;
+      const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',data));
+      if (Array.from(hash,b=>b.toString(16).padStart(2,'0')).join('')===sha) return data;
+    }));
+    for (const [j,result] of files.entries()) {
+      if (!result.value) continue;
+      const {id,rev,size,total}=batch[j], i=start+j, ptr=deck.slot(i);
+      if (!ptr) continue;
+      memory.set(encoder.encode(id+'\0'),ptr);
+      memory.set(result.value,ptr+9);
+      deck.addCard(i,rev,size,total);
+    }
+    redraw();
+  }
+}
 async function demo(preview) {
   const ru = document.documentElement.lang === 'ru';
   const viewer = preview.querySelector('#viewer');
@@ -22,7 +59,7 @@ async function demo(preview) {
   const keys = preview.querySelector('.keys');
   const label = preview.querySelector('strong');
   const zoom = preview.querySelector('.zoom');
-  const response = await fetch('/deck.wasm?v=5');
+  const response = await fetch('/deck.wasm?v=6');
   if (!response.ok) throw new Error(response.statusText);
   const {instance} = await WebAssembly.instantiate(await response.arrayBuffer());
   const deck = instance.exports;
@@ -124,6 +161,8 @@ async function demo(preview) {
     render(previous);
   }
   render(deck.selected());
+  syncCards(deck,memory,()=>{ if (!deck.clip()) render(deck.selected()); })
+    .catch(()=>{}); // Offline: keep the bundled preview.
   for (const el of preview.querySelectorAll('canvas,.keys,.stepper,.hint')) el.hidden = false;
   lcd.querySelector('img').hidden = preview.querySelector('.fallback').hidden = true;
   for (const button of preview.querySelectorAll('[data-key]')) {
@@ -179,3 +218,18 @@ async function demo(preview) {
 }
 const device = document.querySelector('.preview');
 if (device) demo(device).catch(error => console.warn('DeckDuo demo unavailable',error));
+const ports=document.querySelector('#downloads + .collection .tiles');
+if (ports) catalogue().then(rows=>{
+  for (const {id,title,layout} of rows) {
+    if (layout!=='N') continue;
+    const tile=document.createElement('a'), label=document.createElement('h3');
+    const image=document.createElement('img'), info=document.createElement('div');
+    tile.className='tile';
+    tile.href='https://github.com/sanekaleskandrov/Cardputer-Ports/tree/main/store/v2/games/'+id;
+    image.alt=id; image.loading='lazy';
+    image.src=liveRoot+'games/'+id+'/cover.png';
+    image.onerror=()=>{ image.onerror=null;image.src='/images/store.png'; };
+    label.textContent=title;
+    info.append(label);tile.append(image,info);ports.append(tile);
+  }
+}).catch(()=>{});
