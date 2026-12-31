@@ -110,6 +110,15 @@ canvas {touch-action:pan-y pinch-zoom}
 .pad button {font:16px var(--mono); margin:0; padding:0 12px}
 .pad button:hover,.pad button:active {border-color:var(--accent)}
 .body,.collection {border-top:1px solid var(--line); padding:40px 0 48px; scroll-margin-top:16px}
+.firmware-guide {overflow-wrap:anywhere}
+.firmware-guide p,.firmware-guide ol {max-width:76ch; color:var(--dim); margin:12px 0}
+.firmware-guide li+li {margin-top:12px}
+.firmware-guide pre {overflow:auto; padding:16px; background:var(--panel); border:1px solid var(--line); border-radius:8px}
+.firmware-guide a {color:var(--accent)}
+#firmware-releases details {border-bottom:1px solid var(--line); padding:14px 0}
+#firmware-releases summary {cursor:pointer; font-weight:600}
+#firmware-releases time {color:var(--muted); font:14px var(--mono); margin-inline-start:12px}
+.release-notes {white-space:pre-wrap}
 .body {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:40px 64px}
 .body article {overflow-wrap:anywhere}
 article h2 {font-size:22px; margin-bottom:12px}

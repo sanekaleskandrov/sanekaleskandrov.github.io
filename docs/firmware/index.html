@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111417">
+<title>Download and update DeckDuo firmware | Cardputer ADV</title>
+<meta name="description" content="Check your model, then choose the instructions for your device. DeckDuo.bin is an update for an existing DeckDuo installation.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://sanekaleskandrov.github.io/firmware/">
+<link rel="alternate" hreflang="en" href="https://sanekaleskandrov.github.io/firmware/">
+<link rel="alternate" hreflang="ru" href="https://sanekaleskandrov.github.io/ru/firmware/">
+<link rel="alternate" hreflang="x-default" href="https://sanekaleskandrov.github.io/firmware/">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=7">
+<script src="/deck.js?v=13" defer></script>
+<script src="/firmware.js?v=1" defer></script>
+
+<meta property="og:title" content="Download and update DeckDuo firmware | Cardputer ADV">
+<meta property="og:description" content="Check your model, then choose the instructions for your device. DeckDuo.bin is an update for an existing DeckDuo installation.">
+<meta property="og:url" content="https://sanekaleskandrov.github.io/firmware/">
+<meta property="og:site_name" content="DeckDuo">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://sanekaleskandrov.github.io/firmware/", "name": "Download and update DeckDuo firmware | Cardputer ADV", "description": "Check your model, then choose the instructions for your device. DeckDuo.bin is an update for an existing DeckDuo installation.", "inLanguage": "en", "author": {"@type": "Person", "name": "sanekaleskandrov", "url": "https://github.com/sanekaleskandrov"}, "isPartOf": {"@type": "WebSite", "url": "https://sanekaleskandrov.github.io/", "name": "DeckDuo"}}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+<a href="/" class="brand"><img src="/mark.svg" alt="" width="34" height="34">DeckDuo</a>
+<nav id="primary"><a href="/firmware/" aria-current="page">Firmware</a><a href="/devices/">Devices</a><a href="/games/">Games</a><a href="/bindeck/">BinDeck</a><a href="/vice-city/">GTA Vice City</a><a href="/remote-play/">Remote Play</a><a href="/pockettg/">PocketTGPlus</a><a href="/screenshots/">Screenshots</a></nav><a href="/ru/firmware/" class="lang" lang="ru" hreflang="ru">Русский</a>
+<button id="menu" hidden aria-controls="primary" aria-expanded="false">Menu</button>
+</header>
+<main id="content">
+<section class="hero text-only">
+<div><h1>Firmware</h1><p>Check your model, then choose the instructions for your device. DeckDuo.bin is an update for an existing DeckDuo installation.</p>
+<div class="actions"><a href="https://github.com/sanekaleskandrov/BinDeck/releases/download/v0.2.0-beta.18/DeckDuo.bin" data-firmware-download>Download firmware</a><a href="#update">How to update</a><a href="#changelog">What’s new</a></div></div>
+
+</section>
+
+<section class="collection firmware-guide" id="update">
+ <h2>Before you start</h2><p>Look for <strong>K132-Adv</strong> on the device. Plain Cardputer and Cardputer v1.1 use different builds.</p>
+ <p><strong>DeckDuo is not installed yet.</strong> If your device only has Bruce, M5Launcher or its original firmware, stop here. A fresh setup needs the matching bootloader and partition layout; this release does not provide a complete first-install image. Copying DeckDuo.bin to the card does not install it.</p>
+ <p><strong>DeckDuo is already installed.</strong> If you already have DeckDuo beta 14 or newer in the deckdu slot with the matching Bruce/DeckDuo 8 MiB layout, follow these steps. For older builds, see the instructions for that release.</p>
+ <ol><li><a href="https://github.com/sanekaleskandrov/BinDeck/releases/download/v0.2.0-beta.18/DeckDuo-USBUpdate.zip" data-firmware-download>Download the USB updater ZIP</a> on Windows. Extract it and open the folder containing <code>USBUpdate.py</code>. Click the Explorer address bar, type <code>powershell</code> and press Enter.</li><li>Connect Cardputer with a USB data cable. Exit Mass Storage, disconnect other removable disks and leave DeckDuo at the home screen.</li><li>Install <a href="https://www.python.org/downloads/windows/">Python 3.12</a> if needed and tick <code>Add python.exe to PATH</code> in its installer. Run the first two commands below one at a time. Find the COM port and serial number next to <code>303A:1001</code>.</li><li>Replace <code>COMx</code> and <code>XX:XX:XX:XX:XX:XX</code> with your values. Run the command with <code>--status</code> first. If it shows a supported DeckDuo version, run the last command.</li><li>Wait for <code>Verified</code> and for Cardputer to restart. The updater downloads the signed image, backs up flash and writes only the DeckDuo partition. <code>Up to date</code> means you already have the latest version. Do not disconnect the cable during the update.</li></ol>
+ <pre><code>python -m pip install "esptool==4.14.0" cryptography pyserial
+python -m serial.tools.list_ports -v
+python USBUpdate.py --port COMx --serial XX:XX:XX:XX:XX:XX --status
+python USBUpdate.py --port COMx --serial XX:XX:XX:XX:XX:XX</code></pre>
+ <p>With Wi-Fi, DeckDuo checks for game updates and stages a newer signed firmware on microSD. In beta 18, writing firmware into internal flash still uses the USB updater. <a href="https://github.com/sanekaleskandrov/BinDeck/tree/main/USBUpdate">Full updater instructions</a>.</p>
+</section>
+<section class="collection firmware-guide" id="changelog">
+ <h2>Firmware changelog</h2>
+ <div id="firmware-releases"><article><h3><a href="https://github.com/sanekaleskandrov/BinDeck/releases/tag/v0.2.0-beta.18">DeckDuo 0.2.0-beta.18</a></h3><p>Beta 18 speeds up H.264 conversion, adds sound to converted videos and delivers the browser separately.</p></article></div>
+ <p><a href="https://github.com/sanekaleskandrov/BinDeck/releases">All releases on GitHub</a></p>
+</section>
+
+
+
+</main>
+<footer><a href="https://github.com/sanekaleskandrov">@sanekaleskandrov</a> <a href="https://github.com/sanekaleskandrov/Cardputer-Ports">Cardputer-Ports</a> <a href="https://github.com/sanekaleskandrov/BinDeck/issues">GitHub Issues</a>
+<a href="https://github.com/sanekaleskandrov/reVC-ADV">reVC-ADV</a> <a href="https://github.com/sanekaleskandrov/PocketTG-ADV">PocketTG-ADV</a>  <a href="/sitemap.xml">Sitemap</a></footer>
+</body>
+</html>

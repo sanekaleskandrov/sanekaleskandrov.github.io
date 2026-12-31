@@ -6,7 +6,7 @@
 |---|---|
 | ![Pizzeria Simulator ready to launch](docs/images/ffps-home.png) | ![Current game catalogue](docs/images/store.png) |
 | **The Long Drive** | **Applications · beta 18** |
-| ![The Long Drive card](docs/images/longdriv-store.png) | ![Browser, Telegram and TikTok](docs/images/apps.png) |
+| ![The Long Drive card](docs/images/longdriv-store.png) | ![Telegram with test messages](docs/images/telegram.png) |
 
 Desktop renders. [New games](https://sanekaleskandrov.github.io/screenshots/#game-ffps) · [Геймплей по главам](https://sanekaleskandrov.github.io/ru/screenshots/#video) · [Приложения](https://sanekaleskandrov.github.io/ru/screenshots/#apps) · [Beta 18 channel](https://github.com/sanekaleskandrov/Cardputer-Ports/tree/main/store/v2/apps)
 

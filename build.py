@@ -18,6 +18,8 @@ pager = 'https://github.com/pxn00/telegram-pager-cardputer'
 languages = ('en', 'ru')
 apps_channel = ports+'/tree/main/store/v2/apps'
 channel_version = '0.2.0-beta.18'
+current_release = binrepo+'/releases/tag/v'+channel_version
+current_assets = binrepo+'/releases/download/v'+channel_version+'/'
 recent_games = [
     ('ffps', 'Pizzeria Simulator'),
     ('longdriv', 'The Long Drive'),
@@ -64,15 +66,16 @@ def content(lang):
         t('Gaming firmware for M5Stack Cardputer ADV. Launch games from microSD, download them over Wi-Fi or stream a Windows game to the handheld.',
           'Игровая прошивка для M5Stack Cardputer ADV. Запускай игры с microSD, скачивай их по Wi-Fi или играй на карманном экране через Remote Play.'),
         t('deckduo','home-ru'), t('DeckDuo home screen','Главное меню DeckDuo')+' · '+render,
-         [(t('DeckDuo beta 18 channel','Канал DeckDuo beta 18'),apps_channel),
-          (t('Download games','Скачать игры'),path('games',lang)+'#downloads')],
-         [(t('Beta 9 release archive','Архив релиза beta 9'),
-          t('Beta 9 brings image previews, quick links and direct MJPEG MP4 playback to the browser. DeckDuo.bin updates the existing deckdu app partition. Check the partition layout before installing. Hardware testing is pending.',
-            'В браузере beta 9 появились миниатюры, быстрые ссылки и просмотр MP4 с MJPEG. Файл DeckDuo.bin обновляет существующий раздел deckdu. Перед установкой проверь разметку. Проверка на плате ещё впереди.'),
-           [(t('Beta 9 release','Релиз beta 9'),release),(t('Update guide','Инструкция по обновлению'),update),('SHA-256',assets+'SHA256SUMS.txt')]),
-          (t('Applications in beta 18','Приложения в beta 18'),
-           t('Press 2 for the apps tab. It includes the browser, Telegram Bot API messages and experimental TikTok previews. The browser can update independently of the firmware.',
-             'Клавиша 2 открывает приложения: браузер, сообщения Telegram через бота и экспериментальные превью TikTok. Браузер обновляется отдельно.'),
+          [(t('Download firmware','Скачать прошивку'),current_assets+'DeckDuo.bin'),
+           (t('How to install','Как установить'),path('firmware',lang)),
+           (t('Download games','Скачать игры'),path('games',lang)+'#downloads')],
+          [(t('How to update DeckDuo','Как обновить DeckDuo'),
+           t('If DeckDuo is already installed on your Cardputer ADV, use the Windows USB updater. Start with the guide to check which model and version you have.',
+             'Если на Cardputer ADV уже стоит DeckDuo, воспользуйся USB-обновлятором для Windows. Начни с инструкции: там показано, как проверить модель и версию.'),
+           [(t('Step-by-step guide','Пошаговая инструкция'),path('firmware',lang)),(t('Release notes','Что нового'),path('firmware',lang)+'#changelog')]),
+           (t('Applications','Приложения'),
+            t('Press 2 for the browser and Telegram Bot API messages. Press R to refresh the list over Wi-Fi. The browser updates independently of the firmware.',
+              'Нажми 2, чтобы открыть браузер и сообщения Telegram через бота. Клавиша R обновляет список по Wi-Fi. Браузер обновляется отдельно от прошивки.'),
            [(t('App screenshots','Скриншоты приложений'),path('screenshots',lang)+'#apps'),
             (t('App instructions','Инструкция к приложениям'),apps_channel)]),
          (t('Which device does it run on?','Для какого устройства сделана прошивка?'),
@@ -100,13 +103,23 @@ def content(lang):
           ('Pizzeria Simulator','ffps-home',render,path('screenshots',lang)+'#game-ffps'),
          ('Remote Play',t('remote','remote-ru'),render,path('remote-play',lang))])
 
+    add('firmware',t('Firmware','Прошивка'),
+        t('Download and update DeckDuo firmware | Cardputer ADV',
+          'Скачать и обновить прошивку DeckDuo — Cardputer ADV'),
+        t('Check your model, then choose the instructions for your device. DeckDuo.bin is an update for an existing DeckDuo installation.',
+          'Проверь модель устройства, затем выбери свой случай. DeckDuo.bin обновляет уже установленную прошивку DeckDuo.'),
+        None,'',
+        [(t('Download firmware','Скачать прошивку'),current_assets+'DeckDuo.bin'),
+         (t('How to update','Как обновить'),'#update'),
+         (t('What’s new','Что нового'),'#changelog')],[])
+
     add('devices', devices,
         t('DeckDuo compatibility and board porting | Cardputer models',
           'Совместимость DeckDuo с моделями Cardputer и перенос на другие платы'),
-        t('Check the model number on your device. DeckDuo beta 9 targets only the Cardputer ADV (K132-Adv) with an existing DeckDuo installation.',
-          'Сверь маркировку на устройстве. DeckDuo beta 9 подходит только для обновления уже установленной DeckDuo на Cardputer ADV (K132-Adv).'),
+         t('Check the model number on your device. The DeckDuo firmware download is for Cardputer ADV (K132-Adv) with an existing DeckDuo installation.',
+           'Сверь маркировку на устройстве. Файл прошивки DeckDuo подходит для обновления уже установленной DeckDuo на Cardputer ADV (K132-Adv).'),
         None, '',
-        [(t('Check the update','Проверить обновление'),update),
+         [(t('Firmware guide','Инструкция по прошивке'),path('firmware',lang)),
          (t('Porting guide','Портирование'),'#porting'),(t('Report a bug','Сообщить об ошибке'),report)],
         [(t('Display and memory','Экран и память'),
           t('Keep the menu at 240 × 135 and scale it in the display driver. One RGB565 frame takes 64,800 bytes. Check rotation, colour order and DMA buffers. Budget internal RAM for the stack, Wi-Fi and the RAM loader even on boards with PSRAM.',
@@ -235,7 +248,8 @@ def content(lang):
         t('W/S changes the game and its background, A/D switches sections. Try 4 for the store, 7 for videos or 8 for the offline browser demo. Press D then Enter to open the picture, Del to return. M toggles sound.',
           'W/S меняют игру и фон, A/D переключают разделы. Нажми 4 для магазина, 7 для видео или 8 для демо браузера без сети. Нажми D, затем Enter для просмотра картинки, Del для возврата. M управляет звуком.'),
         t('deckduo','home-ru'),t('Launcher','Лаунчер')+' · '+render,
-        [(t('View gallery','К галерее'),'#launcher'),(t('Download firmware','Скачать прошивку'),release)],[])
+         [(t('View gallery','К галерее'),'#launcher'),
+          (t('Download firmware','Скачать прошивку'),current_assets+'DeckDuo.bin')],[])
     return pages
 
 
@@ -303,8 +317,7 @@ gallery = [
         ('update-progress','Automatic update with speed and ETA','Автообновление со скоростью и оставшимся временем'),
         ('installed','Installation complete','Установка завершена')]),
     ('apps','Applications · beta 18','Приложения · beta 18',[
-        ('apps','Browser, Telegram and TikTok','Браузер, Telegram и TikTok'),
-        ('telegram','Telegram inbox with test messages','Telegram с тестовыми сообщениями')]),
+         ('telegram','Telegram inbox with test messages','Telegram с тестовыми сообщениями')]),
     ('browser','Wi-Fi browser','Браузер по Wi-Fi',[
         ('web-en','Address bar','Адресная строка'),
         ('web-picture-en','Image preview','Миниатюра на странице'),
@@ -386,6 +399,52 @@ def films(lang):
 <p>{'WASD — движение, X — шаг, Пробел — огонь, M — карта, P — пауза.' if ru else 'WASD to move, X to walk, Space to fire, M for the map and P to pause.'}</p>
 <div class="actions"><a href="{path('games',lang)}#postal-download">{'Скачать игру' if ru else 'Get the game'}</a>
 <a href="/video/postal.mp4" download>{'Скачать видео' if ru else 'Download video'}</a></div></div></div>
+</section>'''
+
+
+def firmware(lang):
+    def t(en,ru):
+        return ru if lang=='ru' else en
+    heading=t('Before you start','Перед установкой')
+    model=t('Look for <strong>K132-Adv</strong> on the device. Plain Cardputer and Cardputer v1.1 use different builds.',
+            'Найди на корпусе маркировку <strong>K132-Adv</strong>. Для обычного Cardputer и Cardputer v1.1 этот файл не подходит.')
+    fresh=t('If your device only has Bruce, M5Launcher or its original firmware, stop here. A fresh setup needs the matching bootloader and partition layout; this release does not provide a complete first-install image. Copying DeckDuo.bin to the card does not install it.',
+            'Если на устройстве только Bruce, M5Launcher или заводская прошивка, дальше не переходи. Для первой установки нужны подходящие загрузчик и таблица разделов; полного образа для чистого устройства в этом релизе нет. Копирование DeckDuo.bin на карту ничего не прошивает.')
+    previous=t('If you already have DeckDuo beta 14 or newer in the deckdu slot with the matching Bruce/DeckDuo 8 MiB layout, follow these steps. For older builds, see the instructions for that release.',
+               'Если уже стоит DeckDuo beta 14 или новее в разделе deckdu с подходящей разметкой Bruce/DeckDuo на 8 МиБ, следуй шагам ниже. Для более старых сборок смотри инструкцию к их релизу.')
+    download=t('Download the USB updater ZIP','Скачать ZIP с USB-обновлятором')
+    steps=[
+        t(f'<a href="{current_assets}DeckDuo-USBUpdate.zip" data-firmware-download>{download}</a> on Windows. Extract it and open the folder containing <code>USBUpdate.py</code>. Click the Explorer address bar, type <code>powershell</code> and press Enter.',
+          f'<a href="{current_assets}DeckDuo-USBUpdate.zip" data-firmware-download>{download}</a> на Windows. Распакуй архив и открой папку с файлом <code>USBUpdate.py</code>. Нажми на адресную строку Проводника, введи <code>powershell</code> и нажми Enter.'),
+        t('Connect Cardputer with a USB data cable. Exit Mass Storage, disconnect other removable disks and leave DeckDuo at the home screen.',
+          'Подключи Cardputer кабелем USB с передачей данных. Выйди из режима USB-накопителя, отключи другие съёмные диски и оставь DeckDuo в главном меню.'),
+        t('Install <a href="https://www.python.org/downloads/windows/">Python 3.12</a> if needed and tick <code>Add python.exe to PATH</code> in its installer. Run the first two commands below one at a time. Find the COM port and serial number next to <code>303A:1001</code>.',
+          'Если Python ещё нет, установи <a href="https://www.python.org/downloads/windows/">Python 3.12</a> и отметь <code>Add python.exe to PATH</code> в установщике. Выполни первые две команды ниже по очереди. Найди COM-порт и серийный номер рядом с <code>303A:1001</code>.'),
+        t('Replace <code>COMx</code> and <code>XX:XX:XX:XX:XX:XX</code> with your values. Run the command with <code>--status</code> first. If it shows a supported DeckDuo version, run the last command.',
+          'Подставь свои значения вместо <code>COMx</code> и <code>XX:XX:XX:XX:XX:XX</code>. Сначала выполни команду с <code>--status</code>. Если она показала поддерживаемую версию DeckDuo, выполни последнюю команду.'),
+        t('Wait for <code>Verified</code> and for Cardputer to restart. The updater downloads the signed image, backs up flash and writes only the DeckDuo partition. <code>Up to date</code> means you already have the latest version. Do not disconnect the cable during the update.',
+          'Дождись <code>Verified</code> и перезапуска Cardputer. Утилита сама скачивает подписанный образ, делает копию flash и записывает только раздел DeckDuo. <code>Up to date</code> означает, что у тебя уже последняя версия. Не отключай кабель во время обновления.'),
+    ]
+    note=t('With Wi-Fi, DeckDuo checks for game updates and stages a newer signed firmware on microSD. In beta 18, writing firmware into internal flash still uses the USB updater.',
+           'При запуске с Wi-Fi DeckDuo проверяет обновления игр и скачивает новую подписанную прошивку на microSD. В beta 18 для записи во внутреннюю память всё ещё нужен USB-обновлятор.')
+    history=t('Firmware changelog','Что нового в прошивках')
+    fallback=t('Beta 18 speeds up H.264 conversion, adds sound to converted videos and delivers the browser separately.',
+               'В beta 18 ускорена конвертация H.264, добавлен звук в конвертированных видео, браузер обновляется отдельно.')
+    return f'''<section class="collection firmware-guide" id="update">
+ <h2>{heading}</h2><p>{model}</p>
+ <p><strong>{t("DeckDuo is not installed yet.","DeckDuo ещё не установлена.")}</strong> {fresh}</p>
+ <p><strong>{t("DeckDuo is already installed.","DeckDuo уже установлена.")}</strong> {previous}</p>
+ <ol>{''.join(f'<li>{step}</li>' for step in steps)}</ol>
+ <pre><code>python -m pip install "esptool==4.14.0" cryptography pyserial
+python -m serial.tools.list_ports -v
+python USBUpdate.py --port COMx --serial XX:XX:XX:XX:XX:XX --status
+python USBUpdate.py --port COMx --serial XX:XX:XX:XX:XX:XX</code></pre>
+ <p>{note} <a href="{binrepo}/tree/main/USBUpdate">{t("Full updater instructions","Полная инструкция к обновлятору")}</a>.</p>
+</section>
+<section class="collection firmware-guide" id="changelog">
+ <h2>{history}</h2>
+ <div id="firmware-releases"><article><h3><a href="{current_release}">DeckDuo {channel_version}</a></h3><p>{fallback}</p></article></div>
+ <p><a href="{binrepo}/releases">{t('All releases on GitHub','Все релизы на GitHub')}</a></p>
 </section>'''
 
 
@@ -525,7 +584,8 @@ def render(slug, lang, page, pages):
                   for k,p in pages.items() if k)
     other = t('ru','en')
     switch = link(t('Русский','English'),path(slug,other),f' class="lang" lang="{other}" hreflang="{other}"')
-    actions = ''.join(link(*item) for item in page['actions'])
+    actions = ''.join(link(*item,' data-firmware-download' if item[1]==current_assets+'DeckDuo.bin' else '')
+                      for item in page['actions'])
     if slug in ('','games'):
         actions += link(t('Watch gameplay','Смотреть геймплей'),path('screenshots',lang)+'#video',' class="watch"')
     sections = ''.join(f'<article><h2>{escape(h)}</h2><p>{escape(body)}</p><p>{links(refs)}</p></article>\n'
@@ -541,7 +601,7 @@ def render(slug, lang, page, pages):
         tiles = f'<section class="collection"><h2>{heading}</h2><div class="tiles">{tiles}</div></section>'
     version=beta[1:].replace('-beta.', ' beta ')
     kicker = (f'<div class="meta">{t("Interactive demo","Интерактивное демо")} · {version}</div>' if slug=='screenshots'
-              else '' if slug else f'<div class="meta">Cardputer ADV · {channel_version.replace("-beta.", " beta ")}</div>')
+              else '' if slug else f'<div class="meta" data-firmware-version>Cardputer ADV · {channel_version.replace("-beta.", " beta ")}</div>')
     credit = '' if slug not in ('','screenshots') else link(t('Device photo: M5Stack · interactive demo','Фото: M5Stack · интерактивное демо'),'https://docs.m5stack.com/en/core/Cardputer-Adv')
     return f'''<!doctype html>
 <html lang="{lang}">
@@ -555,8 +615,9 @@ def render(slug, lang, page, pages):
 <link rel="canonical" href="{url}">
 {alternates}
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=6">
+<link rel="stylesheet" href="/style.css?v={7 if slug=='firmware' else 6}">
 <script src="/deck.js?v={14 if slug=='screenshots' else 13}" defer></script>
+{('<script src="/firmware.js?v=1" defer></script>' if slug in ('','firmware','screenshots') else '')}
 {('<script src="/films.js?v=2" defer></script>' if slug=='screenshots' else '')}
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{lead}">
@@ -581,9 +642,10 @@ def render(slug, lang, page, pages):
 {display}
 </section>
 {downloads(lang) if slug=='games' else ''}
+{firmware(lang) if slug=='firmware' else ''}
 {compatibility(t) if slug=='devices' else ''}
 {tiles}
-{gallery_html(lang) if slug=='screenshots' else '<section class="body">'+sections+'</section>'}
+{gallery_html(lang) if slug=='screenshots' else '<section class="body">'+sections+'</section>' if sections else ''}
 </main>
 <footer>{link('@'+author,github)} {link('Cardputer-Ports',readme_url(lang))} {link('GitHub Issues',binrepo+'/issues')}
 {link('reVC-ADV',fork)} {link('PocketTG-ADV',tg)} {credit} {link(t('Sitemap','Карта сайта'),'/sitemap.xml')}</footer>

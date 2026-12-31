@@ -14,6 +14,7 @@
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css?v=6">
 <script src="/deck.js?v=13" defer></script>
+<script src="/firmware.js?v=1" defer></script>
 
 <meta property="og:title" content="DeckDuo — игровая прошивка для M5Stack Cardputer ADV">
 <meta property="og:description" content="Игровая прошивка для M5Stack Cardputer ADV. Запускай игры с microSD, скачивай их по Wi-Fi или играй на карманном экране через Remote Play.">
@@ -28,13 +29,13 @@
 <a class="skip" href="#content">К содержимому</a>
 <header>
 <a href="/ru/" class="brand"><img src="/mark.svg" alt="" width="34" height="34">DeckDuo</a>
-<nav id="primary"><a href="/ru/devices/">Устройства</a><a href="/ru/games/">Игры</a><a href="/ru/bindeck/">BinDeck</a><a href="/ru/vice-city/">GTA Vice City</a><a href="/ru/remote-play/">Remote Play</a><a href="/ru/pockettg/">PocketTGPlus</a><a href="/ru/screenshots/">Скриншоты</a></nav><a href="/" class="lang" lang="en" hreflang="en">English</a>
+<nav id="primary"><a href="/ru/firmware/">Прошивка</a><a href="/ru/devices/">Устройства</a><a href="/ru/games/">Игры</a><a href="/ru/bindeck/">BinDeck</a><a href="/ru/vice-city/">GTA Vice City</a><a href="/ru/remote-play/">Remote Play</a><a href="/ru/pockettg/">PocketTGPlus</a><a href="/ru/screenshots/">Скриншоты</a></nav><a href="/" class="lang" lang="en" hreflang="en">English</a>
 <button id="menu" hidden aria-controls="primary" aria-expanded="false">Меню</button>
 </header>
 <main id="content">
 <section class="hero home">
-<div><div class="meta">Cardputer ADV · 0.2.0 beta 18</div><h1>DeckDuo</h1><p>Игровая прошивка для M5Stack Cardputer ADV. Запускай игры с microSD, скачивай их по Wi-Fi или играй на карманном экране через Remote Play.</p>
-<div class="actions"><a href="https://github.com/sanekaleskandrov/Cardputer-Ports/tree/main/store/v2/apps">Канал DeckDuo beta 18</a><a href="/ru/games/#downloads">Скачать игры</a><a href="/ru/screenshots/#video" class="watch">Смотреть геймплей</a></div></div>
+<div><div class="meta" data-firmware-version>Cardputer ADV · 0.2.0 beta 18</div><h1>DeckDuo</h1><p>Игровая прошивка для M5Stack Cardputer ADV. Запускай игры с microSD, скачивай их по Wi-Fi или играй на карманном экране через Remote Play.</p>
+<div class="actions"><a href="https://github.com/sanekaleskandrov/BinDeck/releases/download/v0.2.0-beta.18/DeckDuo.bin" data-firmware-download>Скачать прошивку</a><a href="/ru/firmware/">Как установить</a><a href="/ru/games/#downloads">Скачать игры</a><a href="/ru/screenshots/#video" class="watch">Смотреть геймплей</a></div></div>
 <figure class="preview" id="demo">
 <div class="handheld">
 <img src="/images/cardputer-adv.webp" class="case" alt="M5Stack Cardputer ADV" width="856" height="550" fetchpriority="high">
@@ -60,13 +61,14 @@
 </section>
 
 
+
 <section class="collection"><h2>Возможности DeckDuo</h2><div class="tiles"><a class="tile" href="/ru/screenshots/#launcher"><img src="/images/ru-home-vc.png" width="720" height="405"
         alt="Фоны игр — Рендер на ПК" loading="lazy"><div><small>Рендер на ПК</small><h3>Фоны игр</h3></div></a><a class="tile" href="/ru/games/"><img src="/images/store-ru.png" width="720" height="405"
         alt="Магазин игр — Рендер на ПК" loading="lazy"><div><small>Рендер на ПК</small><h3>Магазин игр</h3></div></a><a class="tile" href="/ru/screenshots/#game-ffps"><img src="/images/ffps-home.png" width="720" height="405"
         alt="Pizzeria Simulator — Рендер на ПК" loading="lazy"><div><small>Рендер на ПК</small><h3>Pizzeria Simulator</h3></div></a><a class="tile" href="/ru/remote-play/"><img src="/images/remote-ru.png" width="720" height="405"
         alt="Remote Play — Рендер на ПК" loading="lazy"><div><small>Рендер на ПК</small><h3>Remote Play</h3></div></a></div></section>
-<section class="body"><article><h2>Архив релиза beta 9</h2><p>В браузере beta 9 появились миниатюры, быстрые ссылки и просмотр MP4 с MJPEG. Файл DeckDuo.bin обновляет существующий раздел deckdu. Перед установкой проверь разметку. Проверка на плате ещё впереди.</p><p><a href="https://github.com/sanekaleskandrov/BinDeck/releases/tag/v0.2.0-beta.9">Релиз beta 9</a> · <a href="https://github.com/sanekaleskandrov/BinDeck/blob/main/DECKDUO.ru.md#установка-обновления">Инструкция по обновлению</a> · <a href="https://github.com/sanekaleskandrov/BinDeck/releases/download/v0.2.0-beta.9/SHA256SUMS.txt">SHA-256</a></p></article>
-<article><h2>Приложения в beta 18</h2><p>Клавиша 2 открывает приложения: браузер, сообщения Telegram через бота и экспериментальные превью TikTok. Браузер обновляется отдельно.</p><p><a href="/ru/screenshots/#apps">Скриншоты приложений</a> · <a href="https://github.com/sanekaleskandrov/Cardputer-Ports/tree/main/store/v2/apps">Инструкция к приложениям</a></p></article>
+<section class="body"><article><h2>Как обновить DeckDuo</h2><p>Если на Cardputer ADV уже стоит DeckDuo, воспользуйся USB-обновлятором для Windows. Начни с инструкции: там показано, как проверить модель и версию.</p><p><a href="/ru/firmware/">Пошаговая инструкция</a> · <a href="/ru/firmware/#changelog">Что нового</a></p></article>
+<article><h2>Приложения</h2><p>Нажми 2, чтобы открыть браузер и сообщения Telegram через бота. Клавиша R обновляет список по Wi-Fi. Браузер обновляется отдельно от прошивки.</p><p><a href="/ru/screenshots/#apps">Скриншоты приложений</a> · <a href="https://github.com/sanekaleskandrov/Cardputer-Ports/tree/main/store/v2/apps">Инструкция к приложениям</a></p></article>
 <article><h2>Для какого устройства сделана прошивка?</h2><p>Целевая плата — Cardputer ADV (K132-Adv) с ESP32-S3 и экраном 240 × 135, без PSRAM. Лаунчер проверяет образ перед запуском. Большие файлы игр остаются на карте microSD с FAT32.</p><p><a href="/ru/devices/">Таблица совместимости</a> · <a href="https://github.com/sanekaleskandrov/BinDeck/issues/new?template=bug_ru.yml">Сообщить об ошибке</a></p></article>
 <article><h2>Клавиши главного меню</h2><p>Листай игры клавишами W/S. На устройстве Enter запускает игру. A/D переключают разделы: 1 — игры, 3 — Wi-Fi, 4 — магазин, 5 — настройки, 6 — Remote Play, 7 — медиа, 8 — браузер. M управляет звуком.</p><p><a href="https://github.com/sanekaleskandrov/Cardputer-Ports/blob/main/store/README.ru.md">Инструкция к магазину</a></p></article>
 <article><h2>Как читать сайты</h2><p>Подключись к Wi-Fi и нажми 8. Введи адрес или запрос либо нажми Tab и Enter для тестовой страницы. Shift+Tab меняет раскладку. W/S листают, A/D выбирают ссылки, I выбирает медиа, Enter открывает. Для JPEG, PNG, BMP, GIF до 2 МиБ и прямых MP4 с MJPEG до 12 МиБ нужна microSD. JavaScript и потоковое видео не поддерживаются.</p><p><a href="/ru/screenshots/#browser">Скриншоты браузера</a> · <a href="/mini/">Тестовая страница</a></p></article>

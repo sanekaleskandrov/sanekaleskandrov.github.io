@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111417">
+<title>Скачать и обновить прошивку DeckDuo — Cardputer ADV</title>
+<meta name="description" content="Проверь модель устройства, затем выбери свой случай. DeckDuo.bin обновляет уже установленную прошивку DeckDuo.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://sanekaleskandrov.github.io/ru/firmware/">
+<link rel="alternate" hreflang="en" href="https://sanekaleskandrov.github.io/firmware/">
+<link rel="alternate" hreflang="ru" href="https://sanekaleskandrov.github.io/ru/firmware/">
+<link rel="alternate" hreflang="x-default" href="https://sanekaleskandrov.github.io/firmware/">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=7">
+<script src="/deck.js?v=13" defer></script>
+<script src="/firmware.js?v=1" defer></script>
+
+<meta property="og:title" content="Скачать и обновить прошивку DeckDuo — Cardputer ADV">
+<meta property="og:description" content="Проверь модель устройства, затем выбери свой случай. DeckDuo.bin обновляет уже установленную прошивку DeckDuo.">
+<meta property="og:url" content="https://sanekaleskandrov.github.io/ru/firmware/">
+<meta property="og:site_name" content="DeckDuo">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://sanekaleskandrov.github.io/ru/firmware/", "name": "Скачать и обновить прошивку DeckDuo — Cardputer ADV", "description": "Проверь модель устройства, затем выбери свой случай. DeckDuo.bin обновляет уже установленную прошивку DeckDuo.", "inLanguage": "ru", "author": {"@type": "Person", "name": "sanekaleskandrov", "url": "https://github.com/sanekaleskandrov"}, "isPartOf": {"@type": "WebSite", "url": "https://sanekaleskandrov.github.io/", "name": "DeckDuo"}}</script>
+</head>
+<body>
+<a class="skip" href="#content">К содержимому</a>
+<header>
+<a href="/ru/" class="brand"><img src="/mark.svg" alt="" width="34" height="34">DeckDuo</a>
+<nav id="primary"><a href="/ru/firmware/" aria-current="page">Прошивка</a><a href="/ru/devices/">Устройства</a><a href="/ru/games/">Игры</a><a href="/ru/bindeck/">BinDeck</a><a href="/ru/vice-city/">GTA Vice City</a><a href="/ru/remote-play/">Remote Play</a><a href="/ru/pockettg/">PocketTGPlus</a><a href="/ru/screenshots/">Скриншоты</a></nav><a href="/firmware/" class="lang" lang="en" hreflang="en">English</a>
+<button id="menu" hidden aria-controls="primary" aria-expanded="false">Меню</button>
+</header>
+<main id="content">
+<section class="hero text-only">
+<div><h1>Прошивка</h1><p>Проверь модель устройства, затем выбери свой случай. DeckDuo.bin обновляет уже установленную прошивку DeckDuo.</p>
+<div class="actions"><a href="https://github.com/sanekaleskandrov/BinDeck/releases/download/v0.2.0-beta.18/DeckDuo.bin" data-firmware-download>Скачать прошивку</a><a href="#update">Как обновить</a><a href="#changelog">Что нового</a></div></div>
+
+</section>
+
+<section class="collection firmware-guide" id="update">
+ <h2>Перед установкой</h2><p>Найди на корпусе маркировку <strong>K132-Adv</strong>. Для обычного Cardputer и Cardputer v1.1 этот файл не подходит.</p>
+ <p><strong>DeckDuo ещё не установлена.</strong> Если на устройстве только Bruce, M5Launcher или заводская прошивка, дальше не переходи. Для первой установки нужны подходящие загрузчик и таблица разделов; полного образа для чистого устройства в этом релизе нет. Копирование DeckDuo.bin на карту ничего не прошивает.</p>
+ <p><strong>DeckDuo уже установлена.</strong> Если уже стоит DeckDuo beta 14 или новее в разделе deckdu с подходящей разметкой Bruce/DeckDuo на 8 МиБ, следуй шагам ниже. Для более старых сборок смотри инструкцию к их релизу.</p>
+ <ol><li><a href="https://github.com/sanekaleskandrov/BinDeck/releases/download/v0.2.0-beta.18/DeckDuo-USBUpdate.zip" data-firmware-download>Скачать ZIP с USB-обновлятором</a> на Windows. Распакуй архив и открой папку с файлом <code>USBUpdate.py</code>. Нажми на адресную строку Проводника, введи <code>powershell</code> и нажми Enter.</li><li>Подключи Cardputer кабелем USB с передачей данных. Выйди из режима USB-накопителя, отключи другие съёмные диски и оставь DeckDuo в главном меню.</li><li>Если Python ещё нет, установи <a href="https://www.python.org/downloads/windows/">Python 3.12</a> и отметь <code>Add python.exe to PATH</code> в установщике. Выполни первые две команды ниже по очереди. Найди COM-порт и серийный номер рядом с <code>303A:1001</code>.</li><li>Подставь свои значения вместо <code>COMx</code> и <code>XX:XX:XX:XX:XX:XX</code>. Сначала выполни команду с <code>--status</code>. Если она показала поддерживаемую версию DeckDuo, выполни последнюю команду.</li><li>Дождись <code>Verified</code> и перезапуска Cardputer. Утилита сама скачивает подписанный образ, делает копию flash и записывает только раздел DeckDuo. <code>Up to date</code> означает, что у тебя уже последняя версия. Не отключай кабель во время обновления.</li></ol>
+ <pre><code>python -m pip install "esptool==4.14.0" cryptography pyserial
+python -m serial.tools.list_ports -v
+python USBUpdate.py --port COMx --serial XX:XX:XX:XX:XX:XX --status
+python USBUpdate.py --port COMx --serial XX:XX:XX:XX:XX:XX</code></pre>
+ <p>При запуске с Wi-Fi DeckDuo проверяет обновления игр и скачивает новую подписанную прошивку на microSD. В beta 18 для записи во внутреннюю память всё ещё нужен USB-обновлятор. <a href="https://github.com/sanekaleskandrov/BinDeck/tree/main/USBUpdate">Полная инструкция к обновлятору</a>.</p>
+</section>
+<section class="collection firmware-guide" id="changelog">
+ <h2>Что нового в прошивках</h2>
+ <div id="firmware-releases"><article><h3><a href="https://github.com/sanekaleskandrov/BinDeck/releases/tag/v0.2.0-beta.18">DeckDuo 0.2.0-beta.18</a></h3><p>В beta 18 ускорена конвертация H.264, добавлен звук в конвертированных видео, браузер обновляется отдельно.</p></article></div>
+ <p><a href="https://github.com/sanekaleskandrov/BinDeck/releases">Все релизы на GitHub</a></p>
+</section>
+
+
+
+</main>
+<footer><a href="https://github.com/sanekaleskandrov">@sanekaleskandrov</a> <a href="https://github.com/sanekaleskandrov/Cardputer-Ports/blob/main/README.ru.md">Cardputer-Ports</a> <a href="https://github.com/sanekaleskandrov/BinDeck/issues">GitHub Issues</a>
+<a href="https://github.com/sanekaleskandrov/reVC-ADV">reVC-ADV</a> <a href="https://github.com/sanekaleskandrov/PocketTG-ADV">PocketTG-ADV</a>  <a href="/sitemap.xml">Карта сайта</a></footer>
+</body>
+</html>
