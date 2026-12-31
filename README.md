@@ -2,13 +2,13 @@
 
 [English](https://sanekaleskandrov.github.io/) · [Русский](https://sanekaleskandrov.github.io/ru/)
 
-| Firmware home | Game Store |
+| Pizzeria Simulator · DeckDuo home | Game Store · 23 games |
 |---|---|
-| ![DeckDuo launcher](docs/images/deckduo.png) | ![Game catalogue](docs/images/store.png) |
-| **GTA Vice City** | **Remote Play** |
-| ![VC3D installer](docs/images/vice.png) | ![Windows connection](docs/images/remote.png) |
+| ![Pizzeria Simulator ready to launch](docs/images/ffps-home.png) | ![Current game catalogue](docs/images/store.png) |
+| **The Long Drive** | **Applications · beta 18** |
+| ![The Long Drive card](docs/images/longdriv-store.png) | ![Browser, Telegram and TikTok](docs/images/apps.png) |
 
-Desktop renders from the new firmware. [Interactive gallery](https://sanekaleskandrov.github.io/screenshots/) · [Геймплей по главам](https://sanekaleskandrov.github.io/ru/screenshots/#video) · [Браузер](https://sanekaleskandrov.github.io/ru/screenshots/#browser) · [Beta 8](https://github.com/sanekaleskandrov/BinDeck/releases/tag/v0.2.0-beta.8)
+Desktop renders. [New games](https://sanekaleskandrov.github.io/screenshots/#game-ffps) · [Геймплей по главам](https://sanekaleskandrov.github.io/ru/screenshots/#video) · [Приложения](https://sanekaleskandrov.github.io/ru/screenshots/#apps) · [Beta 18 channel](https://github.com/sanekaleskandrov/Cardputer-Ports/tree/main/store/v2/apps)
 
 Project site for the DeckDuo firmware preview, [BinDeck](https://github.com/sanekaleskandrov/BinDeck),
 [Cardputer-Ports](https://github.com/sanekaleskandrov/Cardputer-Ports),
@@ -20,7 +20,7 @@ Run `python build.py` with Python 3.11+ to render the English and Russian pages
 and sitemap. Preview with `python -m http.server 8080 --directory docs`.
 GitHub Pages serves `main:/docs` without a JavaScript runtime. Images are
 selected public captures from the linked project repositories. Refresh them
-with `python images.py` if those repositories are checked out beside this one.
+with `python images.py --screens-only` if those repositories are checked out beside this one.
 `python downloads.py` builds the complete Signal Grid ZIP from the committed
 Cardputer-Ports catalogue after verifying its hashes. `images.py` also builds
 the four native game archives, including a blank POSTAL Plus profile. Other download links

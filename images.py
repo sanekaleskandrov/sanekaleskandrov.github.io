@@ -1,8 +1,10 @@
 """Export an explicit list of published screenshots, never local SD contents."""
 from pathlib import Path
 import subprocess
+import sys
 import zipfile
 from hashlib import sha256
+from build import recent_games
 
 root = Path(__file__).resolve().parent
 images = root / 'docs/images'
@@ -17,13 +19,22 @@ sources = {
     'Vice-City-Cardputer-ADV': {
         'vice-city': 'Cardputer/screens/14-drive',
         'police': 'Cardputer/screens/09-police',
-        'motorcycle': 'Cardputer/screens/13-bike-ride'}
+        'motorcycle': 'Cardputer/screens/13-bike-ride'},
+    'Cardputer-Ports': {
+        **{f'{stem}-{view}': f'store/screens/{stem}-{view}' for stem,_ in recent_games
+           for view in ('home','store')},
+        'update-progress': 'store/screens/update-progress',
+        'apps': 'store/v2/apps/screens/apps',
+        'telegram': 'store/v2/apps/screens/telegram'},
 }
 for repo, files in sources.items():
     for name, path in files.items():
         data = subprocess.check_output(['git', 'show', 'HEAD:' + path + '.png'], cwd=root.parent / repo)
         assert data.startswith(b'\x89PNG\r\n\x1a\n')
         (images / (name + '.png')).write_bytes(data)
+
+if sys.argv[1:] == ['--screens-only']:
+    sys.exit(0)
 
 def store_file(name):
     return subprocess.check_output(['git','show','HEAD:store/v2/'+name],cwd=root.parent/'Cardputer-Ports')

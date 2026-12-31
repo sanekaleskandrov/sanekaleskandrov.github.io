@@ -16,6 +16,19 @@ release = binrepo+'/releases/tag/'+beta
 assets = binrepo+'/releases/download/'+beta+'/'
 pager = 'https://github.com/pxn00/telegram-pager-cardputer'
 languages = ('en', 'ru')
+apps_channel = ports+'/tree/main/store/v2/apps'
+channel_version = '0.2.0-beta.18'
+recent_games = [
+    ('ffps', 'Pizzeria Simulator'),
+    ('longdriv', 'The Long Drive'),
+    ('terraria', 'Terraria'),
+    ('stardew', 'Stardew Valley'),
+    ('fnaf', 'Five Nights at Freddy’s'),
+    ('fnaf3', 'FNAF 3'),
+    ('ucn', 'Ultimate Custom Night'),
+    ('pvz', 'Plants vs. Zombies'),
+    ('granny', 'Granny'),
+]
 
 
 def path(slug, lang):
@@ -51,11 +64,17 @@ def content(lang):
         t('Gaming firmware for M5Stack Cardputer ADV. Launch games from microSD, download them over Wi-Fi or stream a Windows game to the handheld.',
           'Игровая прошивка для M5Stack Cardputer ADV. Запускай игры с microSD, скачивай их по Wi-Fi или играй на карманном экране через Remote Play.'),
         t('deckduo','home-ru'), t('DeckDuo home screen','Главное меню DeckDuo')+' · '+render,
-        [(t('Download firmware','Скачать прошивку'),release),(t('Download games','Скачать игры'),path('games',lang)+'#downloads')],
-        [(t('Installing the network update','Как установить сетевую версию'),
+         [(t('DeckDuo beta 18 channel','Канал DeckDuo beta 18'),apps_channel),
+          (t('Download games','Скачать игры'),path('games',lang)+'#downloads')],
+         [(t('Beta 9 release archive','Архив релиза beta 9'),
           t('Beta 9 brings image previews, quick links and direct MJPEG MP4 playback to the browser. DeckDuo.bin updates the existing deckdu app partition. Check the partition layout before installing. Hardware testing is pending.',
             'В браузере beta 9 появились миниатюры, быстрые ссылки и просмотр MP4 с MJPEG. Файл DeckDuo.bin обновляет существующий раздел deckdu. Перед установкой проверь разметку. Проверка на плате ещё впереди.'),
-          [(t('Update guide','Инструкция по обновлению'),update),('SHA-256',assets+'SHA256SUMS.txt')]),
+           [(t('Beta 9 release','Релиз beta 9'),release),(t('Update guide','Инструкция по обновлению'),update),('SHA-256',assets+'SHA256SUMS.txt')]),
+          (t('Applications in beta 18','Приложения в beta 18'),
+           t('Press 2 for the apps tab. It includes the browser, Telegram Bot API messages and experimental TikTok previews. The browser can update independently of the firmware.',
+             'Клавиша 2 открывает приложения: браузер, сообщения Telegram через бота и экспериментальные превью TikTok. Браузер обновляется отдельно.'),
+           [(t('App screenshots','Скриншоты приложений'),path('screenshots',lang)+'#apps'),
+            (t('App instructions','Инструкция к приложениям'),apps_channel)]),
          (t('Which device does it run on?','Для какого устройства сделана прошивка?'),
           t('The target is the Cardputer ADV (K132-Adv) with an ESP32-S3, a 240 × 135 display and no PSRAM. The launcher checks the RAM image before running it. Larger game files stay on a FAT32 microSD.',
             'Целевая плата — Cardputer ADV (K132-Adv) с ESP32-S3 и экраном 240 × 135, без PSRAM. Лаунчер проверяет образ перед запуском. Большие файлы игр остаются на карте microSD с FAT32.'),
@@ -77,7 +96,8 @@ def content(lang):
             'Форк reVC-ADV сохраняет историю порта Vice City. В PocketTG-ADV есть утилита для перевода графического клиента PocketTGPlus на английский и отдельный текстовый Telegram-пейджер.'),
           [('reVC-ADV',fork),('PocketTG-ADV',tg)])],
         [(t('Game backgrounds','Фоны игр'),t('home-vc','ru-home-vc'),render,path('screenshots',lang)+'#launcher'),
-         (t('Game Store','Магазин игр'),t('store','store-ru'),render,path('games',lang)),
+          (t('Game Store','Магазин игр'),t('store','store-ru'),render,path('games',lang)),
+          ('Pizzeria Simulator','ffps-home',render,path('screenshots',lang)+'#game-ffps'),
          ('Remote Play',t('remote','remote-ru'),render,path('remote-play',lang))])
 
     add('devices', devices,
@@ -113,9 +133,11 @@ def content(lang):
         t('store','store-ru'), t('Game catalogue','Каталог игр')+' · '+render,
         [(t('Download games','Скачать игры'),'#downloads'),(t('Installation guide','Как установить'),store)],
         [(t('Which games are in the store?','Какие игры есть в магазине?'),
-          t('With beta 6, new game cards appear over Wi-Fi without a firmware update. Press R in the store to refresh. The cards stay on microSD for offline use. The store installs WC169.PAK and FRL217.PAK with their games and saves Geometry Dash icons and data in /GDADV.',
-            'С beta 6 новые игры появляются по Wi-Fi без обновления прошивки. Нажми R в магазине. Карточки останутся на microSD даже без интернета. Магазин ставит WC169.PAK и FRL217.PAK вместе с играми, а иконки и данные Geometry Dash — в /GDADV.'),
-          [(t('Live catalogue','Текущий каталог'),store),(t('Add a game','Добавить игру'),ports+'/blob/main/store/'+t('LIVE.md','LIVE.ru.md')),(t('Try the store','Попробовать магазин'),path('screenshots',lang))]),
+           t('The catalogue has 23 games, including Pizzeria Simulator, The Long Drive, Terraria and Stardew Valley. Press R in the store to refresh. Game cards stay on microSD for offline use.',
+             'В каталоге 23 игры, в том числе Pizzeria Simulator, The Long Drive, Terraria и Stardew Valley. Нажми R в магазине, чтобы обновить список. Карточки остаются на microSD и доступны без интернета.'),
+           [(t('Live catalogue','Текущий каталог'),ports+'/blob/main/store/v2/live/catalog-data.txt'),
+            (t('Recent additions','Недавние игры'),path('screenshots',lang)+'#game-ffps'),
+            (t('Add a game','Добавить игру'),ports+'/blob/main/store/'+t('LIVE.md','LIVE.ru.md'))]),
          (t('Where do the textures come from?','Откуда берутся текстуры?'),
           t('DeckDuo checks the card first. Missing files for San Andreas, Vice City and Buckshot Roulette come from Cardputer-Ports-Data on GitHub unless you select a personal repository. Press R to resume, D to use DeckData on your LAN or A to return to GitHub.',
             'Сначала DeckDuo проверяет карту. Недостающие файлы для San Andreas, Vice City и Buckshot Roulette магазин берёт из Cardputer-Ports-Data на GitHub, если ты не указал свой репозиторий. R продолжает загрузку, D включает DeckData по локальной сети, A возвращает к GitHub.'),
@@ -227,6 +249,10 @@ gallery = [
         ('home-gd','Geometry Dash','Geometry Dash'),
         ('home-postal','POSTAL Plus','POSTAL Plus'),
         ('home-grid','Signal Grid','Signal Grid')]),
+    *((f'game-{stem}',title,title,[
+        (f'{stem}-home','DeckDuo home screen','На главном экране DeckDuo'),
+        (f'{stem}-store','Game Store card','Карточка в магазине')])
+      for stem,title in recent_games),
     ('game-pukey','Drunken Goddess Reflux','Drunken Goddess Reflux',[
         ('pukey-deal','First round: choosing a drink','Первый раунд: выбор напитка'),
         ('pukey-side','Exploring the bar','Исследование бара'),
@@ -261,8 +287,8 @@ gallery = [
         ('manual','Manual clock','Настройка часов вручную'),
         ('wifi','Saved Wi-Fi and offline mode','Сохранённая сеть и автономный режим')]),
     ('store','Game Store','Магазин игр',[
-        ('store','Game catalogue','Каталог игр на английском'),
-        ('store-ru','Russian catalogue','Каталог игр на русском'),
+        ('store','Game catalogue · 23 games','Каталог игр на английском · 23 игры'),
+        ('store-ru','Russian catalogue · 23 games','Каталог игр на русском · 23 игры'),
         ('install','Signal Grid and its boards','Signal Grid и игровые поля'),
         ('san-andreas','GTA San Andreas','Карточка GTA San Andreas'),
         ('sa-ru','San Andreas data size','Размер данных San Andreas'),
@@ -274,8 +300,11 @@ gallery = [
         ('store-postal','POSTAL Plus','Карточка POSTAL Plus'),
         ('gallery','Full-screen game preview','Полноэкранный просмотр'),
         ('pair','Pairing with DeckData','Привязка DeckData'),
-        ('downloading','Receiving and verifying files','Загрузка и проверка файлов'),
+        ('update-progress','Automatic update with speed and ETA','Автообновление со скоростью и оставшимся временем'),
         ('installed','Installation complete','Установка завершена')]),
+    ('apps','Applications · beta 18','Приложения · beta 18',[
+        ('apps','Browser, Telegram and TikTok','Браузер, Telegram и TikTok'),
+        ('telegram','Telegram inbox with test messages','Telegram с тестовыми сообщениями')]),
     ('browser','Wi-Fi browser','Браузер по Wi-Fi',[
         ('web-en','Address bar','Адресная строка'),
         ('web-picture-en','Image preview','Миниатюра на странице'),
@@ -450,7 +479,8 @@ def render(slug, lang, page, pages):
         structured['mainEntity'] = {'@type':'SoftwareApplication','name':'DeckDuo',
                                     'applicationCategory':'GameApplication','operatingSystem':'ESP-IDF',
                                     'hardwareRequirements':'M5Stack Cardputer ADV (ESP32-S3)',
-                                    'softwareVersion':beta[1:], 'downloadUrl':release,
+                                     'softwareVersion':channel_version,
+                                     'downloadUrl':f'https://raw.githubusercontent.com/{author}/Cardputer-Ports/main/store/v2/apps/deckdu.bin',
                                     'author':author_data, 'url':url, 'description':page['lead']}
     if image:
         assert (root / f'images/{image}.png').is_file()
@@ -511,7 +541,7 @@ def render(slug, lang, page, pages):
         tiles = f'<section class="collection"><h2>{heading}</h2><div class="tiles">{tiles}</div></section>'
     version=beta[1:].replace('-beta.', ' beta ')
     kicker = (f'<div class="meta">{t("Interactive demo","Интерактивное демо")} · {version}</div>' if slug=='screenshots'
-              else '' if slug else f'<div class="meta">Cardputer ADV · {version}</div>')
+              else '' if slug else f'<div class="meta">Cardputer ADV · {channel_version.replace("-beta.", " beta ")}</div>')
     credit = '' if slug not in ('','screenshots') else link(t('Device photo: M5Stack · interactive demo','Фото: M5Stack · интерактивное демо'),'https://docs.m5stack.com/en/core/Cardputer-Adv')
     return f'''<!doctype html>
 <html lang="{lang}">
