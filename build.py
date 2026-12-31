@@ -18,8 +18,46 @@ pager = 'https://github.com/pxn00/telegram-pager-cardputer'
 languages = ('en', 'ru')
 apps_channel = ports+'/tree/main/store/v2/apps'
 channel_version = '0.2.0-beta.18'
-current_release = binrepo+'/releases/tag/v'+channel_version
 current_assets = binrepo+'/releases/download/v'+channel_version+'/'
+archived_builds = range(10, 18)
+beta_history = {
+    1: ('First beta with the Wi-Fi game store and Remote Play.',
+        'Первая бета с магазином игр по Wi-Fi и Remote Play.'),
+    2: ('Media player for music, photos and prepared video.',
+        'Медиаплеер для музыки, фотографий и подготовленного видео.'),
+    3: ('FR Legends and Geometry Dash added to the store.',
+        'В магазин добавлены FR Legends и Geometry Dash.'),
+    4: ('Fixed Wheelie Challenge installation on a clean microSD.',
+        'Исправлена установка Wheelie Challenge на чистую карту microSD.'),
+    5: ('POSTAL Plus added to the store.',
+        'В магазин добавлена POSTAL Plus.'),
+    6: ('The store began fetching new games, artwork and screenshots from GitHub.',
+        'Магазин начал получать новые игры, обложки и скриншоты из GitHub.'),
+    7: ('Wi-Fi installation of full Counter-Strike 1.6 and Half-Life resource packs.',
+        'Установка полных пакетов ресурсов Counter-Strike 1.6 и Half-Life по Wi-Fi.'),
+    8: ('Text browser with Wi-Fi and search.',
+        'Текстовый браузер по Wi-Fi с поиском.'),
+    9: ('Image previews, quick links and MJPEG video in the browser.',
+        'Превью картинок, быстрые ссылки и MJPEG-видео в браузере.'),
+    10: ('Faster one-pass game loading directly from the home screen.',
+         'Ускорен прямой запуск игр из главного меню: BIN читается за один проход.'),
+    11: ('Faster background changes while scrolling the game list.',
+         'Фоны быстрее переключаются при листании списка игр.'),
+    12: ('Game loading progress on the cover and a fix for launches after using Wi-Fi.',
+         'Прогресс загрузки на обложке и исправление запуска игр после работы Wi-Fi.'),
+    13: ('Early apps tab and a browser module on microSD.',
+         'Ранняя вкладка приложений и модуль браузера на microSD.'),
+    14: ('Direct Telegram Bot API, startup checks for game updates and portrait media rotation.',
+         'Прямое подключение к Telegram Bot API, проверка обновлений игр на старте и поворот портретных медиа.'),
+    15: ('Download speed, ETA and resume in the store; avatars, stickers and GIFs in Telegram.',
+         'Скорость, оставшееся время и докачка в магазине; аватарки, стикеры и GIF в Telegram.'),
+    16: ('Experimental on-device H.264 video conversion.',
+         'Экспериментальная конвертация видео H.264 на Cardputer.'),
+    17: ('Russian localization of the experimental feed for Belarus.',
+         'Русский интерфейс экспериментальной ленты для Беларуси.'),
+    18: ('Faster H.264 conversion and audio in converted video.',
+         'Конвертация H.264 стала быстрее, в конвертированных видео появился звук.'),
+}
 recent_games = [
     ('ffps', 'Pizzeria Simulator'),
     ('longdriv', 'The Long Drive'),
@@ -72,7 +110,8 @@ def content(lang):
           [(t('How to update DeckDuo','Как обновить DeckDuo'),
            t('If DeckDuo is already installed on your Cardputer ADV, use the Windows USB updater. Start with the guide to check which model and version you have.',
              'Если на Cardputer ADV уже стоит DeckDuo, воспользуйся USB-обновлятором для Windows. Начни с инструкции: там показано, как проверить модель и версию.'),
-           [(t('Step-by-step guide','Пошаговая инструкция'),path('firmware',lang)),(t('Release notes','Что нового'),path('firmware',lang)+'#changelog')]),
+            [(t('Step-by-step guide','Пошаговая инструкция'),path('firmware',lang)),
+             (t('Firmware archive','Архив бета-версий'),path('firmware',lang)+'#changelog')]),
            (t('Applications','Приложения'),
             t('Press 2 for the browser and Telegram Bot API messages. Press R to refresh the list over Wi-Fi. The browser updates independently of the firmware.',
               'Нажми 2, чтобы открыть браузер и сообщения Telegram через бота. Клавиша R обновляет список по Wi-Fi. Браузер обновляется отдельно от прошивки.'),
@@ -111,7 +150,7 @@ def content(lang):
         None,'',
         [(t('Download firmware','Скачать прошивку'),current_assets+'DeckDuo.bin'),
          (t('How to update','Как обновить'),'#update'),
-         (t('What’s new','Что нового'),'#changelog')],[])
+          (t('All beta versions','Все бета-версии'),'#changelog')],[])
 
     add('devices', devices,
         t('DeckDuo compatibility and board porting | Cardputer models',
@@ -402,6 +441,35 @@ def films(lang):
 </section>'''
 
 
+def firmware_archive(lang):
+    russian = lang == 'ru'
+    entries = []
+    for rev, notes in sorted(beta_history.items(), reverse=True):
+        version = f'0.2.0-beta.{rev}'
+        tag = 'v'+version
+        filename = f'DeckDuo-{version}.bin'
+        if rev in archived_builds:
+            folder = '/downloads/firmware/'
+            assert (root/'downloads/firmware'/filename).is_file()
+            binary = folder+filename
+            checksum = folder+'SHA256SUMS.txt'
+            mirror = ' download'
+            release_link = ''
+        else:
+            folder = f'{binrepo}/releases/download/{tag}/'
+            binary, checksum = folder+'DeckDuo.bin', folder+'SHA256SUMS.txt'
+            mirror = ''
+            release_link = f'<p><a href="{binrepo}/releases/tag/{tag}">GitHub Release</a></p>'
+        entries.append(f'''<article class="firmware-release" id="{tag}" data-release="{tag}">
+ <div class="firmware-release-row"><h3>DeckDuo {version}</h3>
+ <div class="firmware-release-links"><a href="{binary}"{mirror}>{'Скачать BIN' if russian else 'Download BIN'}</a>
+ <a href="{checksum}">SHA-256</a></div></div>
+ <details{' open' if version==channel_version else ''}><summary>{'Что изменилось' if russian else 'What changed'}</summary>
+ <p class="release-notes">{escape(notes[russian])}</p>{release_link}</details>
+</article>''')
+    return '\n'.join(entries)
+
+
 def firmware(lang):
     def t(en,ru):
         return ru if lang=='ru' else en
@@ -427,9 +495,9 @@ def firmware(lang):
     ]
     note=t('With Wi-Fi, DeckDuo checks for game updates and stages a newer signed firmware on microSD. In beta 18, writing firmware into internal flash still uses the USB updater.',
            'При запуске с Wi-Fi DeckDuo проверяет обновления игр и скачивает новую подписанную прошивку на microSD. В beta 18 для записи во внутреннюю память всё ещё нужен USB-обновлятор.')
-    history=t('Firmware changelog','Что нового в прошивках')
-    fallback=t('Beta 18 speeds up H.264 conversion, adds sound to converted videos and delivers the browser separately.',
-               'В beta 18 ускорена конвертация H.264, добавлен звук в конвертированных видео, браузер обновляется отдельно.')
+    history=t('Firmware archive and changelog','Архив прошивок и список изменений')
+    archive_help=t('Choose a version to download its BIN. The regular USB updater installs the current release; downloading an older BIN does not downgrade your device.',
+                   'Выбери нужную версию и нажми «Скачать BIN». Обычный USB-обновлятор ставит актуальную прошивку; скачивание старого BIN само по себе не откатывает устройство.')
     return f'''<section class="collection firmware-guide" id="update">
  <h2>{heading}</h2><p>{model}</p>
  <p><strong>{t("DeckDuo is not installed yet.","DeckDuo ещё не установлена.")}</strong> {fresh}</p>
@@ -443,7 +511,8 @@ python USBUpdate.py --port COMx --serial XX:XX:XX:XX:XX:XX</code></pre>
 </section>
 <section class="collection firmware-guide" id="changelog">
  <h2>{history}</h2>
- <div id="firmware-releases"><article><h3><a href="{current_release}">DeckDuo {channel_version}</a></h3><p>{fallback}</p></article></div>
+ <p>{archive_help}</p>
+ <div id="firmware-releases">{firmware_archive(lang)}</div>
  <p><a href="{binrepo}/releases">{t('All releases on GitHub','Все релизы на GitHub')}</a></p>
 </section>'''
 
@@ -615,9 +684,9 @@ def render(slug, lang, page, pages):
 <link rel="canonical" href="{url}">
 {alternates}
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v={7 if slug=='firmware' else 6}">
+<link rel="stylesheet" href="/style.css?v={8 if slug=='firmware' else 6}">
 <script src="/deck.js?v={14 if slug=='screenshots' else 13}" defer></script>
-{('<script src="/firmware.js?v=1" defer></script>' if slug in ('','firmware','screenshots') else '')}
+{('<script src="/firmware.js?v=2" defer></script>' if slug in ('','firmware','screenshots') else '')}
 {('<script src="/films.js?v=2" defer></script>' if slug=='screenshots' else '')}
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{lead}">

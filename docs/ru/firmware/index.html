@@ -12,9 +12,9 @@
 <link rel="alternate" hreflang="ru" href="https://sanekaleskandrov.github.io/ru/firmware/">
 <link rel="alternate" hreflang="x-default" href="https://sanekaleskandrov.github.io/firmware/">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=7">
+<link rel="stylesheet" href="/style.css?v=8">
 <script src="/deck.js?v=13" defer></script>
-<script src="/firmware.js?v=1" defer></script>
+<script src="/firmware.js?v=2" defer></script>
 
 <meta property="og:title" content="Скачать и обновить прошивку DeckDuo — Cardputer ADV">
 <meta property="og:description" content="Проверь модель устройства, затем выбери свой случай. DeckDuo.bin обновляет уже установленную прошивку DeckDuo.">
@@ -35,7 +35,7 @@
 <main id="content">
 <section class="hero text-only">
 <div><h1>Прошивка</h1><p>Проверь модель устройства, затем выбери свой случай. DeckDuo.bin обновляет уже установленную прошивку DeckDuo.</p>
-<div class="actions"><a href="https://github.com/sanekaleskandrov/BinDeck/releases/download/v0.2.0-beta.18/DeckDuo.bin" data-firmware-download>Скачать прошивку</a><a href="#update">Как обновить</a><a href="#changelog">Что нового</a></div></div>
+<div class="actions"><a href="https://github.com/sanekaleskandrov/BinDeck/releases/download/v0.2.0-beta.18/DeckDuo.bin" data-firmware-download>Скачать прошивку</a><a href="#update">Как обновить</a><a href="#changelog">Все бета-версии</a></div></div>
 
 </section>
 
@@ -51,8 +51,134 @@ python USBUpdate.py --port COMx --serial XX:XX:XX:XX:XX:XX</code></pre>
  <p>При запуске с Wi-Fi DeckDuo проверяет обновления игр и скачивает новую подписанную прошивку на microSD. В beta 18 для записи во внутреннюю память всё ещё нужен USB-обновлятор. <a href="https://github.com/sanekaleskandrov/BinDeck/tree/main/USBUpdate">Полная инструкция к обновлятору</a>.</p>
 </section>
 <section class="collection firmware-guide" id="changelog">
- <h2>Что нового в прошивках</h2>
- <div id="firmware-releases"><article><h3><a href="https://github.com/sanekaleskandrov/BinDeck/releases/tag/v0.2.0-beta.18">DeckDuo 0.2.0-beta.18</a></h3><p>В beta 18 ускорена конвертация H.264, добавлен звук в конвертированных видео, браузер обновляется отдельно.</p></article></div>
+ <h2>Архив прошивок и список изменений</h2>
+ <p>Выбери нужную версию и нажми «Скачать BIN». Обычный USB-обновлятор ставит актуальную прошивку; скачивание старого BIN само по себе не откатывает устройство.</p>
+ <div id="firmware-releases"><article class="firmware-release" id="v0.2.0-beta.18" data-release="v0.2.0-beta.18">
+ <div class="firmware-release-row"><h3>DeckDuo 0.2.0-beta.18</h3>
+ <div class="firmware-release-links"><a href="https://github.com/sanekaleskandrov/BinDeck/releases/download/v0.2.0-beta.18/DeckDuo.bin">Скачать BIN</a>
+ <a href="https://github.com/sanekaleskandrov/BinDeck/releases/download/v0.2.0-beta.18/SHA256SUMS.txt">SHA-256</a></div></div>
+ <details open><summary>Что изменилось</summary>
+ <p class="release-notes">Конвертация H.264 стала быстрее, в конвертированных видео появился звук.</p><p><a href="https://github.com/sanekaleskandrov/BinDeck/releases/tag/v0.2.0-beta.18">GitHub Release</a></p></details>
+</article>
+<article class="firmware-release" id="v0.2.0-beta.17" data-release="v0.2.0-beta.17">
+ <div class="firmware-release-row"><h3>DeckDuo 0.2.0-beta.17</h3>
+ <div class="firmware-release-links"><a href="/downloads/firmware/DeckDuo-0.2.0-beta.17.bin" download>Скачать BIN</a>
+ <a href="/downloads/firmware/SHA256SUMS.txt">SHA-256</a></div></div>
+ <details><summary>Что изменилось</summary>
+ <p class="release-notes">Русский интерфейс экспериментальной ленты для Беларуси.</p></details>
+</article>
+<article class="firmware-release" id="v0.2.0-beta.16" data-release="v0.2.0-beta.16">
+ <div class="firmware-release-row"><h3>DeckDuo 0.2.0-beta.16</h3>
+ <div class="firmware-release-links"><a href="/downloads/firmware/DeckDuo-0.2.0-beta.16.bin" download>Скачать BIN</a>
+ <a href="/downloads/firmware/SHA256SUMS.txt">SHA-256</a></div></div>
+ <details><summary>Что изменилось</summary>
+ <p class="release-notes">Экспериментальная конвертация видео H.264 на Cardputer.</p></details>
+</article>
+<article class="firmware-release" id="v0.2.0-beta.15" data-release="v0.2.0-beta.15">
+ <div class="firmware-release-row"><h3>DeckDuo 0.2.0-beta.15</h3>
+ <div class="firmware-release-links"><a href="/downloads/firmware/DeckDuo-0.2.0-beta.15.bin" download>Скачать BIN</a>
+ <a href="/downloads/firmware/SHA256SUMS.txt">SHA-256</a></div></div>
+ <details><summary>Что изменилось</summary>
+ <p class="release-notes">Скорость, оставшееся время и докачка в магазине; аватарки, стикеры и GIF в Telegram.</p></details>
+</article>
+<article class="firmware-release" id="v0.2.0-beta.14" data-release="v0.2.0-beta.14">
+ <div class="firmware-release-row"><h3>DeckDuo 0.2.0-beta.14</h3>
+ <div class="firmware-release-links"><a href="/downloads/firmware/DeckDuo-0.2.0-beta.14.bin" download>Скачать BIN</a>
+ <a href="/downloads/firmware/SHA256SUMS.txt">SHA-256</a></div></div>
+ <details><summary>Что изменилось</summary>
+ <p class="release-notes">Прямое подключение к Telegram Bot API, проверка обновлений игр на старте и поворот портретных медиа.</p></details>
+</article>
+<article class="firmware-release" id="v0.2.0-beta.13" data-release="v0.2.0-beta.13">
+ <div class="firmware-release-row"><h3>DeckDuo 0.2.0-beta.13</h3>
+ <div class="firmware-release-links"><a href="/downloads/firmware/DeckDuo-0.2.0-beta.13.bin" download>Скачать BIN</a>
+ <a href="/downloads/firmware/SHA256SUMS.txt">SHA-256</a></div></div>
+ <details><summary>Что изменилось</summary>
+ <p class="release-notes">Ранняя вкладка приложений и модуль браузера на microSD.</p></details>
+</article>
+<article class="firmware-release" id="v0.2.0-beta.12" data-release="v0.2.0-beta.12">
+ <div class="firmware-release-row"><h3>DeckDuo 0.2.0-beta.12</h3>
+ <div class="firmware-release-links"><a href="/downloads/firmware/DeckDuo-0.2.0-beta.12.bin" download>Скачать BIN</a>
+ <a href="/downloads/firmware/SHA256SUMS.txt">SHA-256</a></div></div>
+ <details><summary>Что изменилось</summary>
+ <p class="release-notes">Прогресс загрузки на обложке и исправление запуска игр после работы Wi-Fi.</p></details>
+</article>
+<article class="firmware-release" id="v0.2.0-beta.11" data-release="v0.2.0-beta.11">
+ <div class="firmware-release-row"><h3>DeckDuo 0.2.0-beta.11</h3>
+ <div class="firmware-release-links"><a href="/downloads/firmware/DeckDuo-0.2.0-beta.11.bin" download>Скачать BIN</a>
+ <a href="/downloads/firmware/SHA256SUMS.txt">SHA-256</a></div></div>
+ <details><summary>Что изменилось</summary>
+ <p class="release-notes">Фоны быстрее переключаются при листании списка игр.</p></details>
+</article>
+<article class="firmware-release" id="v0.2.0-beta.10" data-release="v0.2.0-beta.10">
+ <div class="firmware-release-row"><h3>DeckDuo 0.2.0-beta.10</h3>
+ <div class="firmware-release-links"><a href="/downloads/firmware/DeckDuo-0.2.0-beta.10.bin" download>Скачать BIN</a>
+ <a href="/downloads/firmware/SHA256SUMS.txt">SHA-256</a></div></div>
+ <details><summary>Что изменилось</summary>
+ <p class="release-notes">Ускорен прямой запуск игр из главного меню: BIN читается за один проход.</p></details>
+</article>
+<article class="firmware-release" id="v0.2.0-beta.9" data-release="v0.2.0-beta.9">
+ <div class="firmware-release-row"><h3>DeckDuo 0.2.0-beta.9</h3>
+ <div class="firmware-release-links"><a href="https://github.com/sanekaleskandrov/BinDeck/releases/download/v0.2.0-beta.9/DeckDuo.bin">Скачать BIN</a>
+ <a href="https://github.com/sanekaleskandrov/BinDeck/releases/download/v0.2.0-beta.9/SHA256SUMS.txt">SHA-256</a></div></div>
+ <details><summary>Что изменилось</summary>
+ <p class="release-notes">Превью картинок, быстрые ссылки и MJPEG-видео в браузере.</p><p><a href="https://github.com/sanekaleskandrov/BinDeck/releases/tag/v0.2.0-beta.9">GitHub Release</a></p></details>
+</article>
+<article class="firmware-release" id="v0.2.0-beta.8" data-release="v0.2.0-beta.8">
+ <div class="firmware-release-row"><h3>DeckDuo 0.2.0-beta.8</h3>
+ <div class="firmware-release-links"><a href="https://github.com/sanekaleskandrov/BinDeck/releases/download/v0.2.0-beta.8/DeckDuo.bin">Скачать BIN</a>
+ <a href="https://github.com/sanekaleskandrov/BinDeck/releases/download/v0.2.0-beta.8/SHA256SUMS.txt">SHA-256</a></div></div>
+ <details><summary>Что изменилось</summary>
+ <p class="release-notes">Текстовый браузер по Wi-Fi с поиском.</p><p><a href="https://github.com/sanekaleskandrov/BinDeck/releases/tag/v0.2.0-beta.8">GitHub Release</a></p></details>
+</article>
+<article class="firmware-release" id="v0.2.0-beta.7" data-release="v0.2.0-beta.7">
+ <div class="firmware-release-row"><h3>DeckDuo 0.2.0-beta.7</h3>
+ <div class="firmware-release-links"><a href="https://github.com/sanekaleskandrov/BinDeck/releases/download/v0.2.0-beta.7/DeckDuo.bin">Скачать BIN</a>
+ <a href="https://github.com/sanekaleskandrov/BinDeck/releases/download/v0.2.0-beta.7/SHA256SUMS.txt">SHA-256</a></div></div>
+ <details><summary>Что изменилось</summary>
+ <p class="release-notes">Установка полных пакетов ресурсов Counter-Strike 1.6 и Half-Life по Wi-Fi.</p><p><a href="https://github.com/sanekaleskandrov/BinDeck/releases/tag/v0.2.0-beta.7">GitHub Release</a></p></details>
+</article>
+<article class="firmware-release" id="v0.2.0-beta.6" data-release="v0.2.0-beta.6">
+ <div class="firmware-release-row"><h3>DeckDuo 0.2.0-beta.6</h3>
+ <div class="firmware-release-links"><a href="https://github.com/sanekaleskandrov/BinDeck/releases/download/v0.2.0-beta.6/DeckDuo.bin">Скачать BIN</a>
+ <a href="https://github.com/sanekaleskandrov/BinDeck/releases/download/v0.2.0-beta.6/SHA256SUMS.txt">SHA-256</a></div></div>
+ <details><summary>Что изменилось</summary>
+ <p class="release-notes">Магазин начал получать новые игры, обложки и скриншоты из GitHub.</p><p><a href="https://github.com/sanekaleskandrov/BinDeck/releases/tag/v0.2.0-beta.6">GitHub Release</a></p></details>
+</article>
+<article class="firmware-release" id="v0.2.0-beta.5" data-release="v0.2.0-beta.5">
+ <div class="firmware-release-row"><h3>DeckDuo 0.2.0-beta.5</h3>
+ <div class="firmware-release-links"><a href="https://github.com/sanekaleskandrov/BinDeck/releases/download/v0.2.0-beta.5/DeckDuo.bin">Скачать BIN</a>
+ <a href="https://github.com/sanekaleskandrov/BinDeck/releases/download/v0.2.0-beta.5/SHA256SUMS.txt">SHA-256</a></div></div>
+ <details><summary>Что изменилось</summary>
+ <p class="release-notes">В магазин добавлена POSTAL Plus.</p><p><a href="https://github.com/sanekaleskandrov/BinDeck/releases/tag/v0.2.0-beta.5">GitHub Release</a></p></details>
+</article>
+<article class="firmware-release" id="v0.2.0-beta.4" data-release="v0.2.0-beta.4">
+ <div class="firmware-release-row"><h3>DeckDuo 0.2.0-beta.4</h3>
+ <div class="firmware-release-links"><a href="https://github.com/sanekaleskandrov/BinDeck/releases/download/v0.2.0-beta.4/DeckDuo.bin">Скачать BIN</a>
+ <a href="https://github.com/sanekaleskandrov/BinDeck/releases/download/v0.2.0-beta.4/SHA256SUMS.txt">SHA-256</a></div></div>
+ <details><summary>Что изменилось</summary>
+ <p class="release-notes">Исправлена установка Wheelie Challenge на чистую карту microSD.</p><p><a href="https://github.com/sanekaleskandrov/BinDeck/releases/tag/v0.2.0-beta.4">GitHub Release</a></p></details>
+</article>
+<article class="firmware-release" id="v0.2.0-beta.3" data-release="v0.2.0-beta.3">
+ <div class="firmware-release-row"><h3>DeckDuo 0.2.0-beta.3</h3>
+ <div class="firmware-release-links"><a href="https://github.com/sanekaleskandrov/BinDeck/releases/download/v0.2.0-beta.3/DeckDuo.bin">Скачать BIN</a>
+ <a href="https://github.com/sanekaleskandrov/BinDeck/releases/download/v0.2.0-beta.3/SHA256SUMS.txt">SHA-256</a></div></div>
+ <details><summary>Что изменилось</summary>
+ <p class="release-notes">В магазин добавлены FR Legends и Geometry Dash.</p><p><a href="https://github.com/sanekaleskandrov/BinDeck/releases/tag/v0.2.0-beta.3">GitHub Release</a></p></details>
+</article>
+<article class="firmware-release" id="v0.2.0-beta.2" data-release="v0.2.0-beta.2">
+ <div class="firmware-release-row"><h3>DeckDuo 0.2.0-beta.2</h3>
+ <div class="firmware-release-links"><a href="https://github.com/sanekaleskandrov/BinDeck/releases/download/v0.2.0-beta.2/DeckDuo.bin">Скачать BIN</a>
+ <a href="https://github.com/sanekaleskandrov/BinDeck/releases/download/v0.2.0-beta.2/SHA256SUMS.txt">SHA-256</a></div></div>
+ <details><summary>Что изменилось</summary>
+ <p class="release-notes">Медиаплеер для музыки, фотографий и подготовленного видео.</p><p><a href="https://github.com/sanekaleskandrov/BinDeck/releases/tag/v0.2.0-beta.2">GitHub Release</a></p></details>
+</article>
+<article class="firmware-release" id="v0.2.0-beta.1" data-release="v0.2.0-beta.1">
+ <div class="firmware-release-row"><h3>DeckDuo 0.2.0-beta.1</h3>
+ <div class="firmware-release-links"><a href="https://github.com/sanekaleskandrov/BinDeck/releases/download/v0.2.0-beta.1/DeckDuo.bin">Скачать BIN</a>
+ <a href="https://github.com/sanekaleskandrov/BinDeck/releases/download/v0.2.0-beta.1/SHA256SUMS.txt">SHA-256</a></div></div>
+ <details><summary>Что изменилось</summary>
+ <p class="release-notes">Первая бета с магазином игр по Wi-Fi и Remote Play.</p><p><a href="https://github.com/sanekaleskandrov/BinDeck/releases/tag/v0.2.0-beta.1">GitHub Release</a></p></details>
+</article></div>
  <p><a href="https://github.com/sanekaleskandrov/BinDeck/releases">Все релизы на GitHub</a></p>
 </section>
 

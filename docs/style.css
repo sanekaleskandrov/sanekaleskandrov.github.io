@@ -115,7 +115,12 @@ canvas {touch-action:pan-y pinch-zoom}
 .firmware-guide li+li {margin-top:12px}
 .firmware-guide pre {overflow:auto; padding:16px; background:var(--panel); border:1px solid var(--line); border-radius:8px}
 .firmware-guide a {color:var(--accent)}
-#firmware-releases details {border-bottom:1px solid var(--line); padding:14px 0}
+.firmware-release {border-bottom:1px solid var(--line); padding:14px 0; scroll-margin-top:16px}
+.firmware-release-row,.firmware-release-links {display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 16px}
+.firmware-release-row {justify-content:space-between}
+.firmware-release-row h3 {margin:0}
+.firmware-release-links a {display:inline-flex; align-items:center; min-height:36px}
+.firmware-release details {margin-top:4px}
 #firmware-releases summary {cursor:pointer; font-weight:600}
 #firmware-releases time {color:var(--muted); font:14px var(--mono); margin-inline-start:12px}
 .release-notes {white-space:pre-wrap}

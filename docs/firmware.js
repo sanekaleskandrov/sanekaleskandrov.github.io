@@ -20,48 +20,78 @@
     if (text) node.textContent = text;
     return node;
   };
+  const hasAsset = (release, name) => release.assets.some(asset =>
+    asset?.name === name && asset.state === "uploaded");
 
-  function showNotes(releases) {
-    const entries = releases.slice(0, 10).map((release, index) => {
+  function releaseRow(release) {
+    const tag = release.tag_name;
+    const folder = `${github}/releases/download/${tag}`;
+    const article = element("article");
+    article.className = "firmware-release";
+    article.id = article.dataset.release = tag;
+    const row = element("div");
+    row.className = "firmware-release-row";
+    const links = element("div");
+    links.className = "firmware-release-links";
+    const bin = element("a", russian ? "Скачать BIN" : "Download BIN");
+    bin.href = `${folder}/DeckDuo.bin`;
+    links.append(bin);
+    if (hasAsset(release, "SHA256SUMS.txt")) {
+      const checksum = element("a", "SHA-256");
+      checksum.href = `${folder}/SHA256SUMS.txt`;
+      links.append(checksum);
+    }
+    row.append(element("h3", `DeckDuo ${tag.slice(1)}`), links);
+    const details = element("details");
+    const notes = element("p", russian ? "Подробности в релизе на GitHub." : "See the release on GitHub.");
+    notes.className = "release-notes";
+    const link = element("a", "GitHub Release");
+    link.href = `${github}/releases/tag/${tag}`;
+    const source = element("p");
+    source.append(link);
+    details.append(element("summary", russian ? "Что изменилось" : "What changed"), notes, source);
+    article.append(row, details);
+    return article;
+  }
+
+  function updateArchive(releases) {
+    const entries = new Map([...changelog.querySelectorAll("[data-release]")].map(article =>
+      [article.dataset.release, article]));
+    for (const release of releases) {
       const { tag_name: tag, body, published_at: date } = release;
-      const details = element("details");
-      details.open = index === 0;
-      const summary = element("summary", `DeckDuo ${tag.slice(1)}`);
-      if (typeof date === "string" && /^\d{4}-\d\d-\d\dT/.test(date)) {
+      const article = entries.get(tag) || releaseRow(release);
+      entries.set(tag, article);
+      if (typeof date === "string" && /^\d{4}-\d\d-\d\dT/.test(date) && !article.querySelector("time")) {
         const time = element("time", date.slice(0, 10));
         time.dateTime = date;
-        summary.append(time);
+        article.querySelector("summary").append(time);
       }
       const notes = typeof body === "string" ? body
         .replace(/^#{1,6}\s+/gm, "")
         .replace(/\[([^\]\n]+)\]\(https?:\/\/[^)\n]+\)/g, "$1")
         .replace(/\*\*([^*\n]+)\*\*|`([^`\n]+)`/g, (_, bold, code) => bold ?? code)
         .trim().slice(0, 12000) : "";
-      const text = element("p", notes || (russian ? "Подробности в релизе на GitHub." : "See the release on GitHub."));
-      text.className = "release-notes";
-      const link = element("a", russian ? "Релиз и файлы на GitHub" : "Release and files on GitHub");
-      link.href = `${github}/releases/tag/${tag}`;
-      details.append(summary, text, link);
-      return details;
-    });
-    changelog.replaceChildren(...entries);
+      if (notes) article.querySelector(".release-notes").textContent = notes;
+    }
+    const sorted = [...entries].sort(([a], [b]) => compare(version(b), version(a)));
+    if (!sorted[0][1].isConnected) sorted[0][1].querySelector("details").open = true;
+    changelog.replaceChildren(...sorted.map(([, article]) => article));
   }
 
   async function load() {
-    const response = await fetch(`https://api.github.com/repos/${project}/releases?per_page=30`, {cache: "no-cache"});
+    const response = await fetch(`https://api.github.com/repos/${project}/releases?per_page=100`, {cache: "no-cache"});
     if (!response.ok) return;
     const data = await response.json();
     if (!Array.isArray(data)) return;
     const firmware = data.filter(release => release && !release.draft && version(release.tag_name) &&
-      Array.isArray(release.assets) && release.assets.some(asset => asset?.name === "DeckDuo.bin" && asset.state === "uploaded"))
+      Array.isArray(release.assets) && hasAsset(release, "DeckDuo.bin"))
       .sort((a, b) => compare(version(b.tag_name), version(a.tag_name)));
     if (!firmware.length) return;
     const latest = firmware[0].tag_name;
     for (const link of downloads) {
       const [, fallbackTag, filename] = link.href.match(/\/download\/([^/]+)\/([^/]+)$/) || [];
       const fallback = version(fallbackTag);
-      const available = firmware.find(release => release.assets.some(asset =>
-        asset?.name === filename && asset.state === "uploaded"));
+      const available = firmware.find(release => hasAsset(release, filename));
       if (!fallback || !available || compare(version(available.tag_name), fallback) < 0) continue;
       link.href = `${github}/releases/download/${available.tag_name}/${filename}`;
       link.title = `DeckDuo ${available.tag_name.slice(1)} · ${filename}`;
@@ -69,8 +99,8 @@
     const label = document.querySelector("[data-firmware-version]");
     if (label && downloads.some(link => link.href.endsWith(`/${latest}/DeckDuo.bin`)))
       label.textContent = `Cardputer ADV · ${latest.slice(1).replace("-beta.", " beta ")}`;
-    if (changelog) showNotes(firmware);
+    if (changelog) updateArchive(firmware);
   }
-  // The download and the latest verified release still work without the API.
+  // The current download and the full historical archive also work without the API.
   load().catch(() => {});
 })();
