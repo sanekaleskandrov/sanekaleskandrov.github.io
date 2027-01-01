@@ -9,7 +9,7 @@ function show(index) {
   image.src = shot.href;
   image.alt = shot.querySelector('img').alt;
   modal.querySelector('#caption').textContent =
-    `${current + 1} / ${shots.length}  ·  ${shot.textContent.trim()}`;
+    `${current + 1} / ${shots.length}  ·  ${shot.querySelector('span').textContent.trim()}`;
 }
 if (modal.showModal) {
   document.addEventListener('click', event => {

@@ -57,7 +57,7 @@ async function demo(preview) {
   const viewer = preview.querySelector('#viewer');
   const lcd = preview.querySelector('.lcd');
   const keys = preview.querySelector('.keys');
-  const label = preview.querySelector('strong');
+  const label = preview.querySelector('.stepper strong');
   const zoom = preview.querySelector('.zoom');
   const response = await fetch('/deck.wasm?v=9');
   if (!response.ok) throw new Error(response.statusText);

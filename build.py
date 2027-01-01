@@ -20,6 +20,18 @@ apps_channel = ports+'/tree/main/store/v2/apps'
 channel_version = '0.2.0-beta.18'
 current_assets = binrepo+'/releases/download/v'+channel_version+'/'
 archived_builds = range(10, 18)
+archive_tag = 'deckduo-beta-archive'
+game_release = ports+'/releases/download/v0.2.0/'
+game_bins = {
+    'Signal Grid': 'GRID', 'GTA San Andreas': 'SA-STATE', 'GTA Vice City': 'VC3D',
+    'Buckshot Roulette 3D': 'BRM-RAM', 'Wheelie Challenge': 'WC-RAM', 'FR Legends': 'FRL-RAM',
+    'Geometry Dash': 'GD-RAM', 'POSTAL Plus': 'POSTAL', 'Does Not Commute': 'COMMUTE',
+    'Counter-Strike 1.6': 'CS16', 'Pizzeria Simulator': 'FFPS', 'Five Nights at Freddy’s': 'FNAF',
+    'FNAF 3': 'FNAF3', 'Granny': 'GRANNY', 'Half-Life': 'HALFLIFE', 'The Long Drive': 'LONGDRIV',
+    'Minecraft PE 3.0': 'MCPE', 'Drunken Goddess Reflux': 'PUKEY', 'Plants vs. Zombies': 'PVZ',
+    'Side Effects': 'SIDEFX', 'Stardew Valley': 'STARDEW', 'Terraria': 'TERRARIA',
+    'Ultimate Custom Night': 'UCN',
+}
 beta_history = {
     1: ('First beta with the Wi-Fi game store and Remote Play.',
         'Первая бета с магазином игр по Wi-Fi и Remote Play.'),
@@ -73,6 +85,19 @@ recent_games = [
 
 def path(slug, lang):
     return ('/ru/' if lang == 'ru' else '/') + (slug + '/' if slug else '')
+
+
+def download_count(lang, kind, key=None):
+    if kind == 'total':
+        label = 'Уже скачало' if lang == 'ru' else 'Downloads so far'
+        attr = 'data-firmware-total'
+        hint = ('Сумма скачиваний BIN всех версий прошивки на GitHub Releases'
+                if lang == 'ru' else 'Total firmware BIN downloads on GitHub Releases')
+    else:
+        label = 'Скачиваний BIN' if lang == 'ru' else 'BIN downloads'
+        attr = f'data-{kind}-count="{escape(key)}"'
+        hint = 'По данным GitHub Releases' if lang == 'ru' else 'As reported by GitHub Releases'
+    return f'<span class="download-count" title="{hint}">{label}: <strong {attr}>—</strong></span>'
 
 
 def content(lang):
@@ -392,9 +417,13 @@ def gallery_html(lang):
             caption = escape(label if ru else en)
             assert (root / f'images/{key}.png').is_file()
             subject = title if anchor.startswith('game-') else 'DeckDuo'
+            game = game_bins.get(en if en != 'Buckshot Roulette' else 'Buckshot Roulette 3D') if anchor=='launcher' else None
+            count = download_count(lang, 'game', game+'.BIN') if game else ''
             shots.append(f'''<a href="/images/{key}.png" class="tile shot"><img src="/images/{key}.png"
- width="720" height="405" alt="{subject} — {caption}" loading="lazy"><span>{caption}</span></a>''')
-        sections.append(f'<section class="collection" id="{anchor}"><h2>{title}</h2><div class="tiles">{"".join(shots)}</div></section>')
+  width="720" height="405" alt="{subject} — {caption}" loading="lazy"><span>{caption}</span>{count}</a>''')
+        game = game_bins[en_title] if anchor.startswith('game-') else None
+        count = download_count(lang, 'game', game+'.BIN') if game else ''
+        sections.append(f'<section class="collection" id="{anchor}"><h2>{title}</h2>{count}<div class="tiles">{"".join(shots)}</div></section>')
     close,prev,nxt = ('Закрыть','Назад','Далее') if ru else ('Close','Previous','Next')
     return '<nav class="jump">' + ''.join(jump)+'</nav>'+films(lang)+''.join(sections)+f'''
 <dialog aria-labelledby="caption">
@@ -402,7 +431,7 @@ def gallery_html(lang):
   <img alt="">
   <div class="controls"><button aria-label="{prev}">←</button>
   <span id="caption" aria-live="polite"></span><button aria-label="{nxt}">→</button></div>
-</dialog><script src="/gallery.js?v=5"></script>'''
+ </dialog><script src="/gallery.js?v=6"></script>'''
 
 
 def films(lang):
@@ -449,23 +478,21 @@ def firmware_archive(lang):
         tag = 'v'+version
         filename = f'DeckDuo-{version}.bin'
         if rev in archived_builds:
-            folder = '/downloads/firmware/'
-            assert (root/'downloads/firmware'/filename).is_file()
-            binary = folder+filename
-            checksum = folder+'SHA256SUMS.txt'
-            mirror = ' download'
-            release_link = ''
+            folder = f'{binrepo}/releases/download/{archive_tag}/'
+            binary, checksum = folder+filename, folder+'SHA256SUMS.txt'
+            release_tag = archive_tag
         else:
             folder = f'{binrepo}/releases/download/{tag}/'
             binary, checksum = folder+'DeckDuo.bin', folder+'SHA256SUMS.txt'
-            mirror = ''
-            release_link = f'<p><a href="{binrepo}/releases/tag/{tag}">GitHub Release</a></p>'
+            release_tag = tag
         entries.append(f'''<article class="firmware-release" id="{tag}" data-release="{tag}">
  <div class="firmware-release-row"><h3>DeckDuo {version}</h3>
- <div class="firmware-release-links"><a href="{binary}"{mirror}>{'Скачать BIN' if russian else 'Download BIN'}</a>
+ <div class="firmware-release-links">{download_count(lang, 'firmware', tag)}
+ <a href="{binary}">{'Скачать BIN' if russian else 'Download BIN'}</a>
  <a href="{checksum}">SHA-256</a></div></div>
  <details{' open' if version==channel_version else ''}><summary>{'Что изменилось' if russian else 'What changed'}</summary>
- <p class="release-notes">{escape(notes[russian])}</p>{release_link}</details>
+ <p class="release-notes">{escape(notes[russian])}</p>
+ <p><a href="{binrepo}/releases/tag/{release_tag}">GitHub Release</a></p></details>
 </article>''')
     return '\n'.join(entries)
 
@@ -512,6 +539,8 @@ python USBUpdate.py --port COMx --serial XX:XX:XX:XX:XX:XX</code></pre>
 <section class="collection firmware-guide" id="changelog">
  <h2>{history}</h2>
  <p>{archive_help}</p>
+ <p>{t('Counts come from GitHub Releases and cover firmware BIN files. Downloads made from the old direct links are not included.',
+      'Счётчики показывают загрузки BIN с GitHub Releases. Скачивания по старым прямым ссылкам в статистику не входят.')}</p>
  <div id="firmware-releases">{firmware_archive(lang)}</div>
  <p><a href="{binrepo}/releases">{t('All releases on GitHub','Все релизы на GitHub')}</a></p>
 </section>'''
@@ -525,21 +554,26 @@ def downloads(lang):
     complete = 'Игра и 32 поля' if ru else 'Game and 32 boards'
     data = 'Данные:' if ru else 'Data:'
     grab = 'Скачать' if ru else 'Download'
-    rows = [('Signal Grid', 'Signal-Grid.zip', complete),
-            ('GTA San Andreas', 'SA-STATE.BIN', data+' /Games/SA2'),
-            ('GTA Vice City', 'VC3D.BIN', data+' /Games/VC'),
-            ('Buckshot Roulette 3D', 'BRM-RAM.BIN', data+' /Games/B3'),
-            ('Wheelie Challenge','Wheelie-Challenge.zip','Игра и WC169.PAK' if ru else 'Game and WC169.PAK'),
-            ('FR Legends','FR-Legends.zip','Игра и FRL217.PAK' if ru else 'Game and FRL217.PAK'),
-            ('Geometry Dash','Geometry-Dash.zip','Игра и данные без музыки' if ru else 'Game and data, no music'),
-            ('POSTAL Plus','POSTAL-Plus.zip','Игра и данные без музыки. При обновлении пропусти Games/P1/GAME.SAV.' if ru else 'Game and data, no music. Skip Games/P1/GAME.SAV when updating.')]
-    html = f'<section class="collection" id="downloads"><h2>{title}</h2><p>{help_text}</p><ul>'
-    for name,file,hint in rows:
-        href = ('/downloads/'+file if file.endswith('.zip') else
-                f'https://raw.githubusercontent.com/{author}/Cardputer-Ports/main/store/v2/{file}')
-        anchor = ' id="postal-download"' if file=='POSTAL-Plus.zip' else ''
-        html += f'''<li{anchor}><strong>{name}</strong><span>{hint}</span>
-<a href="{href}" download="{file}" aria-label="{grab} {file}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1v9M4 6l4 4 4-4M2 11v3h12v-3"/></svg>{file}</a></li>'''
+    bundles = {'GRID': ('Signal-Grid.zip', complete),
+               'WC-RAM': ('Wheelie-Challenge.zip', 'Игра и WC169.PAK' if ru else 'Game and WC169.PAK'),
+               'FRL-RAM': ('FR-Legends.zip', 'Игра и FRL217.PAK' if ru else 'Game and FRL217.PAK'),
+               'GD-RAM': ('Geometry-Dash.zip', 'Игра и данные без музыки' if ru else 'Game and data, no music'),
+               'POSTAL': ('POSTAL-Plus.zip', 'При обновлении пропусти Games/P1/GAME.SAV.' if ru else 'Skip Games/P1/GAME.SAV when updating.')}
+    folders = {'SA-STATE': 'SA2', 'VC3D': 'VC', 'BRM-RAM': 'B3'}
+    explanation = ('Счётчики показывают загрузки игровых BIN с GitHub Releases. Загрузки ZIP и установки через магазин на Cardputer не учитываются.'
+                   if ru else 'Counts cover game BIN downloads from GitHub Releases. ZIP downloads and on-device store installs are not counted.')
+    html = f'<section class="collection" id="downloads"><h2>{title}</h2><p>{help_text}</p><p>{explanation}</p><ul>'
+    for name, game in game_bins.items():
+        file = game+'.BIN'
+        hint = data+' /Games/'+folders[game] if game in folders else ('Ресурсы через магазин' if ru else 'Get the resources from the store')
+        zip_link = ''
+        if game in bundles:
+            bundle, hint = bundles[game]
+            zip_link = f'<a href="/downloads/{bundle}" download aria-label="{grab} {bundle}">ZIP</a>'
+        anchor = 'postal-download' if game=='POSTAL' else 'download-'+game.lower()
+        html += f'''<li id="{anchor}"><div><strong>{escape(name)}</strong>
+ {download_count(lang, 'game', file)}</div><span class="download-hint">{hint}</span>
+ <div class="game-download-links"><a href="{game_release+file}" aria-label="{grab} {file}">{file}</a>{zip_link}</div></li>'''
     return html + '</ul></section>'
 
 
@@ -621,7 +655,8 @@ def render(slug, lang, page, pages):
                           for key,text in [('Esc','Esc'),('A','←'),('W','↑'),('S','↓'),('D','→'),('Enter','Enter'),('Space',t('Space','Пробел')),('7',t('7 Media','7 Медиа')),('M',t('M Mute','M Звук'))])
             canvas = '<canvas width="240" height="135" aria-hidden="true" hidden></canvas>'
             display = f'''<figure class="preview" id="demo">
-<div class="handheld">
+ <div class="preview-downloads">{download_count(lang, 'total')}</div>
+ <div class="handheld">
 <img src="/images/cardputer-adv.webp" class="case" alt="M5Stack Cardputer ADV" width="856" height="550" fetchpriority="high">
 <a class="lcd" href="/images/{image}.png" aria-label="{zoom}">{shot}{canvas}</a>
 {preview_keys(lang)}
@@ -662,8 +697,9 @@ def render(slug, lang, page, pages):
     tiles = ''
     for game,shot,caption,href in page['cards']:
         assert (root / f'images/{shot}.png').is_file()
+        count = download_count(lang, 'game', game_bins[game]+'.BIN') if game in game_bins else ''
         tiles += f'''<a class="tile" href="{escape(href)}"><img src="/images/{shot}.png" width="720" height="405"
-        alt="{escape(game)} — {escape(caption)}" loading="lazy"><div><small>{escape(caption)}</small><h3>{escape(game)}</h3></div></a>'''
+        alt="{escape(game)} — {escape(caption)}" loading="lazy"><div><small>{escape(caption)}</small><h3>{escape(game)}</h3>{count}</div></a>'''
     if tiles:
         heading = (t('Game ports','Порты игр') if slug=='games' else
                    t('Screenshots','Скриншоты') if slug else t('Explore DeckDuo','Возможности DeckDuo'))
@@ -684,9 +720,9 @@ def render(slug, lang, page, pages):
 <link rel="canonical" href="{url}">
 {alternates}
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v={8 if slug=='firmware' else 6}">
-<script src="/deck.js?v={14 if slug=='screenshots' else 13}" defer></script>
-{('<script src="/firmware.js?v=2" defer></script>' if slug in ('','firmware','screenshots') else '')}
+<link rel="stylesheet" href="/style.css?v={9 if slug in ('','firmware','screenshots','games') else 6}">
+<script src="/deck.js?v={15 if slug in ('','screenshots') else 13}" defer></script>
+{('<script src="/firmware.js?v=3" defer></script>' if slug in ('','firmware','screenshots','games') else '')}
 {('<script src="/films.js?v=2" defer></script>' if slug=='screenshots' else '')}
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{lead}">
