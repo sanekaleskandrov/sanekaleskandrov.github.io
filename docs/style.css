@@ -184,6 +184,7 @@ article h2 {font-size:22px; margin-bottom:12px}
 #downloads a {display:flex; align-items:center; justify-content:center; min-height:44px; padding:4px 10px; font:500 14px var(--mono); text-decoration:none; color:var(--accent); background:var(--panel); border:1px solid var(--line); border-radius:8px}
 #downloads a:hover {border-color:var(--accent)}
 footer {border-top:1px solid var(--line); border-bottom:0; padding:24px 0 32px}
+.site-views {display:block; height:24px; width:auto; margin-inline-start:auto}
 .jump {padding-bottom:32px; gap:8px}
 .jump a {border:1px solid var(--line); padding:9px 16px; border-radius:24px; text-decoration:none}
 .jump a:hover {border-color:var(--accent)}

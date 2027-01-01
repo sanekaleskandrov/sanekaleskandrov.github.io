@@ -1,6 +1,7 @@
 """Render the complete site, including both language variants, without JavaScript."""
 from html import escape
 from pathlib import Path
+from urllib.parse import urlencode
 import json
 import xml.etree.ElementTree as ET
 
@@ -103,6 +104,15 @@ def download_count(lang, kind, key=None):
     attr = f'data-{kind}-count="{escape(key)}"'
     hint = 'По данным GitHub Releases' if lang == 'ru' else 'As reported by GitHub Releases'
     return f'<span class="download-count" title="{hint}">{label}: <strong {attr}>—</strong></span>'
+
+
+def visit_counter(lang):
+    russian = lang == 'ru'
+    label = 'Просмотры сайта' if russian else 'Site views'
+    alt = 'Общее число просмотров сайта' if russian else 'Total site page views'
+    params = urlencode({'label': label, 'color': '205e4e', 'labelColor': '252b30'})
+    src = f'https://hits.sh/{author}.github.io/deckduo-site.svg?{params}'
+    return f'<img class="site-views" src="{escape(src)}" height="24" alt="{alt}" referrerpolicy="no-referrer">'
 
 
 def content(lang):
@@ -725,7 +735,7 @@ def render(slug, lang, page, pages):
 <link rel="canonical" href="{url}">
 {alternates}
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v={10 if slug in ('','screenshots') else 9 if slug in ('firmware','games') else 6}">
+<link rel="stylesheet" href="/style.css?v=11">
 <script src="/deck.js?v={15 if slug in ('','screenshots') else 13}" defer></script>
 {('<script src="/firmware.js?v=3" defer></script>' if slug in ('','firmware','screenshots','games') else '')}
 {('<script src="/films.js?v=2" defer></script>' if slug=='screenshots' else '')}
@@ -758,7 +768,8 @@ def render(slug, lang, page, pages):
 {gallery_html(lang) if slug=='screenshots' else '<section class="body">'+sections+'</section>' if sections else ''}
 </main>
 <footer>{link('@'+author,github)} {link('Cardputer-Ports',readme_url(lang))} {link('GitHub Issues',binrepo+'/issues')}
-{link('reVC-ADV',fork)} {link('PocketTG-ADV',tg)} {credit} {link(t('Sitemap','Карта сайта'),'/sitemap.xml')}</footer>
+ {link('reVC-ADV',fork)} {link('PocketTG-ADV',tg)} {credit} {link(t('Sitemap','Карта сайта'),'/sitemap.xml')}
+ {visit_counter(lang)}</footer>
 </body>
 </html>
 '''
