@@ -19,6 +19,8 @@ languages = ('en', 'ru')
 apps_channel = ports+'/tree/main/store/v2/apps'
 channel_version = '0.2.0-beta.18'
 current_assets = binrepo+'/releases/download/v'+channel_version+'/'
+# Last checked on 2027-01-01. The page replaces this with the GitHub total when available.
+firmware_download_snapshot = 82
 archived_builds = range(10, 18)
 archive_tag = 'deckduo-beta-archive'
 game_release = ports+'/releases/download/v0.2.0/'
@@ -95,7 +97,7 @@ def download_count(lang, kind, key=None):
         return f'''<div class="preview-downloads" title="{hint}">
  <span class="preview-downloads-label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
   stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
-  {label}:</span> <strong data-firmware-total>—</strong>
+  {label}:</span> <strong data-firmware-total>{firmware_download_snapshot}</strong>
 </div>'''
     label = 'Скачиваний BIN' if lang == 'ru' else 'BIN downloads'
     attr = f'data-{kind}-count="{escape(key)}"'
