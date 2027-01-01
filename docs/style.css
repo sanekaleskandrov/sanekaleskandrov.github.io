@@ -84,9 +84,24 @@ figcaption {text-align:center; margin-top:12px}
 .case {width:100%; height:auto; display:block; user-select:none; pointer-events:none}
 .download-count {color:var(--muted); font-size:13px; font-weight:500; white-space:nowrap}
 .download-count strong {color:var(--type); font-weight:600}
-.preview-downloads {position:relative; z-index:1; text-align:center; margin-bottom:22px}
-.preview-downloads .download-count {display:inline-flex; gap:7px; padding:6px 12px; background:var(--panel); border:1px solid var(--line); border-radius:20px; font-size:15px}
-.preview-downloads strong {color:var(--accent)}
+.preview-downloads {
+  position:relative; z-index:1; isolation:isolate; overflow:hidden;
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  width:92%; min-height:132px; margin:0 auto 34px; padding:16px 26px; border-radius:20px;
+  background:linear-gradient(112deg,#9bf6d9,#72dfbf); color:#06291f; box-shadow:0 12px 40px #58f5c221;
+}
+.preview-downloads::after {
+  content:""; position:absolute; z-index:-1; width:215px; height:215px; top:-83px; right:-26px;
+  border:1px solid #134a3940; border-radius:50%; box-shadow:0 0 0 17px #134a3910,0 0 0 34px #134a3910;
+}
+.preview-downloads-label {
+  display:grid; gap:9px; font:600 clamp(21px,3vw,32px)/1.12 Manrope,sans-serif; text-wrap:balance;
+}
+.preview-downloads-label svg {width:26px; height:26px}
+.preview-downloads [data-firmware-total] {
+  min-width:0; padding-right:11px; font:600 clamp(68px,8vw,106px)/.92 Manrope,sans-serif;
+  letter-spacing:-.07em; text-align:right; overflow-wrap:anywhere;
+}
 /* Display and physical key positions in the cropped 856 × 550 product photo. */
 .lcd {position:absolute; left:25.584%; top:7.09%; width:28.038%; aspect-ratio:16/9; cursor:zoom-in; border-radius:2px; background:#111827}
 .lcd img,canvas {width:100%; height:auto; display:block; border-radius:inherit}
@@ -232,6 +247,8 @@ body:has(dialog[open]) {overflow:hidden}
   .body,.collection,.hero {padding:32px 0}
   .screen {padding:8px; border-radius:16px}
   .handheld {width:94%}
+  .preview-downloads {width:96%; min-height:110px; margin-bottom:27px; padding:13px 15px}
+  .preview-downloads [data-firmware-total] {padding-right:0}
   .stepper {gap:4px}
   .stepper .zoom {margin-left:0}
   .stepper span {width:min(164px,100% - 144px); gap:6px}

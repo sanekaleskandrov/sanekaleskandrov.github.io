@@ -90,13 +90,16 @@ def path(slug, lang):
 def download_count(lang, kind, key=None):
     if kind == 'total':
         label = 'Уже скачало' if lang == 'ru' else 'Downloads so far'
-        attr = 'data-firmware-total'
         hint = ('Сумма скачиваний BIN всех версий прошивки на GitHub Releases'
                 if lang == 'ru' else 'Total firmware BIN downloads on GitHub Releases')
-    else:
-        label = 'Скачиваний BIN' if lang == 'ru' else 'BIN downloads'
-        attr = f'data-{kind}-count="{escape(key)}"'
-        hint = 'По данным GitHub Releases' if lang == 'ru' else 'As reported by GitHub Releases'
+        return f'''<div class="preview-downloads" title="{hint}">
+ <span class="preview-downloads-label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+  {label}:</span> <strong data-firmware-total>—</strong>
+</div>'''
+    label = 'Скачиваний BIN' if lang == 'ru' else 'BIN downloads'
+    attr = f'data-{kind}-count="{escape(key)}"'
+    hint = 'По данным GitHub Releases' if lang == 'ru' else 'As reported by GitHub Releases'
     return f'<span class="download-count" title="{hint}">{label}: <strong {attr}>—</strong></span>'
 
 
@@ -655,7 +658,7 @@ def render(slug, lang, page, pages):
                           for key,text in [('Esc','Esc'),('A','←'),('W','↑'),('S','↓'),('D','→'),('Enter','Enter'),('Space',t('Space','Пробел')),('7',t('7 Media','7 Медиа')),('M',t('M Mute','M Звук'))])
             canvas = '<canvas width="240" height="135" aria-hidden="true" hidden></canvas>'
             display = f'''<figure class="preview" id="demo">
- <div class="preview-downloads">{download_count(lang, 'total')}</div>
+ {download_count(lang, 'total')}
  <div class="handheld">
 <img src="/images/cardputer-adv.webp" class="case" alt="M5Stack Cardputer ADV" width="856" height="550" fetchpriority="high">
 <a class="lcd" href="/images/{image}.png" aria-label="{zoom}">{shot}{canvas}</a>
@@ -720,7 +723,7 @@ def render(slug, lang, page, pages):
 <link rel="canonical" href="{url}">
 {alternates}
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v={9 if slug in ('','firmware','screenshots','games') else 6}">
+<link rel="stylesheet" href="/style.css?v={10 if slug in ('','screenshots') else 9 if slug in ('firmware','games') else 6}">
 <script src="/deck.js?v={15 if slug in ('','screenshots') else 13}" defer></script>
 {('<script src="/firmware.js?v=3" defer></script>' if slug in ('','firmware','screenshots','games') else '')}
 {('<script src="/films.js?v=2" defer></script>' if slug=='screenshots' else '')}
